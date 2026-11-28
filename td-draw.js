@@ -865,6 +865,46 @@ const DRAW = {
   // ---------- on top of the characters (still in the battlefield's view): tower tiers and health, lightning, marks, coins ----------
   drawMvp(ctx) {
     const t = this.t, T = this.fightT;
+    // (2026-11-28, "make the videos funnier") the boss walks in with a taunt in a comic speech bubble for a few seconds (looks only)
+    { const u = this.bossU; if (u && !u.dead && this.bossAt0 !== undefined && !this.picOnly) {
+      const k = T - this.bossAt0 - 0.6, dur = 2.8;
+      if (k >= 0 && k <= dur) {
+        const L = ['IS THAT ALL YOU GOT?', 'NICE TOWERS. SHAME.', 'KNOCK KNOCK!', "I'M HERE FOR THE BASE", 'WHO ORDERED THE BOSS?', 'BRB, WRECKING STUFF', "MOVE, I'M LATE", 'CUTE LITTLE TOWERS'];
+        const txt = L[Math.floor(this.bossAt0 * 997) % L.length], a = Math.min(1, k / 0.15, (dur - k) / 0.3), z = k < 0.25 ? 0.4 + 0.6 * easeOutBack(k / 0.25) : 1;
+        ctx.save(); ctx.font = font(26, 800, true); const tw = ctx.measureText(txt).width, w = tw + 36, h = 50;
+        const bx = clamp(u.x, AR.x + w / 2 + 10, AR.x + AR.w - w / 2 - 10), by = clamp(u.y - (u.r || 20) - 58, AR.y + h / 2 + 10, AR.y + AR.h - 40);
+        ctx.globalAlpha = a; ctx.translate(bx, by); ctx.scale(z, z);
+        roundRect(ctx, -w / 2, -h / 2, w, h, 18); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+        const tx = clamp(u.x - bx, -w / 2 + 24, w / 2 - 24);
+        ctx.beginPath(); ctx.moveTo(tx - 10, h / 2 - 2); ctx.lineTo(tx + 4, h / 2 + 18); ctx.lineTo(tx + 12, h / 2 - 2); ctx.closePath(); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(tx - 10, h / 2); ctx.lineTo(tx + 4, h / 2 + 18); ctx.lineTo(tx + 12, h / 2); ctx.stroke();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText(txt, 0, 2);
+        ctx.restore();
+      }
+    } }
+    // (2026-11-28) the base's first hit of the battle: a little "OW!" bubble (looks only)
+    { const b = this.base; if (b && this.phase === 'fight' && !this.picOnly) {
+      if (this._owT === undefined && b.hp < b.max) this._owT = T;
+      const k = this._owT === undefined ? -1 : T - this._owT;
+      if (k >= 0 && k <= 1.3) {
+        const a = Math.min(1, k / 0.1, (1.3 - k) / 0.3), z = k < 0.2 ? 0.4 + 0.6 * easeOutBack(k / 0.2) : 1, bx = clamp(b.x + 70, AR.x + 60, AR.x + AR.w - 60), by = clamp(b.y - 96, AR.y + 40, AR.y + AR.h - 40);
+        ctx.save(); ctx.globalAlpha = a; ctx.translate(bx, by); ctx.scale(z, z); ctx.rotate(0.12); ctx.font = font(30, 800, true);
+        roundRect(ctx, -46, -26, 92, 52, 18); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#E11D48'; ctx.fillText('OW!', 0, 2); ctx.restore();
+      }
+    } }
+    // (2026-11-28, "make the videos funnier") a base in trouble sweats: under a third of its health, cartoon sweat drops fly off it,
+    // faster the lower it gets (looks only)
+    { const b = this.base; if (b && b.hp > 0 && b.hp / b.max < 0.34 && this.phase === 'fight' && !this.picOnly) {
+      const lv = 1 - b.hp / b.max / 0.34, n = 2 + Math.round(lv * 3);
+      for (let i = 0; i < n; i++) {
+        const ph = (t * (1.1 + lv * 0.8) + i / n) % 1, side = i % 2 ? 1 : -1, x = b.x + side * (40 + 30 * ph), y = b.y - 70 - 40 * Math.sin(ph * Math.PI) + 60 * ph * ph;
+        ctx.save(); ctx.globalAlpha = Math.min(1, (1 - ph) * 3, ph * 8); ctx.translate(x, y); ctx.rotate(side * (0.3 + ph));
+        ctx.beginPath(); ctx.moveTo(0, -11); ctx.bezierCurveTo(7, -2, 7, 7, 0, 7); ctx.bezierCurveTo(-7, 7, -7, -2, 0, -11); ctx.closePath();
+        ctx.fillStyle = '#7DD3FC'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
+        ctx.beginPath(); ctx.arc(-2, 1, 2, 0, TAU); ctx.fillStyle = '#E0F2FE'; ctx.fill(); ctx.restore();
+      }
+    } }
     // the mystical crystal: falling crystals, magic in flight, totems, the phoenix (td-crystal.js)
     if (this.drawCrystals) this.drawCrystals(ctx);
     if (this.drawWeird) this.drawWeird(ctx);
@@ -1297,12 +1337,15 @@ const DRAW = {
     // on the tower portraits and in YouTube's title area)
     // one after the other, never on top of each other: the line slides up and out, then FAST FORWARD slides up and in
     const ffK = clamp(this.ffA || 0, 0, 1), nA = clamp(1 - ffK * 2, 0, 1), fA = clamp(ffK * 2 - 1, 0, 1);
+    if (ffK < 0.02) this.ffStart = undefined;
     const lay0 = this.lay;   // (the layout check sees whichever of the two is mostly showing)
     if (nA > 0.01) { ctx.save(); ctx.globalAlpha *= nA; ctx.translate(0, -12 * (1 - nA)); if (ffK >= 0.5) this.lay = null; this.fitText(ctx, next, x1 - 20, gy, x1 - x0 - 300, 28, 800, true, COL.white, 'right', 16); this.lay = lay0; ctx.restore(); }
     if (fA > 0.01) {
-      ctx.save(); ctx.globalAlpha *= fA; ctx.translate(0, 12 * (1 - fA)); ctx.font = font(28, 800, true); const fw = ctx.measureText('FAST FORWARD').width;
+      // (2026-11-28, "make the videos funnier") it doesn't always say the same thing
+      const FFT = ['FAST FORWARD', 'SKIPPING THE BORING BIT', 'SPEEDING THINGS UP', 'ZOOOOM'], fft = FFT[Math.floor((this.ffStart ?? (this.ffStart = T)) * 7) % FFT.length];
+      ctx.save(); ctx.globalAlpha *= fA; ctx.translate(0, 12 * (1 - fA)); ctx.font = font(28, 800, true); const fw = Math.min(ctx.measureText(fft).width, x1 - x0 - 300);
       if (ffK < 0.5) this.lay = null;
-      this.fitText(ctx, 'FAST FORWARD', x1 - 20, gy, x1 - x0 - 300, 28, 800, true, COL.white, 'right', 16);
+      this.fitText(ctx, fft, x1 - 20, gy, x1 - x0 - 300, 28, 800, true, COL.white, 'right', 16);
       const ph = (T * 2.2) % 1;
       for (let i = 0; i < 2; i++) {
         const ix = x1 - 20 - fw - 46 + i * 17; ctx.globalAlpha = fA * (0.55 + 0.45 * Math.max(0, Math.sin((ph - i * 0.3) * TAU)));

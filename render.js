@@ -27,6 +27,7 @@ RVB.RS = RS;
 const { TD } = require('./td-game.js');
 const { TDCam } = require('./td-cam.js');
 const FO = require('./faceoff.js');
+const Fun = require('./fun.js');   // (2026-11-28) the fun layer: captions, reaction faces, the hidden duck, prompts (looks and sound only)
 const CO = require('./coldopen.js');
 const { Cliff } = require('./cliffhanger.js');
 const E = RVB._, { DEF, ATK } = require('./td.js');
@@ -281,6 +282,17 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   let pkEndAt = null;
   const TOFF = TEASE / FPS;
   const INTRO = (rules.intro || {}).on !== false && thumbCv && introInfo ? Math.round(FPS * ((rules.intro || {}).seconds || 2.6)) : 0, IOFF = TOFF + INTRO / FPS;
+  // (2026-11-28, Rellz: "make the videos funnier ... prompts with context ... viewer retention") the fun layer (fun.js, the same in
+  // all three games): comic captions with cartoon stings on big moments, reaction faces, a hidden golden duck to spot, and two
+  // context prompts (find the duck; still sure about your pick?), in a lane above the combo counter. Looks and sound only.
+  const FU = rules.fun || {}, fEnd = finale ? Math.min(finale.t, 70) : 55;
+  const FUN = FU.on === false ? null : Fun.create({ seed, cues: pkCalls, font: (s, w = 800) => E.font(s, w), maxCaps: FU.maxCaps ?? 4, capGap: FU.capGap ?? 7,
+    box: { x0: 130, y0: 460, x1: 950, y1: 1320 }, duck: { from: IOFF + 8, to: IOFF + Math.max(12, fEnd * 0.8) }, laneY: 1180,
+    prompts: [{ at: IOFF + 1.2, dur: 3.2, text: 'FIND THE HIDDEN GOLDEN DUCK', icon: 'duck' },
+      { at: IOFF + fEnd * 0.36, dur: 2.6, text: 'LIKE IF YOU\'RE ENJOYING THE BATTLE', icon: 'heart', col: '#FDA4AF' },
+      { at: IOFF + fEnd * 0.6, dur: 2.8, text: 'STILL SURE ABOUT YOUR PICK?', col: '#7DD3FC' }],
+    words: { last: ['IT\'S GETTING SWEATY', 'NO PRESSURE', 'HOLD IT!', 'NOT LIKE THIS', 'CLUTCH TIME', 'HE HAD ONE JOB'] } });
+  let lastCall = false;   // (the fun layer's last-chance prompt)
   for (let i = 0; i < MAXFRAMES; i++) {
     ctx.setTransform(RS, 0, 0, RS, 0, 0);
     const z0 = game.cam && game.cam.z, punch = muOn && MU.pulse !== false && game.cam && game.phase === 'fight' && game.fightT > FIGHT - 6 ? Music.pulse(mp, i / FPS + IOFF) : 0;
@@ -315,6 +327,13 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
       if (i === 0 && !firstCv) { firstCv = createCanvas(W * RS, H * RS); firstCv.getContext('2d').drawImage(canvas, 0, 0); }
       const left = game.phase === 'outro' && game.outroLen ? game.outroLen - game.outroT : 9;
       if (firstCv && left < 0.45 && !game.holdOutro) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = Math.min(1, (0.45 - left) / 0.4); ctx.drawImage(firstCv, 0, 0); ctx.globalAlpha = 1; }
+    }
+    if (FUN && game.phase === 'fight') {
+      ctx.setTransform(RS, 0, 0, RS, 0, 0);
+      // (the Short may freeze before the finale: at CLR.at of it, while attackers are still on the field, so go by the earlier)
+      const fEff = finale ? Math.min(finale.t - ((rules.cliffhanger || {}).lead ?? 0.5), (rules.cliffhanger || {}).at ? finale.t * rules.cliffhanger.at : Infinity) : Infinity;
+      if (!lastCall && finale && game.fightT >= fEff - 7) { lastCall = true; FUN.trigger({ text: process.env.LONG === '1' ? 'LOCK IN YOUR PICK NOW!' : 'LAST CHANCE TO LOCK IN YOUR PICK', dur: 2.6, col: '#FCA5A5' }, i / FPS + IOFF); }
+      FUN.draw(ctx, i / FPS + IOFF, { quiet: !!finale && game.fightT > fEff - 2.5 });
     }
     // (testing: STILL_BUILD=1 saves a still while builders are halfway through an upgrade, the first four times)
     if (stills && process.env.STILL_BUILD) { const tw = game.towers.find(t => t.upWork && !t.upWork.shot && (game.fightT - t.upWork.t0) / (t.upWork.end - t.upWork.t0) > 0.5); if (tw && (global.__nb = (global.__nb || 0) + 1) <= 4) { tw.upWork.shot = true; fs.writeFileSync(path.join(OUT, `still-build-${String(i).padStart(5, '0')}.png`), canvas.toBuffer('image/png')); } }
@@ -383,7 +402,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     if (PK && (PK.commentator !== false || PK.crowd !== false)) {
       const ORACLE = path.join(__dirname, 'sfx', 'oracle'), oracle = fs.existsSync(path.join(ORACLE, 'call-first-blood.wav'));
       const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: IOFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5), ...(oracle ? { dir: ORACLE } : {}),
-        bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) / gain : 0, voice: (oracle ? (PK.oracleVoice ?? 0.62) : (PK.voice ?? 0.62)) / gain, max: PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, gap: PK.callGap ?? 6 ,
+        bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) / gain : 0, voice: (oracle ? (PK.oracleVoice ?? 0.62) : (PK.voice ?? 0.62)) / gain, max: PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: FUN ? FUN.stings() : [], avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], gap: PK.callGap ?? 6 ,
         ...(BL ? { bus: vBus, fade: BL.fade || [0.06, 0.35], wet: BL.wet ?? 0.4, soft: BL.soft !== false, beat: mp && BL.onBeat !== false ? mp.beat : 0, dips: vDips } : {}) });
       console.log(`Commentator: ${said.length ? said.join(', ') : 'quiet'}; crowd ${PK.crowd !== false ? `on, ${pkCrowd.length} swells` : 'off'}`);
     }
@@ -446,6 +465,11 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   if (kinds.has('clock')) cands.push(['rewind', `This Tower Sends Them Back In Time ⏪`]);
   if (require('./td-worlds.js').WORLDS[map]) cands.push(['world', `${mapName} Is NOT What You Think... 👀`]);
   // (2026-11-28, Rellz: "make more clickbait videos ... as many funny creative clickbait ideas") more hooks, each still true
+  // (2026-11-28, Rellz: "make the videos funnier ... clickbait ... viewer retention") funny hooks, each still true
+  cands.push(['duck', `There's A Golden Duck Hiding In This Siege 🦆`]);
+  cands.push(['chill', `${bossShort} Has ZERO Chill 😂`]);
+  if ((game.stat.spells || []).length >= 1) cands.push(['merchant', `The Merchant Sold Them WHAT?! 💀`]);
+  if (kinds.has('hex')) cands.push(['chicken2', `Why Are They Turning Into CHICKENS? 🐔😂`]);
   cands.push(['impossible', `This Base Is IMPOSSIBLE To Break... Right? 🤨`]);
   cands.push(['weakspot', `${bossShort} Found The Weak Spot... 👀`]);
   cands.push(['strongest', `${bossShort} vs The Strongest Base Yet 🏰`]);
@@ -494,6 +518,8 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     episode, golden: golden || undefined, finale: finale ? +finale.t.toFixed(1) : undefined,
     built: game.stat.built, upgrades: game.stat.upgrades, fell, lowBase: low, spells: game.stat.spells, related: related ? related.id : undefined,
   };
+  // (2026-11-28) the hidden duck: the description asks viewers to comment the time they spotted it (rewatch bait)
+  if (FUN) { meta.description = `${meta.description}\n\n${FUN.duckLine()}`.slice(0, 4900); meta.fun = FUN.meta(); }
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta, null, 2));
   const mb = stills ? 0 : (fs.statSync(final).size / 1048576).toFixed(1);
   console.log(`Done in ${((Date.now() - t0) / 1000).toFixed(0)} s: ${stills ? 'stills' : final} (${mb} MB, ${DUR.toFixed(1)} s long, battle ended at ${game.fightT.toFixed(1)} s) | ${title} | ${game.headline}, ${game.detail}`);
