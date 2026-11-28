@@ -43,7 +43,8 @@ const pick = RVB.rng(seed ^ 0x7D3C1A);
 // what's been posted so far: line-ups, maps and layouts rotate from the count, and titles avoid repeats
 const pastVideos = (() => { try { return fs.readFileSync(path.join(__dirname, 'videos.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean); } catch (e) { return []; } })();
 const posted = pastVideos.length;
-const slot = posted;
+// (SLOT=<n>: long-form videos (long.js) give each of their battles its own slot, so maps and line-ups differ)
+const slot = process.env.SLOT ? Number(process.env.SLOT) : posted;
 
 // ----- the battle's set-up -----
 const weighted = obj => { const e = Object.entries(obj).filter(([, w]) => w > 0), tot = e.reduce((s, [, w]) => s + w, 0); let r = pick.next() * tot; for (const [k, w] of e) if ((r -= w) <= 0) return k; return e[e.length - 1][0]; };
@@ -333,7 +334,8 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     // already know what will happen") rules.cliffhanger.at: it freezes about that far through the battle, in the thick of it
     // (attackers on the board), so nobody can tell yet how it ends
     const cutAt = CLR.at ? finale && finale.t * CLR.at : null, inThick = () => game.units.some(u => u.team === 1 && !u.dead);
-    if (CLR.on !== false && finale && !cliffed && game.phase === 'fight' && (game.fightT >= finale.t - (CLR.lead ?? 0.5) || (cutAt && game.fightT >= cutAt && inThick()))) {
+    // (LONG=1: a battle for a long-form video, which plays to its real ending: no cliffhanger)
+    if (CLR.on !== false && process.env.LONG !== '1' && finale && !cliffed && game.phase === 'fight' && (game.fightT >= finale.t - (CLR.lead ?? 0.5) || (cutAt && game.fightT >= cutAt && inThick()))) {
       cliffed = true;
       const still = createCanvas(W * RS, H * RS); still.getContext('2d').drawImage(canvas, 0, 0);
       const C = new Cliff({ W, H, RS, fps: FPS, seed, seconds: CLR.seconds || 3.4, question: 'WHO WINS?!', cta: ['SUBSCRIBE', 'TO SEE THE ENDING'], font: (s, w = 800) => E.font(s, w) });
@@ -483,6 +485,8 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   ])];
 
   const meta = {
+    // (long-form videos, long.js) who fought and who won, in a few words
+    matchup: `${bossName} vs ${baseName}`, result: (cliffed ? fullGame : game).tdWinner === 0 ? 'The base survives' : 'The base falls',
     seed, slot, seconds: +DUR.toFixed(2), title: Holiday.title(HOL, title), titleKind, holiday: HOL ? HOL.key : undefined,
     description: HOL ? `${HOL.emoji} ${HOL.line}\n\n${description}`.slice(0, 4900) : description, tags: HOL ? [...new Set([...tags, ...HOL.tags])] : tags,
     layout, map, mode, teams: pair, defense: defense.name, attack: attack.name, order: defOrder[0], warband: atkBand[0], boss: game.bossType,

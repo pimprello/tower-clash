@@ -228,5 +228,12 @@
       1.1
     ],
     "maxGap": 15
+  },
+  "long": {
+    "on": true,
+    "from": "2026-11-29",
+    "everyDays": 3,
+    "hour": 14,
+    "battles": 7
   }
 }
