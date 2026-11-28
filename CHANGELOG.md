@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28: Clickbait videos
+
+- **More clickbait hooks** (Rellz: "make more clickbait videos"): six new title kinds, each true to the battle: "This Base Is IMPOSSIBLE To Break... Right?", "<boss> Found The Weak Spot...", "<boss> vs The Strongest Base Yet", "Survive Or Fall? Comment Before The End", "POV: You're The Last Tower Standing" (3+ towers fell), "The Waves Don't Stop Coming..." (7+ waves or a golden boss). They join the rotation (no kind twice in 20 videos).
+
 ## 2026-11-28: Human narrator voices, richer colour, no overlapping banners
 
 - **New voice** (Rellz: "use a better voice not the robot voice ... like the one in circuit academy ... then add your own effects"): the fortune-teller witch is now made with Kokoro, the open neural voice family Circuit Academy uses (Piper before), from a blend of two Kokoro voices with this channel's own effects (`sfx/make_kokoro.py`, the same script in all three games: army = deep blended general with chest, grit and a field slap; tower = airy witch with a ghostly double and echo; territory = warm herald with stone-hall echoes). Same files, same mix rules (rare, blended, hall reverb).

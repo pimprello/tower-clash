@@ -443,6 +443,13 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   if (kinds.has('shrink')) cands.push(['shrink', `This Tower Shrinks Giants 😂`]);
   if (kinds.has('clock')) cands.push(['rewind', `This Tower Sends Them Back In Time ⏪`]);
   if (require('./td-worlds.js').WORLDS[map]) cands.push(['world', `${mapName} Is NOT What You Think... 👀`]);
+  // (2026-11-28, Rellz: "make more clickbait videos ... as many funny creative clickbait ideas") more hooks, each still true
+  cands.push(['impossible', `This Base Is IMPOSSIBLE To Break... Right? 🤨`]);
+  cands.push(['weakspot', `${bossShort} Found The Weak Spot... 👀`]);
+  cands.push(['strongest', `${bossShort} vs The Strongest Base Yet 🏰`]);
+  cands.push(['predict', `Survive Or Fall? Comment Before The End 👇`]);
+  if (fell >= 3) cands.push(['povlast', `POV: You're The Last Tower Standing 😰`]);
+  if (golden || game.waveN >= 7) cands.push(['nonstop', `The Waves Don't Stop Coming... 😵`]);
   const fresh = cands.filter(c => !recent.has(c[0]));
   let [titleKind, title] = (fresh.length ? fresh : cands)[Math.floor(pick.next() * (fresh.length ? fresh : cands).length)];
   // (retention, 2026-11-16) a golden boss is always in the title (the episode number left the title on 2026-11-21: Rellz)
