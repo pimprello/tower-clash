@@ -845,8 +845,11 @@ const DRAW = {
     for (let i = 0; i < 6; i++) { ctx.fillStyle = i % 2 ? '#F4F1E6' : '#E0263C'; ctx.fillRect(-40 + i * 14, -40, 14, 30); }
     ctx.restore(); roundRect(ctx, -40, -40, 80, 30, 14); ctx.lineWidth = 3.5; ctx.strokeStyle = INK; ctx.stroke();
     disc(ctx, 0, -2, 11, COL.gold, 3); ctx.font = font(16, 800); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText('$', 0, -1);
-    // the merchant himself behind his cart: standing upright, in a turban and a long coat, waving his wares
-    ctx.save(); ctx.translate(m.left ? 30 : -30, -48);
+    // the merchant himself, standing upright on the ground beside his cart (Rellz 2026-11-28: he stood on the canopy and looked
+    // bugged; "he should be next to the market"), on the side away from the base, a bit bigger, his waving arm towards the cart
+    const mx = m.left ? -62 : 62;
+    ctx.beginPath(); ctx.ellipse(mx, 22, 17, 5.5, 0, 0, TAU); ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fill();
+    ctx.save(); ctx.translate(mx, -7); ctx.scale(m.left ? 1.3 : -1.3, 1.3);
     const wave = Math.sin(t * 5) * 0.35;
     ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(-11, 22); ctx.lineTo(11, 22); ctx.lineTo(9, 0); ctx.closePath(); ctx.fillStyle = '#7C3AED'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
     ctx.fillStyle = '#FDE68A'; ctx.fillRect(-10, 8, 20, 3);

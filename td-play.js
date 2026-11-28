@@ -33,7 +33,10 @@ const PLAY = {
     for (const v of this.visits) {
       if (v.done || T < v.at) continue;
       v.done = true;
-      const side = this.base.x < AR.x + AR.w / 2 ? 1 : -1, x = clamp(this.base.x + side * 170, AR.x + 90, AR.x + AR.w - 90), y = clamp(this.base.y + 10, AR.y + 60, AR.y + AR.h - 50);
+      // (2026-11-28) the cart and the merchant beside it stay well inside the picture, even with the action camera in close (by
+      // the bottom edge only the canopy and his turban showed); only where they are drawn and where the bought magic flies
+      // from (a fixed 0.55 s flight), so no battle changes
+      const side = this.base.x < AR.x + AR.w / 2 ? 1 : -1, x = clamp(this.base.x + side * 170, AR.x + 140, AR.x + AR.w - 140), y = clamp(this.base.y + 10, AR.y + 120, AR.y + AR.h - 160);
       this.merch = { x, y, t0: T, end: T + 4.2, left: side < 0, n: v.n, sold: [] };
       this.card({ kind: 'merchant', text: v.n === 1 ? 'THE MERCHANT ARRIVES' : 'THE MERCHANT IS BACK', col: '#FDE68A' });
       this.snd('bell', { gain: 0.8 }); this.snd('coin');

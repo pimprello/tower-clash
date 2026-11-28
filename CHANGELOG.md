@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28: the merchant stands beside his cart; one voice script for all three
+
+- The merchant was drawn above his cart, standing on the striped canopy, and looked bugged: he now stands on the ground beside the cart, on the side away from the base, a little bigger, with his own shadow and his waving arm towards the cart (`drawMerchant` in `td-draw.js`). The cart is also kept well inside the picture (with the action camera in close, by the bottom edge only the canopy and his turban showed; `merchantTick` in `td-play.js`: only where it is drawn and where bought magic flies from, a fixed 0.55 s flight, so no battle changes).
+- `sfx/make_kokoro.py` updated (Army Clash's royal announcer; every narrator now uses this channel's effects). The witch's lines are unchanged and were not remade.
+
 ## 2026-11-28: clearer scoreboard, fast-forward in the panel, calls kept on screen
 
 - The two big numbers now say what they count: **BASE HEALTH · n TOWERS** under the defenders' %, **TROOPS LEFT** under the attackers' number (the base and warband names were there before and the two numbers looked like the same kind of score).
