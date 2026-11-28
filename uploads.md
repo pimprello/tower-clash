@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-11-28 21:16 | A Black Hole Opened On The Battlefield 🕳️ | Survived! | https://youtube.com/shorts/zfg_o-jsgJw |
 | 2026-11-28 19:04 | Wait For The Last Wave... 😳 | Survived! | https://youtube.com/shorts/iul6EGP4A9s |
 | 2026-11-27 22:18 | They Just Kept Coming... 🐜 | Survived! | https://youtube.com/shorts/aYgnAVyz_5o |
 | 2026-11-27 13:21 | Nothing Survives These Towers... Right? 💀 | Fallen! | https://youtube.com/shorts/W6xxmkPEPx8 |
