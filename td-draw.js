@@ -1078,8 +1078,11 @@ const DRAW = {
     // island and YouTube's top bar cover it") the logo and the hook line that sat up there are gone; the scoreboard starts below
     this.hudN = this.hudN || [b.hp, left];
     this.hudN = [b.hp, left].map((v, i) => (Math.abs(v - this.hudN[i]) < 0.5 ? v : this.hudN[i] + (v - this.hudN[i]) * 0.3));
-    const rows = [['DEFENDERS', `${Math.max(0, Math.round(this.hudN[0]))}%`, `${D.BASE_NAME[b.style] || 'THE BASE'} · ${this.towers.filter(x => !x.dead).length} TOWERS`],
-      ['ATTACKERS', String(Math.round(this.hudN[1])), this.atkBand[0].replace(/^THE /, '')]];
+    // (2026-11-28, "make it easy to understand everything") the two big numbers say what they count: the base's health on the left,
+    // the attackers still coming on the right
+    const nT = this.towers.filter(x => !x.dead).length;
+    const rows = [['DEFENDERS', `${Math.max(0, Math.round(this.hudN[0]))}%`, `BASE HEALTH · ${nT} TOWER${nT === 1 ? '' : 'S'}`],
+      ['ATTACKERS', String(Math.round(this.hudN[1])), 'TROOPS LEFT']];
     for (let i = 0; i < 2; i++) {
       const tm = TEAMS[i], x = i ? VW - 96 : 96, al = i ? 'right' : 'left';
       ctx.textAlign = al;
@@ -1287,7 +1290,23 @@ const DRAW = {
       }
       else next = this.pushed ? 'THE FINAL PUSH' : 'LAST WAVE';
     } else next = this.tdWinner === DEF ? 'THE BASE HOLDS' : 'THE BASE HAS FALLEN';
-    this.fitText(ctx, next, x1 - 20, gy, x1 - x0 - 300, 28, 800, true, COL.white, 'right', 16);
+    // (2026-11-28) while a quiet stretch plays faster, this line gives way to FAST FORWARD (the pill under the panel used to sit
+    // on the tower portraits and in YouTube's title area)
+    // one after the other, never on top of each other: the line slides up and out, then FAST FORWARD slides up and in
+    const ffK = clamp(this.ffA || 0, 0, 1), nA = clamp(1 - ffK * 2, 0, 1), fA = clamp(ffK * 2 - 1, 0, 1);
+    const lay0 = this.lay;   // (the layout check sees whichever of the two is mostly showing)
+    if (nA > 0.01) { ctx.save(); ctx.globalAlpha *= nA; ctx.translate(0, -12 * (1 - nA)); if (ffK >= 0.5) this.lay = null; this.fitText(ctx, next, x1 - 20, gy, x1 - x0 - 300, 28, 800, true, COL.white, 'right', 16); this.lay = lay0; ctx.restore(); }
+    if (fA > 0.01) {
+      ctx.save(); ctx.globalAlpha *= fA; ctx.translate(0, 12 * (1 - fA)); ctx.font = font(28, 800, true); const fw = ctx.measureText('FAST FORWARD').width;
+      if (ffK < 0.5) this.lay = null;
+      this.fitText(ctx, 'FAST FORWARD', x1 - 20, gy, x1 - x0 - 300, 28, 800, true, COL.white, 'right', 16);
+      const ph = (T * 2.2) % 1;
+      for (let i = 0; i < 2; i++) {
+        const ix = x1 - 20 - fw - 46 + i * 17; ctx.globalAlpha = fA * (0.55 + 0.45 * Math.max(0, Math.sin((ph - i * 0.3) * TAU)));
+        ctx.fillStyle = COL.gold; ctx.beginPath(); ctx.moveTo(ix, gy - 12); ctx.lineTo(ix + 16, gy); ctx.lineTo(ix, gy + 12); ctx.closePath(); ctx.fill();
+      }
+      this.lay = lay0; ctx.restore();
+    }
     // the towers standing, with their tier
     const live = this.towers.filter(x => !x.dead).slice(0, 9), cw = Math.min(92, (x1 - x0 - 30) / Math.max(1, live.length)), cy = y0 + 104, pr = Math.min(28, cw / 2 - 6);
     live.forEach((tw, i) => {
@@ -1334,16 +1353,8 @@ const DRAW = {
     // 4) (retention, 2026-11-16) fast forward: a small pill while a quiet stretch plays faster (td-cam.js), fading in and out
     {
       const fa = this.glide(this, 'ffA', fight && (this.warpK || 1) > 1.2 ? 1 : 0, 6);
-      if (fa > 0.02) {
-        // (Rellz 2026-11-21: it covered the panel of tower portraits) under the panel, in the empty space, centred
-        const w = 238, h = 48, x = VW / 2 - w / 2, y = 1618;
-        ctx.save(); ctx.globalAlpha = fa; ctx.translate(x - 30 * (1 - fa), y);
-        roundRect(ctx, 0, -h / 2, w, h, h / 2); ctx.fillStyle = 'rgba(8,11,20,0.82)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.stroke();
-        const ph = (t * 2.2) % 1;
-        for (let i = 0; i < 2; i++) { const ix = 22 + i * 17; ctx.globalAlpha = fa * (0.55 + 0.45 * Math.max(0, Math.sin((ph - i * 0.3) * TAU))); ctx.fillStyle = COL.gold; ctx.beginPath(); ctx.moveTo(ix, -12); ctx.lineTo(ix + 16, 0); ctx.lineTo(ix, 12); ctx.closePath(); ctx.fill(); }
-        ctx.globalAlpha = fa; ctx.textAlign = 'left'; ctx.font = font(26, 800); spaced(ctx, 3); ctx.fillStyle = COL.white; ctx.fillText('FAST FORWARD', 66, 1); spaced(ctx, 0);
-        ctx.restore(); ctx.textAlign = 'center';
-      }
+      // (drawn in the panel's what's-next line, cross-fading with it: see above)
+      void fa;
     }
     // 3) the final countdown: the last 10 seconds, big and see-through over the battle
     // (no countdown any more: there is no time limit, the battle ends when the boss or the base falls)
