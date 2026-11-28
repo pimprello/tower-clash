@@ -872,12 +872,15 @@ const DRAW = {
         const L = ['IS THAT ALL YOU GOT?', 'NICE TOWERS. SHAME.', 'KNOCK KNOCK!', "I'M HERE FOR THE BASE", 'WHO ORDERED THE BOSS?', 'BRB, WRECKING STUFF', "MOVE, I'M LATE", 'CUTE LITTLE TOWERS'];
         const txt = L[Math.floor(this.bossAt0 * 997) % L.length], a = Math.min(1, k / 0.15, (dur - k) / 0.3), z = k < 0.25 ? 0.4 + 0.6 * easeOutBack(k / 0.25) : 1;
         ctx.save(); ctx.font = font(26, 800, true); const tw = ctx.measureText(txt).width, w = tw + 36, h = 50;
-        const bx = clamp(u.x, AR.x + w / 2 + 10, AR.x + AR.w - w / 2 - 10), by = clamp(u.y - (u.r || 20) - 58, AR.y + h / 2 + 10, AR.y + AR.h - 40);
+        // above the boss, or below it when it's still up by the top edge, where the boss bar and the wave card sit (in testing the
+        // bubble hid behind the boss bar)
+        const up = u.y - (u.r || 20) - 58 >= AR.y + 200, bx = clamp(u.x, AR.x + w / 2 + 10, AR.x + AR.w - w / 2 - 10), by = up ? u.y - (u.r || 20) - 58 : Math.min(AR.y + AR.h - 60, u.y + (u.r || 20) + 58);
         ctx.globalAlpha = a; ctx.translate(bx, by); ctx.scale(z, z);
         roundRect(ctx, -w / 2, -h / 2, w, h, 18); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
         const tx = clamp(u.x - bx, -w / 2 + 24, w / 2 - 24);
-        ctx.beginPath(); ctx.moveTo(tx - 10, h / 2 - 2); ctx.lineTo(tx + 4, h / 2 + 18); ctx.lineTo(tx + 12, h / 2 - 2); ctx.closePath(); ctx.fillStyle = '#FFFFFF'; ctx.fill();
-        ctx.beginPath(); ctx.moveTo(tx - 10, h / 2); ctx.lineTo(tx + 4, h / 2 + 18); ctx.lineTo(tx + 12, h / 2); ctx.stroke();
+        const sy = up ? 1 : -1;   // the tail points at the boss, down from above or up from below
+        ctx.beginPath(); ctx.moveTo(tx - 10, sy * (h / 2 - 2)); ctx.lineTo(tx + 4, sy * (h / 2 + 18)); ctx.lineTo(tx + 12, sy * (h / 2 - 2)); ctx.closePath(); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(tx - 10, sy * h / 2); ctx.lineTo(tx + 4, sy * (h / 2 + 18)); ctx.lineTo(tx + 12, sy * h / 2); ctx.stroke();
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText(txt, 0, 2);
         ctx.restore();
       }
