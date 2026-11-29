@@ -310,11 +310,11 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
       const pic = (g, type, team) => FO.portraitCanvas((c, r) => { const U = E.UNIT[type] || E.UNIT.soldier, hum = g.opts.humans && E.HUMAN && E.HUMAN[type], sc = (r * (hum ? 0.8 : 0.72)) / U.r;
         if (hum) c.translate(0, r * 0.12); c.scale(sc, sc); if (!hum) c.rotate(-Math.PI / 2); g.drawPortrait(c, type, team); }, 210 * RS, 1);
       const IS = introInfo, sides = [
-        { col: E.TEAMS[DEF], name: IS.towerName, sub: game.defOrder[0], count: `${IS.towers} TOWERS`, portrait: IS.tower ? FO.portraitCanvas((c, r) => IS.g.drawTowerFig(c, IS.tower, r * 0.95), 210 * RS, 1) : IS.towerType ? pic(IS.g, IS.towerType, DEF) : null },
+        { col: E.TEAMS[DEF], name: IS.towerName, sub: game.defOrder[0], count: IS.towers > game.towers.length ? `UP TO ${IS.towers} TOWERS` : `${IS.towers} TOWERS` /* (2026-11-29: the battle starts with fewer, and the scoreboard counts them as they're built) */, portrait: IS.tower ? FO.portraitCanvas((c, r) => IS.g.drawTowerFig(c, IS.tower, r * 0.95), 210 * RS, 1) : IS.towerType ? pic(IS.g, IS.towerType, DEF) : null },
         { col: E.TEAMS[ATK], name: golden ? (/^THE /.test(IS.bossName) ? IS.bossName.replace(/^THE /, 'THE GOLDEN ') : 'GOLDEN ' + IS.bossName) : IS.bossName, sub: game.atkBand[0], count: `${IS.waves} WAVES`, portrait: pic(IS.g, IS.bossType, ATK) },
       ];
       RVB.RS = keepRS;
-      const fo = { W, H, RS, seed, dur: INTRO / FPS, title: null /* (the logo sat in the phone's notch area: Rellz 2026-11-21) */, tag: golden ? 'RARE GOLDEN BOSS' : '' /* (no episodes: Rellz 2026-11-21) */, question: game.hook, sides, bg: bg1, battle0: b0 };
+      const fo = { W, H, RS, seed, dur: INTRO / FPS, title: null /* (the logo sat in the phone's notch area: Rellz 2026-11-21) */, tag: golden ? 'RARE GOLDEN BOSS' : '' /* (no episodes: Rellz 2026-11-21) */, tagSide: 1 /* (beside the boss, not the towers) */, question: game.hook, sides, bg: bg1, battle0: b0 };
       FO.faceoffSounds(synth, INTRO / FPS, TOFF);
       for (let j = 0; j < INTRO; j++) {
         FO.drawFaceoff(ctx, j / FPS, fo);

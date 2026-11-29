@@ -887,7 +887,9 @@ const DRAW = {
     } }
     // (2026-11-28) the base's first hit of the battle: a little "OW!" bubble (looks only)
     { const b = this.base; if (b && this.phase === 'fight' && !this.picOnly) {
-      if (this._owT === undefined && b.hp < b.max) this._owT = T;
+      // (only when it's seen to happen: a picture of a later moment, like the cold open, never shows it)
+      if (this._owT === undefined && this._owPrev === b.max && b.hp < b.max) this._owT = T;
+      this._owPrev = b.hp;
       const k = this._owT === undefined ? -1 : T - this._owT;
       if (k >= 0 && k <= 1.3) {
         const a = Math.min(1, k / 0.1, (1.3 - k) / 0.3), z = k < 0.2 ? 0.4 + 0.6 * easeOutBack(k / 0.2) : 1, bx = clamp(b.x + 70, AR.x + 60, AR.x + AR.w - 60), by = clamp(b.y - 96, AR.y + 40, AR.y + AR.h - 40);
@@ -1246,7 +1248,8 @@ const DRAW = {
         continue;
       }
       const boss = this.bossU && !this.bossU.dead && this.phase === 'fight';
-      const y = this.glide(c, 'gy', AR.y + lerp(boss ? 112 : 70, 14 + 92 + 46, rk), 10);
+      // (2026-11-28) a quicker spring, so a card keeps clear of the roster strips as they slide in (it lagged and overlapped them)
+      const y = this.glide(c, 'gy', AR.y + lerp(boss ? 112 : 70, 14 + 92 + 46, rk), 17);
       const hasIcon = c.tk || c.spell || c.shaman || c.crystal, iconW = hasIcon ? 60 : 0;
       ctx.save(); ctx.globalAlpha = a; ctx.translate(VW / 2, y); ctx.scale(0.7 + 0.3 * inK, 0.7 + 0.3 * inK);
       ctx.font = font(c.big ? 46 : 38, 800); spaced(ctx, 2);

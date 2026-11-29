@@ -248,6 +248,13 @@ class TD extends RVB.Army {
   // the engine's chapter banners go through the same queue, as big notices
   chapter(text, col) { if (!this.ui2) return false; this.card({ text, col: col || '#FFD23F', big: true, dur: 2.2, kind: 'chapter' }); return true; }
   drawChapters() {}
+  // (2026-11-29) and so do the engine's own banners (supply drops, events, giants falling): drawn on their own they could land
+  // right on top of a card ("THE LAVA IS RISING" over another banner in a test render); the same news twice within 3 s is said once
+  banner(text, color, life = 1.6) {
+    if (!this.ui2 || this.picOnly || !this.cards) return super.banner(text, color, life);
+    if (this.cards.some(c => c.text === text && Math.abs(c.t0 - this.t) < 3)) return;
+    this.card({ text, col: color || '#FFD23F', dur: Math.max(1.6, Math.min(2.2, life)), kind: 'banner' });
+  }
   callout(u, text, col) {
     const T = this.fightT;
     if (T < (u.coAt || 0)) return;

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-29: the bug sweep (all three channels)
+
+Rellz: "make an update for all three shorts and longs make them all to the highest standard ... fix every bug major or minor". Fresh test renders of every game, stills every 1.5 s, read frame by frame.
+1. The cold open showed the base's "OW!" bubble: the teaser is a picture of a later moment, where the base was already hurt. "OW!" now comes only when the first hit is actually seen.
+2. Face-off: RARE GOLDEN BOSS sat beside the towers; it now sits beside the boss (`faceoff.js` `tagSide`).
+3. Face-off: it said "14 TOWERS" while the battle starts with 3 and the scoreboard counts them as they're built; it now says UP TO 14 TOWERS.
+4. The engine's own banners (supply drops, events, giants falling) now go through the same one-at-a-time card queue as everything else (`td.js` `banner`): in a test render one sat right under THE LAVA IS RISING. The same news twice within 3 s is said once.
+5. Cards glide faster when the roster strips slide in: one lagged behind and overlapped the top strip.
+6. Shared: the titan caption "GG BIG GUY" is now "BYE BIG GUY" ("GG" reads like the end of the battle).
+7. Shared: `long.js` can be required to check its outro card and thumbnail as stills (it still runs as a script as before).
+
 ## 2026-11-28: ENTERTAINMENT MODE (updates 66-76, all three channels)
 
 Rellz: "add a variety of crazy ideas turn this to a crazy sophisticated long prompt then execute make everything much more entertaining ... ENTERTAINMENT!!!". The brief (sent in chat): a cast not a narrator, foresight hooks, sound comedy, big readable reactions, running jokes, truthful clickbait, rhythm, never cluttered, prove it.
