@@ -1,6 +1,8 @@
 # Changelog
 
 ## 2026-11-29: the bug sweep (all three channels)
+8. Notices keep a clear 18 px gap (`noteFit` in the engine copy).
+9. Long-form: each side's name on the battle panel is written in its own colour (the boss in the attackers', the base in the defenders').
 
 Rellz: "make an update for all three shorts and longs make them all to the highest standard ... fix every bug major or minor". Fresh test renders of every game, stills every 1.5 s, read frame by frame.
 1. The cold open showed the base's "OW!" bubble: the teaser is a picture of a later moment, where the base was already hurt. "OW!" now comes only when the first hit is actually seen.
