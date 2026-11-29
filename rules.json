@@ -1,4 +1,5 @@
 {
+  "brand": {"on": true, "top": "#4B2FB0", "mid": "#2E1A78", "bottom": "#100830", "rays": 0.045},
   "schedule": {
     "timeZone": "Europe/London",
     "hours": [

@@ -21,6 +21,8 @@ const Music = require('./music.js');
 RVB.makeCanvas = (w, h) => createCanvas(w, h);
 const D = require('./td-data.js');
 const rules = JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8'));
+// (2026-11-29) the channel's own colour round the battlefield, like its profile picture and banner (rules.brand; engine.js background)
+RVB.BRAND = rules.brand && rules.brand.on !== false && process.env.BRAND !== '0' ? rules.brand : null;
 const VID = rules.video || {};
 const FPS = 60, W = 1080, H = 1920, SR = 48000, RS = Math.max(1, Math.min(2, Number(process.env.SCALE || VID.scale || 1)));
 RVB.RS = RS;
