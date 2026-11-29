@@ -285,7 +285,9 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   // (2026-11-28, Rellz: "make the videos funnier ... prompts with context ... viewer retention") the fun layer (fun.js, the same in
   // all three games): comic captions with cartoon stings on big moments, reaction faces, a hidden golden duck to spot, and two
   // context prompts (find the duck; still sure about your pick?), in a lane above the combo counter. Looks and sound only.
-  const FU = rules.fun || {}, fEnd = finale ? Math.min(finale.t, 70) : 55;
+  // (2026-11-29) a Short can freeze at cliffhanger.at of the finale, and fast-forwarded stretches make the video shorter than the
+  // fight, so everything the fun layer times (the duck, the prompts, a guest) is placed within 85% of that point
+  const FU = rules.fun || {}, fEnd = finale ? Math.min(finale.t * (process.env.LONG === '1' ? 1 : ((rules.cliffhanger || {}).at || 1)), 70) * 0.85 : 45;
   const FUN = FU.on === false ? null : Fun.create({ seed, cues: pkCalls, font: (s, w = 800) => E.font(s, w), maxCaps: FU.maxCaps ?? 4, capGap: FU.capGap ?? 7,
     box: { x0: 130, y0: 460, x1: 950, y1: 1320 }, duck: { from: IOFF + 8, to: IOFF + Math.max(12, fEnd * 0.8) }, laneY: 1180,
     guest: { self: 'tower', from: IOFF + 12, to: IOFF + fEnd * 0.75, chance: process.env.FUN_GUEST === '1' ? 1 : undefined },   // (FUN_GUEST=1: always, for testing)
@@ -408,6 +410,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
       const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: IOFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5), ...(oracle ? { dir: ORACLE } : {}),
         bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) / gain : 0, voice: (oracle ? (PK.oracleVoice ?? 0.62) : (PK.voice ?? 0.62)) / gain, max: PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: FUN ? FUN.stings() : [], avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6 ,
         ...(BL ? { bus: vBus, fade: BL.fade || [0.06, 0.35], wet: BL.wet ?? 0.4, soft: BL.soft !== false, beat: mp && BL.onBeat !== false ? mp.beat : 0, dips: vDips } : {}) });
+      if (FUN && FUN.guest && !said.some(x => / guest$/.test(x))) FUN.dropGuest();   // (2026-11-29: no line, no claim of a guest)
       console.log(`Commentator: ${said.length ? said.join(', ') : 'quiet'}; crowd ${PK.crowd !== false ? `on, ${pkCrowd.length} swells` : 'off'}`);
     }
     const L = new Float32Array(frames), R = new Float32Array(frames);

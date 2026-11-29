@@ -14,6 +14,9 @@ Rellz: "make an update for all three shorts and longs make them all to the highe
 9. Long-form: each side's name on the battle panel is written in its own colour (the boss in the attackers', the base in the defenders').
 10. The wave cards and the scoreboard number the waves in the order they start: with pacing a later wave can start first, and a test render read WAVE 5 · FROM THE SKY, then WAVE 4 · WAR MAGES while the scoreboard said 6/6 (`waveShown`, looks only; `waveNow`, which the gold bank reads, is untouched).
 11. The boss's taunt bubble and the base's "OW!" never show in the cold open (the boss said "MOVE, I'M LATE" in the teaser and again later).
+12. The hidden duck always shows: it was held back while captions were quiet (e.g. during the roster strips), and then the description would have promised a duck that never appeared.
+13. A guest star only when the line fits before the video freezes: otherwise there's no voice, and now no title or description line claiming one either (`dropGuest`).
+14. The fun layer's timings (the duck, the prompts, a guest) sit within 85% of the point where the Short freezes: a Short freezes at 80% of the finale, and fast-forwarded stretches make the video shorter than the fight, so something timed later could have come after the freeze.
 
 ## 2026-11-28: ENTERTAINMENT MODE (updates 66-76, all three channels)
 
