@@ -167,7 +167,7 @@
     "vampSecs": 8,
     "modes": {
       "hill": 1,
-      "tug": 1,
+      "tug": 0,
       "siege": 1
     },
     "hillScore": true,
