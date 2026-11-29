@@ -1,47 +1,138 @@
 [
  {
-  "id": "iul6EGP4A9s",
-  "date": "2026-11-28 19:04",
-  "title": "Wait For The Last Wave... 😳",
-  "seed": 728419858,
-  "slot": 67,
-  "seconds": 69.5,
-  "titleKind": "lastwave",
-  "layout": "cross",
-  "map": "enchanted",
-  "mode": "swarm",
+  "id": "le2Np-xDS8A",
+  "date": "2026-11-29 17:15",
+  "title": "Survive Or Fall? Comment Before The End 👇",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Bone Colossus vs The Oakshield Garrison",
+  "colors": [
+   "#FFB0BA",
+   "#A6EFE6"
+  ],
+  "result": "The base falls",
+  "seed": 1048523012,
+  "slot": 70,
+  "seconds": 61.15,
+  "titleKind": "predict",
+  "layout": "snake",
+  "map": "pyramid",
+  "mode": "lava",
   "teams": [
-   "LIME",
-   "PURPLE"
+   "TEAL",
+   "RED"
   ],
-  "defense": "WEIRD SCIENCE",
-  "attack": "THE IRON LEGION",
-  "order": "HOUSE OF THE EMBER WALL",
+  "defense": "DARK ARTS",
+  "attack": "THE BONE TIDE",
+  "order": "THE OAKSHIELD GARRISON",
   "warband": "THE HOLLOW CROWN RAIDERS",
-  "boss": "deathknight",
-  "power": 0.524,
-  "winner": "SURVIVED!",
-  "winTeam": 0,
-  "detail": "THE BASE HOLDS AT 46% · 10 TOWERS STANDING",
+  "boss": "bonecolossus",
+  "power": 1.031,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE HOLLOW CROWN RAIDERS BREAK THE TEMPLE",
   "cliffhanger": true,
-  "fight": 52.8,
-  "episode": 68,
-  "finale": 66,
-  "built": 7,
-  "upgrades": 14,
-  "fell": 0,
-  "lowBase": 95,
-  "spells": [
-   "meteor",
-   "rage",
-   "wartotem"
-  ],
-  "related": "aYgnAVyz_5o",
+  "fight": 45.5,
+  "episode": 71,
+  "finale": 56.8,
+  "built": 10,
+  "upgrades": 4,
+  "fell": 7,
+  "lowBase": 81,
+  "spells": [],
+  "related": "GWR_J0Djz4c",
+  "fun": {
+   "duckAt": 16.6,
+   "guest": "23.2s army",
+   "captions": [
+    "14.1s OOF",
+    "39.9s ON FIRE",
+    "49.0s YIKES"
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "19.7s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "22.7s GUEST STAR: ARMY CLASH'S ANNOUNCER",
+    "29.0s STILL SURE ABOUT YOUR PICK?",
+    "49.0s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
   "thumb": "set",
   "views": 0,
   "likes": 0,
   "comments": 0,
-  "secs": 70,
-  "published": "2026-11-28T19:06:04Z"
+  "secs": 62,
+  "published": "2026-11-29T17:16:25Z"
+ },
+ {
+  "id": "GWR_J0Djz4c",
+  "date": "2026-11-29 13:19",
+  "title": "The Waves Don't Stop Coming... 😵",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Acid Leviathan vs Keepers of the Last Light",
+  "colors": [
+   "#FFC7BE",
+   "#B4F2C4"
+  ],
+  "result": "The base falls",
+  "seed": 156208141,
+  "slot": 69,
+  "seconds": 62.6,
+  "titleKind": "nonstop",
+  "layout": "bridge",
+  "map": "frozen",
+  "mode": "swarm",
+  "teams": [
+   "GREEN",
+   "CORAL"
+  ],
+  "defense": "ARCHERS AND CANNONS",
+  "attack": "THE WITCH COVEN",
+  "order": "KEEPERS OF THE LAST LIGHT",
+  "warband": "THE BONE TIDE",
+  "boss": "acidwyrm",
+  "power": 2.66,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE BONE TIDE BREAKS THE KEEP",
+  "cliffhanger": true,
+  "fight": 46.4,
+  "episode": 70,
+  "finale": 58,
+  "built": 8,
+  "upgrades": 3,
+  "fell": 4,
+  "lowBase": 99,
+  "spells": [
+   "wartotem"
+  ],
+  "related": "zfg_o-jsgJw",
+  "fun": {
+   "duckAt": 27.7,
+   "captions": [
+    "13.1s CALCULATED",
+    "20.1s RAMPAGE",
+    "50.0s PLOT TWIST"
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "20.0s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "29.5s STILL SURE ABOUT YOUR PICK?",
+    "50.9s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "thumb": "set",
+  "views": 4,
+  "likes": 0,
+  "comments": 0,
+  "secs": 63,
+  "published": "2026-11-29T13:20:35Z"
  }
 ]

@@ -1,8 +1,8 @@
 # View stats
 
-Updated 2026-11-28 19:08 UTC. 1 videos, 0 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-11-29 17:18 UTC. 2 videos, 0 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 0. Median views per video: 0.
+Total views: 4. Median views per video: 0.
 
 ### By upload hour (UK time)
 
@@ -73,4 +73,5 @@ Total views: 0. Median views per video: 0.
 
 | Views | Likes | Title |
 | --- | --- | --- |
-| 0 | 0 | Wait For The Last Wave... 😳 |
+| 4 | 0 | The Waves Don't Stop Coming... 😵 |
+| 0 | 0 | Survive Or Fall? Comment Before The End 👇 |
