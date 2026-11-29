@@ -518,7 +518,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
 
   const meta = {
     // (long-form videos, long.js) who fought and who won, in a few words
-    matchup: `${bossName} vs ${baseName}`, colors: [E.TEAMS[ATK].l || E.TEAMS[ATK].c, E.TEAMS[DEF].l || E.TEAMS[DEF].c], result: (cliffed ? fullGame : game).tdWinner === 0 ? 'The base survives' : 'The base falls',
+    matchup: `${golden ? bossName.replace(/^(The )?/, 'The Golden ') : bossName} vs ${order}`, /* (2026-11-29: the names the face-off shows; the base's name never appears on screen) */ colors: [E.TEAMS[ATK].l || E.TEAMS[ATK].c, E.TEAMS[DEF].l || E.TEAMS[DEF].c], result: (cliffed ? fullGame : game).tdWinner === 0 ? 'The base survives' : 'The base falls',
     seed, slot, seconds: +DUR.toFixed(2), title: Holiday.title(HOL, title), titleKind, holiday: HOL ? HOL.key : undefined,
     description: HOL ? `${HOL.emoji} ${HOL.line}\n\n${description}`.slice(0, 4900) : description, tags: HOL ? [...new Set([...tags, ...HOL.tags])] : tags,
     layout, map, mode, teams: pair, defense: defense.name, attack: attack.name, order: defOrder[0], warband: atkBand[0], boss: game.bossType,
