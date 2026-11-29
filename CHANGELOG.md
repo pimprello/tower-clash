@@ -4,6 +4,10 @@
 
 Rellz: "remove the tug of war rope thing from tower clash it looks weird". The Tug of War mode (the rope along the path with a knot the attackers push) no longer comes up: `rules.picks.modes.tug` is 0, so the mode roll in `render.js` skips it (King of the Hill and the Siege stay, at the same odds as each other). The code stays in `td-picks.js`, so setting it back to 1 brings it back. Army Clash's own Tug of War is a different thing and is unchanged.
 
+## 2026-11-29: the battlefield's rim closes at the bottom (long-form)
+
+Rellz, on the first Territory Clash long: "fix longs border should be here". The battlefield in the landscape layout ran to the bottom edge of the picture, so its white rim had no bottom. It now ends 22 px above the bottom (a little smaller: Army/Tower 940x934, Territory 860x932) and the rim goes all the way round (`long.js` `landPlan`, `landFrames`).
+
 ## 2026-11-29: each channel's own look, title cards and effects (all three channels)
 
 Rellz: "fix all ui and bugs, also give some personality to each channel especially for longs they all have that black theme, make their themes resemble their pfp/banner ... add effects like booms shakes pops sfx like risers but not too much ... visually easy to understand yet complex and beautiful".
