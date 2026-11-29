@@ -454,7 +454,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   cands.push(['anything', `Can ANYTHING Stop ${bossName}? 😨`]);
   cands.push(['unstoppable', `${bossShort} Is UNSTOPPABLE?! 🔥`]);
   cands.push(['towerfight', `They Brought ${bossName} To A Tower Fight 💀`]);
-  cands.push(['ending', `Only 1% Can Predict This Ending 🤔`]);
+  cands.push(['ending', `Can YOU Predict This Ending? 🤔`]);   // (2026-11-29: no made-up stats, it said "Only 1%")
   cands.push(['lastwave', `Wait For The Last Wave... 😳`]);
   cands.push(['last10', `The Last 10 Seconds Are INSANE 🤯`]);
   // (Rellz 2026-11-23: "11 Towers vs 8 Waves... I don't like titles like that") no "X Towers vs Y" counting titles: hooks instead

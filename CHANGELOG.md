@@ -17,6 +17,7 @@ Rellz: "make an update for all three shorts and longs make them all to the highe
 12. The hidden duck always shows: it was held back while captions were quiet (e.g. during the roster strips), and then the description would have promised a duck that never appeared.
 13. A guest star only when the line fits before the video freezes: otherwise there's no voice, and now no title or description line claiming one either (`dropGuest`).
 14. The fun layer's timings (the duck, the prompts, a guest) sit within 85% of the point where the Short freezes: a Short freezes at 80% of the finale, and fast-forwarded stretches make the video shorter than the fight, so something timed later could have come after the freeze.
+15. Title: "Only 1% Can Predict This Ending" was a made-up number; it's now "Can YOU Predict This Ending? 🤔".
 
 ## 2026-11-28: ENTERTAINMENT MODE (updates 66-76, all three channels)
 
