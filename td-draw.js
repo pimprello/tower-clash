@@ -866,7 +866,7 @@ const DRAW = {
   drawMvp(ctx) {
     const t = this.t, T = this.fightT;
     // (2026-11-28, "make the videos funnier") the boss walks in with a taunt in a comic speech bubble for a few seconds (looks only)
-    { const u = this.bossU; if (u && !u.dead && this.bossAt0 !== undefined && !this.picOnly) {
+    { const u = this.bossU; if (u && !u.dead && this.bossAt0 !== undefined && !this.picOnly && !this.noUi) {   // (never in the cold open: noUi)
       const k = T - this.bossAt0 - 0.6, dur = 2.8;
       if (k >= 0 && k <= dur) {
         const L = ['IS THAT ALL YOU GOT?', 'NICE TOWERS. SHAME.', 'KNOCK KNOCK!', "I'M HERE FOR THE BASE", 'WHO ORDERED THE BOSS?', 'BRB, WRECKING STUFF', "MOVE, I'M LATE", 'CUTE LITTLE TOWERS'];
@@ -886,7 +886,7 @@ const DRAW = {
       }
     } }
     // (2026-11-28) the base's first hit of the battle: a little "OW!" bubble (looks only)
-    { const b = this.base; if (b && this.phase === 'fight' && !this.picOnly) {
+    { const b = this.base; if (b && this.phase === 'fight' && !this.picOnly && !this.noUi) {
       // (only when it's seen to happen: a picture of a later moment, like the cold open, never shows it)
       if (this._owT === undefined && this._owPrev === b.max && b.hp < b.max) this._owT = T;
       this._owPrev = b.hp;
@@ -1141,7 +1141,7 @@ const DRAW = {
     // the wave and the clock
     const px = VW / 2, py = 282, pw = 196, ph = 90, urgent = this.phase === 'fight' && !!this.overtime;
     ctx.font = font(26, 800); spaced(ctx, 3); ctx.textAlign = 'center'; ctx.fillStyle = COL.gold;
-    ctx.fillText(this.overtime ? 'OVERTIME' : this.waveNow ? `WAVE ${Math.min(this.waveNow, this.waveN)}/${this.waveN}` : 'GET READY', px, 224); spaced(ctx, 0);
+    ctx.fillText(this.overtime ? 'OVERTIME' : this.waveNow ? `WAVE ${Math.min(this.waveShown || this.waveNow, this.waveN)}/${this.waveN}` : 'GET READY', px, 224); spaced(ctx, 0);
     roundRect(ctx, px - pw / 2, py - ph / 2, pw, ph, ph / 2); ctx.fillStyle = '#121A2D'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = urgent ? COL.gold : COL.frame; ctx.stroke();
     const pulse = urgent ? 1 + 0.06 * Math.max(0, Math.cos((t % 1) * Math.PI)) : 1;
     ctx.save(); ctx.translate(px, py + 22); ctx.scale(pulse, pulse);

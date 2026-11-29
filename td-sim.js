@@ -100,8 +100,12 @@ const SIM = {
       if (w.done || T < w.at || (PC && !w.go)) continue;
       if (!w.started) {
         w.started = true; w.startT = T; this.waveNow = Math.max(this.waveNow, w.i + 1);
-        if (w.boss && !w.mini) this.card({ kind: 'wave', text: `WAVE ${w.i + 1} · ${BOSSES[this.bossType] ? BOSSES[this.bossType].name : 'THE BOSS'}`, col: '#FF5A5A', big: true });
-        else this.card({ kind: 'wave', text: `WAVE ${w.i + 1} · ${w.name}`, col: COL.gold, sub: w.native ? 'NATIVES OF THIS LAND · STRONGER ON HOME GROUND' : undefined });
+        // (2026-11-29, looks only) the cards and the scoreboard number the waves in the order they start: with pacing, a later wave
+        // can start before an earlier one, and the cards read WAVE 5 then WAVE 4 in a test render (waveNow, which the gold bank
+        // reads, is untouched)
+        this.waveShown = (this.waveShown || 0) + 1; const wn = this.waveShown;
+        if (w.boss && !w.mini) this.card({ kind: 'wave', text: `WAVE ${wn} · ${BOSSES[this.bossType] ? BOSSES[this.bossType].name : 'THE BOSS'}`, col: '#FF5A5A', big: true });
+        else this.card({ kind: 'wave', text: `WAVE ${wn} · ${w.name}`, col: COL.gold, sub: w.native ? 'NATIVES OF THIS LAND · STRONGER ON HOME GROUND' : undefined });
         this.snd(w.boss ? 'roar' : 'alarm', { gain: w.boss ? 1 : 0.6 });
         if (w.boss && !w.mini) { this.chapter('THE BOSS WAVE', '#FF5A5A'); }
         w.next = T;

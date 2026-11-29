@@ -12,6 +12,8 @@ Rellz: "make an update for all three shorts and longs make them all to the highe
 7. Shared: `long.js` can be required to check its outro card and thumbnail as stills (it still runs as a script as before).
 8. Notices keep a clear 18 px gap (`noteFit` in the engine copy).
 9. Long-form: each side's name on the battle panel is written in its own colour (the boss in the attackers', the base in the defenders').
+10. The wave cards and the scoreboard number the waves in the order they start: with pacing a later wave can start first, and a test render read WAVE 5 · FROM THE SKY, then WAVE 4 · WAR MAGES while the scoreboard said 6/6 (`waveShown`, looks only; `waveNow`, which the gold bank reads, is untouched).
+11. The boss's taunt bubble and the base's "OW!" never show in the cold open (the boss said "MOVE, I'M LATE" in the teaser and again later).
 
 ## 2026-11-28: ENTERTAINMENT MODE (updates 66-76, all three channels)
 
