@@ -76,7 +76,7 @@ const pair = pairs[slot % pairs.length];
 RVB.setTeams(pair[0], pair[1]);
 const events = (rules.events || []).map(type => ({ type }));
 
-const optsFor = (power, s) => ({ map, layout, target: FIGHT, fixedLength: FIGHT + OUTRO, outroSecs: OUTRO, ui: 2, art: 2, anim: true, humans: (rules.ui || {}).humans !== false, noRings: !!(rules.ui || {}).noRings, ...((rules.ui || {}).blood && rules.ui.blood.on ? { blood: rules.ui.blood } : {}), shine: { on: true, gloss: 1, rim: 1, damage: true, screen: 1, density: 1.6 }, remains: true, clean: true, smooth: true, tdPace: PACE,
+const optsFor = (power, s) => ({ ...(process.env.LONG === '1' ? { landHud: true } : {}) /* (2026-11-29: the long's side-column treasury, td-draw.js) */, map, layout, target: FIGHT, fixedLength: FIGHT + OUTRO, outroSecs: OUTRO, ui: 2, art: 2, anim: true, humans: (rules.ui || {}).humans !== false, noRings: !!(rules.ui || {}).noRings, ...((rules.ui || {}).blood && rules.ui.blood.on ? { blood: rules.ui.blood } : {}), shine: { on: true, gloss: 1, rim: 1, damage: true, screen: 1, density: 1.6 }, remains: true, clean: true, smooth: true, tdPace: PACE,
   tdMode: mode, attack, towers: defense.towers, defOrder, atkBand, events, power, seed: s, pacing: rules.pacing, slay: process.env.SLAY === '0' ? null : rules.slay, ...(PK ? { picks: Object.assign({}, PK, { on: true, holiday: HOL ? HOL.key : null }) } : {}) });
 
 // ----- balance on the spot: quick headless battles with this set-up and other dice, aiming at an even chance -----
@@ -216,7 +216,8 @@ async function main() {
   const stillAt = process.env.STILL_AT ? process.env.STILL_AT.split(',').map(Number) : [2, 6, 15, 30, 45, 58];
   // ----- music (rules.music, music.js, shared with Army Clash): an original soundtrack written from the seed, following the
   // battle; the camera punches in on the beat in the last seconds, and the outro fades into the cover frame so the replay loops -----
-  const MU = rules.music || {}, muOn = MU.on !== false;
+  // (2026-11-29) a long-form battle never fades back into its first frame at the end: that's the Shorts' seamless loop
+  const MU = Object.assign({}, rules.music || {}, process.env.LONG === '1' ? { loop: false } : {}), muOn = MU.on !== false;
   // (Rellz 2026-11-21: "make the music match the theme of the map ... less robotic") the map picks both the style and its
   // instruments: plucked strings and hand drums in the sands, flute in the forests and groves, glassy bells over the snow, the
   // clouds, the candy and the crystal caves, a synth arpeggio under neon and the rainbow, war drums in the furnace and the ruins
@@ -295,7 +296,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
       { at: IOFF + fEnd * 0.36, dur: 2.6, text: 'LIKE IF YOU\'RE ENJOYING THE BATTLE', icon: 'heart', col: '#FDA4AF' },
       { at: IOFF + fEnd * 0.6, dur: 2.8, text: 'STILL SURE ABOUT YOUR PICK?', col: '#7DD3FC' }],
     words: { last: ['IT\'S GETTING SWEATY', 'NO PRESSURE', 'HOLD IT!', 'NOT LIKE THIS', 'CLUTCH TIME', 'HE HAD ONE JOB'] } });
-  let lastCall = false, ffWas = false, ffCrick = 0;   // (the fun layer's last-chance prompt; crickets on fast-forward)
+  let lastCall = false, ffWas = false, ffCrick = 0, landOutro = null;   // (the fun layer's last-chance prompt; crickets on fast-forward)
   for (let i = 0; i < MAXFRAMES; i++) {
     ctx.setTransform(RS, 0, 0, RS, 0, 0);
     const z0 = game.cam && game.cam.z, punch = muOn && MU.pulse !== false && game.cam && game.phase === 'fight' && game.fightT > FIGHT - 6 ? Music.pulse(mp, i / FPS + IOFF) : 0;
@@ -331,6 +332,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
       const left = game.phase === 'outro' && game.outroLen ? game.outroLen - game.outroT : 9;
       if (firstCv && left < 0.45 && !game.holdOutro) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = Math.min(1, (0.45 - left) / 0.4); ctx.drawImage(firstCv, 0, 0); ctx.globalAlpha = 1; }
     }
+    if (landOutro == null && game.phase !== 'fight') landOutro = i / FPS + IOFF;   // (the long's landscape layout hands back here)
     if (FUN && game.phase === 'fight') {
       ctx.setTransform(RS, 0, 0, RS, 0, 0);
       // (the Short may freeze before the finale: at CLR.at of it, while attackers are still on the field, so go by the earlier)
@@ -517,6 +519,8 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   ])];
 
   const meta = {
+    // (2026-11-29) for the long-form video's landscape layout (long.js): when the siege itself starts and when the outro begins
+    land: { intro: +IOFF.toFixed(3), outro: landOutro == null ? null : +landOutro.toFixed(3), hud: process.env.LONG === '1' },
     // (long-form videos, long.js) who fought and who won, in a few words
     matchup: `${golden ? bossName.replace(/^(The )?/, 'The Golden ') : bossName} vs ${order}`, /* (2026-11-29: the names the face-off shows; the base's name never appears on screen) */ colors: [E.TEAMS[ATK].l || E.TEAMS[ATK].c, E.TEAMS[DEF].l || E.TEAMS[DEF].c], result: (cliffed ? fullGame : game).tdWinner === 0 ? 'The base survives' : 'The base falls',
     seed, slot, seconds: +DUR.toFixed(2), title: Holiday.title(HOL, title), titleKind, holiday: HOL ? HOL.key : undefined,

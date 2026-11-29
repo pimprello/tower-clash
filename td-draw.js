@@ -1371,6 +1371,24 @@ const DRAW = {
       strokeText(ctx, tw.tier >= 5 ? 'MAX' : `T${tw.tier}`, cx, cy + pr + 12, tw.tier >= 5 ? COL.gold : COL.white, INK, 4);
       if (t - tw.upT < 0.6 || t - (tw.t0 || -9) < 0.6) { ctx.beginPath(); ctx.arc(cx, cy, pr + 7, 0, TAU); ctx.lineWidth = 3; ctx.strokeStyle = `rgba(255,210,63,${1 - Math.min(t - tw.upT, t - tw.t0) / 0.6})`; ctx.stroke(); }
     });
+    // (2026-11-29, LONG=1) the treasury and the towers again, laid out for the long-form video's side column (two rows of five):
+    // drawn below the frame's usual area (y 1614+), which the long crops and the Shorts never draw (looks only)
+    if (this.opts.landHud) {
+      const lx = 60, ly = 1614, lw = 430, l2 = this.towers.filter(x => !x.dead).slice(0, 10), cw2 = (lw - 24) / 5, pr2 = 27;
+      roundRect(ctx, lx, ly, lw, 232, 18); ctx.fillStyle = 'rgba(8,11,20,0.92)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = COL.frame; ctx.stroke();
+      ctx.save(); ctx.translate(lx + 34, ly + 34); ctx.scale(bump, bump); disc(ctx, 0, 0, 16, COL.gold, 3); ctx.font = font(18, 800); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText('$', 0, 1); ctx.restore();
+      this.fitText(ctx, `${Math.round(this.goldShown)} GOLD`, lx + 60, ly + 34, 240, 32, 800, true, COL.gold, 'left', 18);
+      this.fitText(ctx, `${l2.length} TOWER${l2.length === 1 ? '' : 'S'}`, lx + lw - 18, ly + 34, 140, 24, 800, true, 'rgba(255,255,255,0.7)', 'right', 14);
+      l2.forEach((tw, i) => {
+        const cx = lx + 12 + cw2 * (i % 5 + 0.5), cy = ly + 98 + Math.floor(i / 5) * 84, U = UNIT[tw.u.type];
+        disc(ctx, cx, cy, pr2 + 3, tw.tier >= 5 ? COL.gold : tw.tier === 4 && tw.el ? ELEM[tw.el].col : STONE, 3);
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, pr2, 0, TAU); ctx.clip(); ctx.fillStyle = STONE_D; ctx.fillRect(cx - pr2, cy - pr2, pr2 * 2, pr2 * 2); ctx.translate(cx, cy); const s2 = clamp(pr2 * 0.8 / U.r, 0.3, 1.6); ctx.scale(s2, s2);
+        try { this.drawPortrait(ctx, tw.u.type, DEF); } catch (e) { /* no portrait */ }
+        ctx.restore();
+        ctx.font = font(17, 800); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        strokeText(ctx, tw.tier >= 5 ? 'MAX' : `T${tw.tier}`, cx, cy + pr2 + 11, tw.tier >= 5 ? COL.gold : COL.white, INK, 4);
+      });
+    }
     ctx.textBaseline = 'alphabetic';
   },
   drawTally(ctx) {
