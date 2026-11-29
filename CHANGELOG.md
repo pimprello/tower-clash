@@ -4,6 +4,10 @@
 
 Rellz: "remove the tug of war rope thing from tower clash it looks weird". The Tug of War mode (the rope along the path with a knot the attackers push) no longer comes up: `rules.picks.modes.tug` is 0, so the mode roll in `render.js` skips it (King of the Hill and the Siege stay, at the same odds as each other). The code stays in `td-picks.js`, so setting it back to 1 brings it back. Army Clash's own Tug of War is a different thing and is unchanged.
 
+## 2026-11-29: a steadier camera
+
+Rellz: "dont move the camera that much, cinematic zoom in on important events, update all 3". Tower Clash's camera already sits in close on the front in one long shot (Rellz, 2026-11-16: "moves less but also zooms in more ... rarely goes fully zoomed out") and cuts in closer only for the big moments (the boss, a tower or wall falling, the base under heavy attack, the finale). Now it holds even stiller between them (`td-cam.js`): the dead zone the action can move in before the framing follows is half as big again (150 -> 230 px at zoom 1), the drift when it does is slower (0.55 -> 0.38), the zoom only changes when the action's spread has really changed (by more than 0.08) and then more slowly, and the close-ups for the big moments come at most every 10 s (was 7), so each one counts.
+
 ## 2026-11-29: the battlefield's rim closes at the bottom (long-form)
 
 Rellz, on the first Territory Clash long: "fix longs border should be here". The battlefield in the landscape layout ran to the bottom edge of the picture, so its white rim had no bottom. It now ends 22 px above the bottom (a little smaller: Army/Tower 940x934, Territory 860x932) and the rim goes all the way round (`long.js` `landPlan`, `landFrames`).

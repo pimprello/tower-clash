@@ -89,7 +89,7 @@ class TDCam extends RVB.Director {
       if (e.type !== 'spot' || (e.prio || 0) < 75) continue;
       if (this.t < (this.spotNext || 0) && (e.prio || 0) < 82) continue;
       want(e.prio, () => {
-        this.spotNext = this.t + 7;
+        this.spotNext = this.t + 10;   // (2026-11-29: 7 s -> 10 s, so the close-ups stay special)
         this.start('spot', { prio: e.prio, dur: Math.max(3, e.dur || 2.5), x: e.x, y: e.y, follow: e.follow, z: clamp((e.z || 1.6) + 0.25, 1.7, 2.05), spd: 1.3, zspd: 1 });
       });
     }
@@ -99,9 +99,11 @@ class TDCam extends RVB.Director {
       if (this.shot && this.t - this.shot.t0 < 4.6) return;
       const f = this.front(); this.start('focus', { prio: 10, dur: 99, x: f.x, y: f.y, z: f.z, spd: 0.55, zspd: 0.35, track: false });
     } else if (this.shot.kind === 'focus') {
-      const f = this.front(), sh = this.shot, dz = 150 / sh.z, dx = f.x - sh.x, dy = f.y - sh.y, d = Math.hypot(dx, dy);
-      if (d > dz) { const k = Math.min(1, dt * 0.55) * (d - dz) / d; sh.x += dx * k; sh.y += dy * k; }
-      sh.z += (f.z - sh.z) * Math.min(1, dt * 0.25);
+      // (2026-11-29, Rellz: "dont move the camera that much, cinematic zoom in on important events") a wider dead zone and a slower
+      // drift, so the long shot holds still until the action has really moved; the big moments still cut in close
+      const f = this.front(), sh = this.shot, dz = 230 / sh.z, dx = f.x - sh.x, dy = f.y - sh.y, d = Math.hypot(dx, dy);
+      if (d > dz) { const k = Math.min(1, dt * 0.38) * (d - dz) / d; sh.x += dx * k; sh.y += dy * k; }
+      if (Math.abs(f.z - sh.z) > 0.08) sh.z += (f.z - sh.z) * Math.min(1, dt * 0.15);
     }
   }
 }
