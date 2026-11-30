@@ -1,5 +1,150 @@
 [
  {
+  "id": "EROcjNL7I6k",
+  "date": "2026-11-30 13:16",
+  "title": "Ironhorn vs The Strongest Base Yet 🏰",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Ironhorn vs The Lantern Guard",
+  "colors": [
+   "#E0C4FF",
+   "#B4F2C4"
+  ],
+  "result": "The base falls",
+  "seed": 687517383,
+  "slot": 72,
+  "seconds": 63.47,
+  "titleKind": "strongest",
+  "layout": "three",
+  "map": "swamp",
+  "mode": "escort",
+  "teams": [
+   "GREEN",
+   "PURPLE"
+  ],
+  "defense": "COSMIC WONDERS",
+  "attack": "THE HORDE",
+  "order": "THE LANTERN GUARD",
+  "warband": "THE RUSTED HAMMER",
+  "boss": "ironhorn",
+  "power": 0.735,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE RUSTED HAMMER BREAKS THE KEEP",
+  "cliffhanger": true,
+  "fight": 48,
+  "episode": 73,
+  "finale": 59.9,
+  "built": 8,
+  "upgrades": 3,
+  "fell": 0,
+  "lowBase": 100,
+  "spells": [
+   "rage",
+   "beartrap",
+   "meteor",
+   "wolves"
+  ],
+  "related": "Wz-9joWXVrI",
+  "fun": {
+   "duckAt": 29.4,
+   "captions": [
+    "13.9s OOF",
+    "36.6s CALCULATED",
+    "45.2s ON A ROLL",
+    "53.5s BONK"
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "20.5s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "30.3s STILL SURE ABOUT YOUR PICK?",
+    "51.9s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "thumb": "set",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 64,
+  "published": "2026-11-30T13:18:05Z"
+ },
+ {
+  "id": "Wz-9joWXVrI",
+  "date": "2026-11-29 21:18",
+  "title": "This Base Is IMPOSSIBLE To Break... Right? 🤨",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Titan vs Wardens of the Grey Pass",
+  "colors": [
+   "#FFD2A6",
+   "#B2D0FF"
+  ],
+  "result": "The base falls",
+  "seed": 1984263121,
+  "slot": 71,
+  "seconds": 62.77,
+  "titleKind": "impossible",
+  "layout": "twin",
+  "map": "bombed",
+  "mode": "bossrush",
+  "teams": [
+   "BLUE",
+   "ORANGE"
+  ],
+  "defense": "FIRE AND ACID",
+  "attack": "THE TITAN MARCH",
+  "order": "WARDENS OF THE GREY PASS",
+  "warband": "FROSTFANG RAIDERS",
+  "boss": "titan",
+  "power": 0.787,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "FROSTFANG RAIDERS BREAK THE FORTRESS",
+  "cliffhanger": true,
+  "fight": 49.3,
+  "episode": 72,
+  "finale": 61.6,
+  "built": 7,
+  "upgrades": 2,
+  "fell": 0,
+  "lowBase": 100,
+  "spells": [
+   "beartrap",
+   "meteor",
+   "quake",
+   "goldtotem",
+   "spikes",
+   "phoenix"
+  ],
+  "related": "le2Np-xDS8A",
+  "fun": {
+   "duckAt": 31.3,
+   "captions": [
+    "14.1s OOF",
+    "23.8s DOUBLE TROUBLE",
+    "37.8s THE BIGGER THEY ARE..."
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "20.9s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "30.9s STILL SURE ABOUT YOUR PICK?",
+    "51.4s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "thumb": "set",
+  "views": 13,
+  "likes": 0,
+  "comments": 0,
+  "secs": 63,
+  "published": "2026-11-29T21:19:20Z"
+ },
+ {
   "id": "le2Np-xDS8A",
   "date": "2026-11-29 17:15",
   "title": "Survive Or Fall? Comment Before The End 👇",
@@ -61,7 +206,7 @@
    ]
   },
   "thumb": "set",
-  "views": 0,
+  "views": 12,
   "likes": 0,
   "comments": 0,
   "secs": 62,
@@ -129,7 +274,7 @@
    ]
   },
   "thumb": "set",
-  "views": 4,
+  "views": 24,
   "likes": 0,
   "comments": 0,
   "secs": 63,

@@ -1,8 +1,8 @@
 # View stats
 
-Updated 2026-11-29 17:18 UTC. 2 videos, 0 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-11-30 13:20 UTC. 4 videos, 1 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 4. Median views per video: 0.
+Total views: 49. Median views per video: 24.
 
 ### By upload hour (UK time)
 
@@ -23,6 +23,7 @@ Total views: 4. Median views per video: 0.
 
 | Day | Videos | Median views | Total views |
 | --- | --- | --- | --- |
+| 2026-11-29 | 1 | 24 | 24 |
 
 ### By layout
 
@@ -73,5 +74,7 @@ Total views: 4. Median views per video: 0.
 
 | Views | Likes | Title |
 | --- | --- | --- |
-| 4 | 0 | The Waves Don't Stop Coming... 😵 |
-| 0 | 0 | Survive Or Fall? Comment Before The End 👇 |
+| 24 | 0 | The Waves Don't Stop Coming... 😵 |
+| 13 | 0 | This Base Is IMPOSSIBLE To Break... Right? 🤨 |
+| 12 | 0 | Survive Or Fall? Comment Before The End 👇 |
+| 0 | 0 | Ironhorn vs The Strongest Base Yet 🏰 |
