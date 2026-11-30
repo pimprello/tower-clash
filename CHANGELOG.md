@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-11-30: polish pass (wave cards, the boss's taunt, the cliffhanger, the long outro)
+
+Rellz: "improve logic, overlays, ui and everything make everything visually pleasing and fix all visual bugs". Full test renders of all three games were checked second by second at full size, and every bug found was fixed:
+
+- **Wave cards are never behind** (`td.js` `card()`): a new wave's card goes to the front of the queue and replaces an older wave's card that is still waiting; the cards that were waiting go after it, and a small one that would then be more than 2.5 s late is dropped. A test had the card saying WAVE 5 while the scoreboard read WAVE 7/8 (three waves came in a row while other cards waited their turn).
+- **The boss's taunt bubble keeps clear of the cards** (`td-draw.js`): it is placed in screen terms, under the card lane and the boss bar; zoomed in, it had slid under WAR SHAMAN · HASTE.
+
+Shared with the other two games:
+
+- **The cliffhanger** (`cliffhanger.js`): the storm of reaction faces now rises only in the lower part of the frame (y 1560 to 1030) and fades out below the words, so no face sits on WHO WINS?! or SUBSCRIBE TO SEE THE ENDING; and the frozen picture goes soft over half a second (a blur made once from the frozen frame), so the question stands out from whatever cards and bubbles were up at the freeze (a test had a boss's speech bubble peeking out from behind WHO WINS?!).
+- **The fun layer** (`fun.js`): a `hold` option lets a game keep the prompt lane clear while a card of its own sits next to it (a prompt due then waits, one already up bows out early with its usual fade). Only Army Clash uses it, for its WHO WINS? poll; without it nothing changes.
+- **Long-form videos** (`long.js`): the info card's lines are centred in the card with even gaps, the results rows are never taller than 92 px, and when the results card has room left a dashed YOUR SCORE box asks viewers to keep count. The outro now moves: it is drawn frame by frame (the rays turn slowly and the sparkles twinkle, HOW MANY DID YOU GET RIGHT? pops in, the score line fades up, the two video tiles slide in from the sides, SUBSCRIBE pops and then breathes with a ring, with a whoosh and a pop), everything is settled by 1.4 s and stays put so YouTube's end-screen elements sit on still placeholders, and the last half second fades to black. The old outro's push-in had zoomed to 1.43x by the end, cutting off the edges of the tiles and the headline. If drawing it fails, the still with a gentle push-in is used as before.
+
+Already-posted videos don't change; the next scheduled posts show it.
+
 ## 2026-11-29: Tug of War is out of Tower Clash
 
 Rellz: "remove the tug of war rope thing from tower clash it looks weird". The Tug of War mode (the rope along the path with a knot the attackers push) no longer comes up: `rules.picks.modes.tug` is 0, so the mode roll in `render.js` skips it (King of the Hill and the Siege stay, at the same odds as each other). The code stays in `td-picks.js`, so setting it back to 1 brings it back. Army Clash's own Tug of War is a different thing and is unchanged.

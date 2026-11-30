@@ -874,7 +874,13 @@ const DRAW = {
         ctx.save(); ctx.font = font(26, 800, true); const tw = ctx.measureText(txt).width, w = tw + 36, h = 50;
         // above the boss, or below it when it's still up by the top edge, where the boss bar and the wave card sit (in testing the
         // bubble hid behind the boss bar)
-        const up = u.y - (u.r || 20) - 58 >= AR.y + 200, bx = clamp(u.x, AR.x + w / 2 + 10, AR.x + AR.w - w / 2 - 10), by = up ? u.y - (u.r || 20) - 58 : Math.min(AR.y + AR.h - 60, u.y + (u.r || 20) + 58);
+        let up = u.y - (u.r || 20) - 58 >= AR.y + 200, by = up ? u.y - (u.r || 20) - 58 : Math.min(AR.y + AR.h - 60, u.y + (u.r || 20) + 58);
+        const bx = clamp(u.x, AR.x + w / 2 + 10, AR.x + AR.w - w / 2 - 10);
+        // (2026-11-29) and in screen terms it stays under the card lane and the boss bar (the cards are drawn in frame coordinates,
+        // after the camera; zoomed in, the world's AR.y + 200 can be anywhere on screen: a test showed the bubble under WAR
+        // SHAMAN · HASTE). If it would reach up into them, it moves down below the boss.
+        { const m = ctx.getTransform(), RSx = RVB.RS || 1, lim = (AR.y + 175 + (this.layDY || 0)) * RSx;
+          if (m.d > 0 && m.b === 0 && m.d * (by - h / 2) + m.f < lim) { by = Math.max(u.y + (u.r || 20) + 58, (lim - m.f) / m.d + h / 2); up = false; } }
         ctx.globalAlpha = a; ctx.translate(bx, by); ctx.scale(z, z);
         roundRect(ctx, -w / 2, -h / 2, w, h, 18); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
         const tx = clamp(u.x - bx, -w / 2 + 24, w / 2 - 24);

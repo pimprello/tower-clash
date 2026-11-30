@@ -241,9 +241,23 @@ class TD extends RVB.Army {
     // (nothing shows over the opening story card: a notice raised under it, like the first wave's, waits until it has faded,
     // Rellz 2026-11-15 "i dont like how this overlays")
     const free = Math.max(this.t, this.ui2 ? 4.3 : 0);
-    const q = this.cards, last = q.length ? q[q.length - 1] : null, at = last ? Math.max(free, last.t0 + (last.dur || 1.9) + 0.12) : free;
+    const q = this.cards;
+    if (o.kind === 'wave') {
+      // (2026-11-29) a new wave's card jumps the queue, and replaces an older wave's card that is still waiting: in a test the
+      // scoreboard read WAVE 7/8 while the card said WAVE 5 (three waves came in a row while other cards waited their turn). The
+      // cards that were waiting go after it; a small one that would now be more than 2.5 s late is dropped.
+      for (let i = q.length - 1; i >= 0; i--) if (q[i].kind === 'wave' && q[i].t0 > this.t) q.splice(i, 1);
+      const waiting = q.filter(c => c.t0 > this.t), done = q.filter(c => c.t0 <= this.t);
+      let at = free; for (const c of done) at = Math.max(at, c.t0 + (c.dur || 1.9) + 0.12);
+      const card = Object.assign({ t0: at, dur: 1.9, want: free }, o); at += card.dur + 0.12;
+      const keep = [];
+      for (const c of waiting) { if (!c.big && at - (c.want ?? c.t0) > 2.5) continue; c.t0 = at; at += (c.dur || 1.9) + 0.12; keep.push(c); }
+      q.length = 0; q.push(...done, card, ...keep); while (q.length > 12) q.shift();
+      return;
+    }
+    const last = q.length ? q[q.length - 1] : null, at = last ? Math.max(free, last.t0 + (last.dur || 1.9) + 0.12) : free;
     if (at - free > 2.5 && !o.big) return;
-    q.push(Object.assign({ t0: at, dur: 1.9 }, o)); if (q.length > 12) q.shift();
+    q.push(Object.assign({ t0: at, dur: 1.9, want: free }, o)); if (q.length > 12) q.shift();
   }
   // the engine's chapter banners go through the same queue, as big notices
   chapter(text, col) { if (!this.ui2) return false; this.card({ text, col: col || '#FFD23F', big: true, dur: 2.2, kind: 'chapter' }); return true; }
