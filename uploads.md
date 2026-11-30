@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-11-30 21:18 | POV: You're The Last Tower Standing 😰 | Fallen! | https://youtube.com/shorts/R8s5mwrtuns |
 | 2026-11-30 17:17 | Can YOU Predict This Ending? 🤔 | Survived! | https://youtube.com/shorts/I7gExmHmEjI |
 | 2026-11-30 13:16 | Ironhorn vs The Strongest Base Yet 🏰 | Fallen! | https://youtube.com/shorts/EROcjNL7I6k |
 | 2026-11-29 21:18 | This Base Is IMPOSSIBLE To Break... Right? 🤨 | Fallen! | https://youtube.com/shorts/Wz-9joWXVrI |
