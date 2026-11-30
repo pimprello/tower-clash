@@ -5,7 +5,7 @@
 Rellz: "improve logic, overlays, ui and everything make everything visually pleasing and fix all visual bugs". Full test renders of all three games were checked second by second at full size, and every bug found was fixed:
 
 - **Wave cards are never behind** (`td.js` `card()`): a new wave's card goes to the front of the queue and replaces an older wave's card that is still waiting; the cards that were waiting go after it, and a small one that would then be more than 2.5 s late is dropped. A test had the card saying WAVE 5 while the scoreboard read WAVE 7/8 (three waves came in a row while other cards waited their turn).
-- **The boss's taunt bubble keeps clear of the cards** (`td-draw.js`): it is placed in screen terms, under the card lane and the boss bar; zoomed in, it had slid under WAR SHAMAN · HASTE.
+- **The boss's taunt bubble keeps clear of the cards** (`td-draw.js`): it is placed in screen terms, under the card lane and the boss bar; zoomed in, it had slid under WAR SHAMAN · HASTE. It now starts only when there is room for it right next to the boss (above it, or below it once the boss itself is clear of the cards), picks its side once so it never flips mid-line, and a boss that stays up behind the boss bar for 6 s says nothing (a test had the bubble pushed far below a boss hidden up there). The taunt and the base's OW! are drawn last in their pass (`drawTaunt`, `drawOw`), so nothing is drawn over them (a war shaman's totem stood on the bubble's first letter).
 
 Shared with the other two games:
 

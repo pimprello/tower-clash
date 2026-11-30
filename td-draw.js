@@ -864,33 +864,14 @@ const DRAW = {
 
   // ---------- on top of the characters (still in the battlefield's view): tower tiers and health, lightning, marks, coins ----------
   drawMvp(ctx) {
-    const t = this.t, T = this.fightT;
-    // (2026-11-28, "make the videos funnier") the boss walks in with a taunt in a comic speech bubble for a few seconds (looks only)
-    { const u = this.bossU; if (u && !u.dead && this.bossAt0 !== undefined && !this.picOnly && !this.noUi) {   // (never in the cold open: noUi)
-      const k = T - this.bossAt0 - 0.6, dur = 2.8;
-      if (k >= 0 && k <= dur) {
-        const L = ['IS THAT ALL YOU GOT?', 'NICE TOWERS. SHAME.', 'KNOCK KNOCK!', "I'M HERE FOR THE BASE", 'WHO ORDERED THE BOSS?', 'BRB, WRECKING STUFF', "MOVE, I'M LATE", 'CUTE LITTLE TOWERS'];
-        const txt = L[Math.floor(this.bossAt0 * 997) % L.length], a = Math.min(1, k / 0.15, (dur - k) / 0.3), z = k < 0.25 ? 0.4 + 0.6 * easeOutBack(k / 0.25) : 1;
-        ctx.save(); ctx.font = font(26, 800, true); const tw = ctx.measureText(txt).width, w = tw + 36, h = 50;
-        // above the boss, or below it when it's still up by the top edge, where the boss bar and the wave card sit (in testing the
-        // bubble hid behind the boss bar)
-        let up = u.y - (u.r || 20) - 58 >= AR.y + 200, by = up ? u.y - (u.r || 20) - 58 : Math.min(AR.y + AR.h - 60, u.y + (u.r || 20) + 58);
-        const bx = clamp(u.x, AR.x + w / 2 + 10, AR.x + AR.w - w / 2 - 10);
-        // (2026-11-29) and in screen terms it stays under the card lane and the boss bar (the cards are drawn in frame coordinates,
-        // after the camera; zoomed in, the world's AR.y + 200 can be anywhere on screen: a test showed the bubble under WAR
-        // SHAMAN · HASTE). If it would reach up into them, it moves down below the boss.
-        { const m = ctx.getTransform(), RSx = RVB.RS || 1, lim = (AR.y + 175 + (this.layDY || 0)) * RSx;
-          if (m.d > 0 && m.b === 0 && m.d * (by - h / 2) + m.f < lim) { by = Math.max(u.y + (u.r || 20) + 58, (lim - m.f) / m.d + h / 2); up = false; } }
-        ctx.globalAlpha = a; ctx.translate(bx, by); ctx.scale(z, z);
-        roundRect(ctx, -w / 2, -h / 2, w, h, 18); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
-        const tx = clamp(u.x - bx, -w / 2 + 24, w / 2 - 24);
-        const sy = up ? 1 : -1;   // the tail points at the boss, down from above or up from below
-        ctx.beginPath(); ctx.moveTo(tx - 10, sy * (h / 2 - 2)); ctx.lineTo(tx + 4, sy * (h / 2 + 18)); ctx.lineTo(tx + 12, sy * (h / 2 - 2)); ctx.closePath(); ctx.fillStyle = '#FFFFFF'; ctx.fill();
-        ctx.beginPath(); ctx.moveTo(tx - 10, sy * h / 2); ctx.lineTo(tx + 4, sy * (h / 2 + 18)); ctx.lineTo(tx + 12, sy * h / 2); ctx.stroke();
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText(txt, 0, 2);
-        ctx.restore();
-      }
-    } }
+    this.drawMvpTD(ctx);
+    // (2026-11-30) the boss's taunt goes last, so nothing in the world is drawn over it (a test had a war shaman's totem, drawn
+    // later in this pass, standing on the bubble's first letter)
+    this.drawTaunt(ctx);
+    this.drawOw(ctx);
+  },
+  drawOw(ctx) {
+    const T = this.fightT;
     // (2026-11-28) the base's first hit of the battle: a little "OW!" bubble (looks only)
     { const b = this.base; if (b && this.phase === 'fight' && !this.picOnly && !this.noUi) {
       // (only when it's seen to happen: a picture of a later moment, like the cold open, never shows it)
@@ -904,6 +885,47 @@ const DRAW = {
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#E11D48'; ctx.fillText('OW!', 0, 2); ctx.restore();
       }
     } }
+  },
+  // (2026-11-28, "make the videos funnier") the boss walks in with a taunt in a comic speech bubble for a few seconds (looks only:
+  // it only reads the battle; its own clock lives on the game, never read by the battle)
+  drawTaunt(ctx) {
+    const T = this.fightT, u = this.bossU;
+    if (!u || u.dead || this.bossAt0 === undefined || this.picOnly || this.noUi) return;   // (never in the cold open: noUi)
+    const dur = 2.8, r = u.r || 20, h = 50, RSx = RVB.RS || 1, m = ctx.getTransform(), flat = m.d > 0 && m.b === 0 && m.c === 0;
+    const scr = y => flat ? m.d * y + m.f : y * RSx;   // a world y on the screen, in pixels
+    // in screen terms the bubble stays under the card lane and the boss bar (the cards are drawn in frame coordinates, after the
+    // camera; zoomed in, the world's top of the arena can be anywhere on screen) and above the bottom of the battlefield
+    const lim = (AR.y + 175 + (this.layDY || 0)) * RSx, bottom = (AR.y + AR.h - 12 + (this.layDY || 0)) * RSx;
+    // (2026-11-30) it starts when there is room for it right next to the boss: above it, or below it once the boss itself is clear
+    // of the cards; the side is chosen once, so it never flips mid-line. A test had the boss up behind the boss bar and the bubble
+    // pushed far below it; a boss that stays up there for 6 s says nothing
+    if (this._tauntOf !== u) { this._tauntOf = u; this._tauntT0 = undefined; }
+    if (this._tauntT0 === undefined) {
+      if (T < this.bossAt0 + 0.6 || T > this.bossAt0 + 6) return;
+      const aboveOk = scr(u.y - r - 58 - h / 2) >= lim, belowOk = scr(u.y - r) >= lim - 20 && scr(u.y + r + 58 + h / 2) <= bottom;
+      if (!aboveOk && !belowOk) return;
+      this._tauntT0 = T; this._tauntUp = aboveOk;
+    }
+    const k = T - this._tauntT0;
+    if (k < 0 || k > dur) return;
+    const L = ['IS THAT ALL YOU GOT?', 'NICE TOWERS. SHAME.', 'KNOCK KNOCK!', "I'M HERE FOR THE BASE", 'WHO ORDERED THE BOSS?', 'BRB, WRECKING STUFF', "MOVE, I'M LATE", 'CUTE LITTLE TOWERS'];
+    const txt = L[Math.floor(this.bossAt0 * 997) % L.length], a = Math.min(1, k / 0.15, (dur - k) / 0.3), z = k < 0.25 ? 0.4 + 0.6 * easeOutBack(k / 0.25) : 1;
+    ctx.save(); ctx.font = font(26, 800, true); const tw = ctx.measureText(txt).width, w = tw + 36;
+    const up = this._tauntUp;
+    let by = up ? u.y - r - 58 : Math.min(AR.y + AR.h - 60, u.y + r + 58);
+    if (flat && m.d * (by - h / 2) + m.f < lim) by = (lim - m.f) / m.d + h / 2;   // (if the camera moves while it's up)
+    const bx = clamp(u.x, AR.x + w / 2 + 10, AR.x + AR.w - w / 2 - 10);
+    ctx.globalAlpha = a; ctx.translate(bx, by); ctx.scale(z, z);
+    roundRect(ctx, -w / 2, -h / 2, w, h, 18); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+    const tx = clamp(u.x - bx, -w / 2 + 24, w / 2 - 24);
+    const sy = up ? 1 : -1;   // the tail points at the boss, down from above or up from below
+    ctx.beginPath(); ctx.moveTo(tx - 10, sy * (h / 2 - 2)); ctx.lineTo(tx + 4, sy * (h / 2 + 18)); ctx.lineTo(tx + 12, sy * (h / 2 - 2)); ctx.closePath(); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(tx - 10, sy * h / 2); ctx.lineTo(tx + 4, sy * (h / 2 + 18)); ctx.lineTo(tx + 12, sy * h / 2); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText(txt, 0, 2);
+    ctx.restore();
+  },
+  drawMvpTD(ctx) {
+    const t = this.t, T = this.fightT;
     // (2026-11-28, "make the videos funnier") a base in trouble sweats: under a third of its health, cartoon sweat drops fly off it,
     // faster the lower it gets (looks only)
     { const b = this.base; if (b && b.hp > 0 && b.hp / b.max < 0.34 && this.phase === 'fight' && !this.picOnly) {
