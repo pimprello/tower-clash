@@ -257,7 +257,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
       const aim = f => { const a = front(); if (!pk) return a; const w = clamp01(1 - Math.abs(f - CO.PEAK) / 0.5) * 0.6 + 0.4; return { x: a.x + (pk.x - a.x) * w, y: a.y + (pk.y - a.y) * w }; };
       const f0 = aim(0); g3.cam = { x: f0.x, y: f0.y, z: 1.35 }; g3.cine = null; g3.noUi = true;
       const ins = 8, crop = { sx: (AR.x + ins) * RS * KS, sy: (AR.y + (E.UI_DY || 0) + ins) * RS * KS, sw: (AR.w - ins * 2) * RS * KS, sh: (AR.h - ins * 2) * RS * KS };
-      const cold = new CO.ColdOpen(ctx, { fps: FPS, seconds: CT.seconds, rewind: CT.rewind, seed });
+      const cold = new CO.ColdOpen(ctx, { fps: FPS, seconds: CT.seconds, rewind: CT.rewind, seed, hook: CO_R.hook });
       for (let j = 0; j < CT.n; j++) {
         const f = j / CT.n;
         if (CT.live(j)) {
@@ -341,6 +341,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
       const fEff = finale ? Math.min(finale.t - ((rules.cliffhanger || {}).lead ?? 0.5), (rules.cliffhanger || {}).at ? finale.t * rules.cliffhanger.at : Infinity) : Infinity;
       if (!lastCall && finale && game.fightT >= fEff - 7) { lastCall = true; FUN.trigger({ text: process.env.LONG === '1' ? 'LOCK IN YOUR PICK NOW!' : 'LAST CHANCE TO LOCK IN YOUR PICK', dur: 2.6, col: '#FCA5A5' }, i / FPS + IOFF); }
       FUN.draw(ctx, i / FPS + IOFF, { quiet: !!finale && game.fightT > fEff - 2.5 });
+      if (finale && process.env.LONG !== '1') game.quietAt = fEff - 2.6;   // (the boss's taunt keeps out of the frozen frame: td-draw.js drawTaunt)
     }
     // (testing: STILL_BUILD=1 saves a still while builders are halfway through an upgrade, the first four times)
     if (stills && process.env.STILL_BUILD) { const tw = game.towers.find(t => t.upWork && !t.upWork.shot && (game.fightT - t.upWork.t0) / (t.upWork.end - t.upWork.t0) > 0.5); if (tw && (global.__nb = (global.__nb || 0) + 1) <= 4) { tw.upWork.shot = true; fs.writeFileSync(path.join(OUT, `still-build-${String(i).padStart(5, '0')}.png`), canvas.toBuffer('image/png')); } }

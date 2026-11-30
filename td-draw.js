@@ -865,8 +865,36 @@ const DRAW = {
   // ---------- on top of the characters (still in the battlefield's view): tower tiers and health, lightning, marks, coins ----------
   drawMvp(ctx) {
     this.drawMvpTD(ctx);
-    // (2026-11-30) the boss's taunt goes last, so nothing in the world is drawn over it (a test had a war shaman's totem, drawn
-    // later in this pass, standing on the bubble's first letter)
+  },
+  // (2026-11-30, Rellz: "fix all layering issues based on visual logic ... the speech bubble should be layered on top of the
+  // totem") the battle's own words go on last in the world, after every troop, tower, totem, dragon, spell, the lava, the dome and
+  // the eclipse's darkness, and after the health bars and names (the engine calls this just before the hero tag): the base's
+  // damage numbers, what the merchant sold, the boss's taunt and the base's OW!
+  drawWorldUi(ctx) {
+    const t = this.t, T = this.fightT;
+    // the base's damage, as red numbers rising off it
+    if (this.base.hits && !this.noUi) for (const h of this.base.hits) {
+      const age = t - h.t0; if (age > 1) continue;
+      const k = age / 1, y = this.base.y - 70 - 46 * easeOutCubic(k), a = Math.min(1, (1 - k) * 2.5) * Math.min(1, age / 0.08);
+      ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = font(h.d >= 4 ? 40 : 30, 800);
+      strokeText(ctx, `-${h.d >= 1 ? Math.round(h.d) : h.d.toFixed(1)}%`, this.base.x + h.x, y, '#FF5A5A', COL.ink, 7); ctx.restore();
+    }
+    // what the merchant sold: each spell as a badge (its colour, its name) rising off the cart in turn, over the battle,
+    // then fading (Rellz 2026-11-16: "improve layering logic and visual for spells ... especially when the marketplace comes")
+    if (this.merch && !this.noUi) {
+      const m = this.merch;
+      m.sold.forEach((k, i) => {
+        const at = m.t0 + 0.25 + i * 1.9, q = (T - at) / 1.6; if (q < 0 || q > 1) return;   // (rising just before it is cast)
+        const a = clamp(Math.min(q / 0.12, (1 - q) / 0.25), 0, 1), pop = easeOutBack(clamp(q / 0.15, 0, 1)), y = m.y - 92 - 70 * easeOutCubic(q), x = m.x;
+        const B = BOOK[k]; ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(pop, pop);
+        ctx.font = font(24, 800); const w = Math.min(300, ctx.measureText(B.name).width + 62);
+        roundRect(ctx, -w / 2, -22, w, 44, 22); ctx.fillStyle = 'rgba(8,11,20,0.92)'; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = B.col; ctx.stroke();
+        disc(ctx, -w / 2 + 22, 0, 14, B.col, 2.5); ctx.font = font(18, 800); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText('$', -w / 2 + 22, 1);
+        ctx.font = font(24, 800); ctx.textAlign = 'left'; strokeText(ctx, B.name, -w / 2 + 44, 2, COL.white, COL.ink, 5);
+        ctx.restore();
+      });
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    }
     this.drawTaunt(ctx);
     this.drawOw(ctx);
   },
@@ -879,7 +907,12 @@ const DRAW = {
       this._owPrev = b.hp;
       const k = this._owT === undefined ? -1 : T - this._owT;
       if (k >= 0 && k <= 1.3) {
-        const a = Math.min(1, k / 0.1, (1.3 - k) / 0.3), z = k < 0.2 ? 0.4 + 0.6 * easeOutBack(k / 0.2) : 1, bx = clamp(b.x + 70, AR.x + 60, AR.x + AR.w - 60), by = clamp(b.y - 96, AR.y + 40, AR.y + AR.h - 40);
+        // (2026-11-30) on the base's right, or its left when the right would sit in the like/comment column on screen (zoomed in,
+        // a test had it at x 973-1020)
+        // (the side is picked once, as it pops up, so it never jumps across the base)
+        if (this._owSideT !== this._owT) { const m = ctx.getTransform(), RSx = RVB.RS || 1; this._owSideT = this._owT; this._owSide = m.a > 0 && (m.a * (b.x + 116) + m.e) / RSx > 850 ? -1 : 1; }
+        const side = this._owSide || 1;
+        const a = Math.min(1, k / 0.1, (1.3 - k) / 0.3), z = k < 0.2 ? 0.4 + 0.6 * easeOutBack(k / 0.2) : 1, bx = clamp(b.x + 70 * side, AR.x + 60, AR.x + AR.w - 60), by = clamp(b.y - 96, AR.y + 40, AR.y + AR.h - 40);
         ctx.save(); ctx.globalAlpha = a; ctx.translate(bx, by); ctx.scale(z, z); ctx.rotate(0.12); ctx.font = font(30, 800, true);
         roundRect(ctx, -46, -26, 92, 52, 18); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#E11D48'; ctx.fillText('OW!', 0, 2); ctx.restore();
@@ -900,16 +933,19 @@ const DRAW = {
     // of the cards; the side is chosen once, so it never flips mid-line. A test had the boss up behind the boss bar and the bubble
     // pushed far below it; a boss that stays up there for 6 s says nothing
     if (this._tauntOf !== u) { this._tauntOf = u; this._tauntT0 = undefined; }
+    // (2026-11-30) and never in the last seconds before the Short's freeze (render.js sets quietAt), so the frozen frame behind WHO
+    // WINS?! is clean; one already up bows out early with its usual fade
+    const Q = this.quietAt ?? Infinity;
     if (this._tauntT0 === undefined) {
-      if (T < this.bossAt0 + 0.6 || T > this.bossAt0 + 6) return;
+      if (T < this.bossAt0 + 0.6 || T > this.bossAt0 + 6 || T > Q) return;
       const aboveOk = scr(u.y - r - 58 - h / 2) >= lim, belowOk = scr(u.y - r) >= lim - 20 && scr(u.y + r + 58 + h / 2) <= bottom;
       if (!aboveOk && !belowOk) return;
       this._tauntT0 = T; this._tauntUp = aboveOk;
     }
-    const k = T - this._tauntT0;
-    if (k < 0 || k > dur) return;
+    const k = T - this._tauntT0, D = Math.max(0.6, Math.min(dur, Q + 0.35 - this._tauntT0));
+    if (k < 0 || k > D) return;
     const L = ['IS THAT ALL YOU GOT?', 'NICE TOWERS. SHAME.', 'KNOCK KNOCK!', "I'M HERE FOR THE BASE", 'WHO ORDERED THE BOSS?', 'BRB, WRECKING STUFF', "MOVE, I'M LATE", 'CUTE LITTLE TOWERS'];
-    const txt = L[Math.floor(this.bossAt0 * 997) % L.length], a = Math.min(1, k / 0.15, (dur - k) / 0.3), z = k < 0.25 ? 0.4 + 0.6 * easeOutBack(k / 0.25) : 1;
+    const txt = L[Math.floor(this.bossAt0 * 997) % L.length], a = Math.min(1, k / 0.15, (D - k) / 0.3), z = k < 0.25 ? 0.4 + 0.6 * easeOutBack(k / 0.25) : 1;
     ctx.save(); ctx.font = font(26, 800, true); const tw = ctx.measureText(txt).width, w = tw + 36;
     const up = this._tauntUp;
     let by = up ? u.y - r - 58 : Math.min(AR.y + AR.h - 60, u.y + r + 58);
@@ -1058,13 +1094,6 @@ const DRAW = {
     }
     // gold from kills: the coins fly to the treasury (drawn with the panel)
     if (this.coins.length) this.coins = this.coins.filter(c => t - c.t0 < 0.8);
-    // the base's damage, as red numbers rising off it
-    if (this.base.hits && !this.noUi) for (const h of this.base.hits) {
-      const age = t - h.t0; if (age > 1) continue;
-      const k = age / 1, y = this.base.y - 70 - 46 * easeOutCubic(k), a = Math.min(1, (1 - k) * 2.5) * Math.min(1, age / 0.08);
-      ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = font(h.d >= 4 ? 40 : 30, 800);
-      strokeText(ctx, `-${h.d >= 1 ? Math.round(h.d) : h.d.toFixed(1)}%`, this.base.x + h.x, y, '#FF5A5A', COL.ink, 7); ctx.restore();
-    }
     // the sudden-death lava creeping down from the top
     if (this.lavaY && this.lavaY > AR.y) {
       const h = this.lavaY - AR.y, lg = ctx.createLinearGradient(0, AR.y, 0, this.lavaY);
@@ -1076,22 +1105,6 @@ const DRAW = {
     }
     // the mirror shift flash
     if (this.mirrorFx !== undefined && t - this.mirrorFx < 0.5) { ctx.fillStyle = `rgba(255,255,255,${0.5 * (1 - (t - this.mirrorFx) / 0.5)})`; ctx.fillRect(AR.x, AR.y, AR.w, AR.h); }
-    // what the merchant sold: each spell as a badge (its colour, its name) rising off the cart in turn, over the battle,
-    // then fading (Rellz 2026-11-16: "improve layering logic and visual for spells ... especially when the marketplace comes")
-    if (this.merch && !this.noUi) {
-      const m = this.merch;
-      m.sold.forEach((k, i) => {
-        const at = m.t0 + 0.25 + i * 1.9, q = (T - at) / 1.6; if (q < 0 || q > 1) return;   // (rising just before it is cast)
-        const a = clamp(Math.min(q / 0.12, (1 - q) / 0.25), 0, 1), pop = easeOutBack(clamp(q / 0.15, 0, 1)), y = m.y - 92 - 70 * easeOutCubic(q), x = m.x;
-        const B = BOOK[k]; ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(pop, pop);
-        ctx.font = font(24, 800); const w = Math.min(300, ctx.measureText(B.name).width + 62);
-        roundRect(ctx, -w / 2, -22, w, 44, 22); ctx.fillStyle = 'rgba(8,11,20,0.92)'; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = B.col; ctx.stroke();
-        disc(ctx, -w / 2 + 22, 0, 14, B.col, 2.5); ctx.font = font(18, 800); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText('$', -w / 2 + 22, 1);
-        ctx.font = font(24, 800); ctx.textAlign = 'left'; strokeText(ctx, B.name, -w / 2 + 44, 2, COL.white, COL.ink, 5);
-        ctx.restore();
-      });
-      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    }
     // the shield dome over the base: the engine draws its bubble on the ground, which the base itself covers, so here it gets
     // a glass skin over everything: a faint tint, a highlight that sweeps round, its rim and a soft hexagon shimmer
     if (this.sp3) for (const dm of this.sp3.domes) if (dm.base) {

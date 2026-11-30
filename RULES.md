@@ -48,3 +48,7 @@ New looks dice: Army and Tower weather `seed ^ 0x5EA7E2` (dusk with it), particl
 ## brand (2026-11-29)
 
 The frame round the battlefield in the channel's own colour, like its profile picture and banner: `top`, `mid`, `bottom` (the gradient, top to bottom), `rays` (how strong the faint white rays are). `on: false` (or `BRAND=0`) = the old near-black navy. Looks only.
+
+## coldOpen.hook (2026-11-30)
+
+Words on the cold open, so a viewer swiping past knows at once that something is coming: WAIT FOR IT... (or DON'T BLINK..., WATCH THIS..., KEEP WATCHING..., picked by the seed) pops in as the moment builds (the impact knocks it away), then HOW DID IT COME TO THIS? (or HOW DID WE GET HERE?, RUN IT BACK..., LET'S REWIND...) sits over the rewind. All are true of every cold open and none tells the result. `false` turns them off; a list of two lines (`["...", "..."]`) uses other words (keep them true, short and free of the result). The same `coldopen.js` code in all three games.
