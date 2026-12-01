@@ -4215,6 +4215,10 @@ const RVB = (() => {
       if (this.cls) this.drawClassFx(ctx, drawOrder, true);
       if (this.events) this.drawEvents(ctx);
       if (this.ext) this.drawOver(ctx);
+      // (rules.atmos, Rellz 2026-12-01: "make everything more realistic in every aspect") the light over the field: the shadows of
+      // drifting clouds, warm sun on one side and cool shade on the other, dust in the light (atmos.js; looks only), over every
+      // troop, shot and effect and under the world's words (bars, names, the hero tag)
+      if (api.ATMOS) api.ATMOS.draw(ctx, AR, this.t, this.mod === 'night' || this.weather === 'eclipse' ? 0.3 : this.weather ? 0.6 : 1);
       this.drawMvp(ctx);
       // (2026-11-30, Rellz: "fix all layering issues based on visual logic") the world's UI goes on last, over every shot, spell
       // and effect: the health bars (and, while the UI fades, the status marks), then the troops' names, then the hero tag. A

@@ -8,6 +8,7 @@ const { createCanvas, registerFont } = require('canvas');
 const GRADE_VF = (() => { try { const g = (require('./rules.json').video || {}).grade || {}; const sat = g.saturation ?? 1.4, con = g.contrast ?? 1.06, gam = g.gamma ?? 0.97;
   return sat === 1 && con === 1 && gam === 1 ? '' : `,eq=saturation=${sat}:contrast=${con}:gamma=${gam}`; } catch (e) { return ''; } })();
 const { spawn } = require('child_process');
+const POST = require('./post.js');
 const { once } = require('events');
 const crypto = require('crypto');
 const fs = require('fs');
@@ -33,7 +34,12 @@ const Fun = require('./fun.js');   // (2026-11-28) the fun layer: captions, reac
 const CO = require('./coldopen.js');
 const { Cliff } = require('./cliffhanger.js');
 const E = RVB._, { DEF, ATK } = require('./td.js');
-const OUTRO = VID.outroSeconds || 3, FIGHT = VID.fightSeconds || 60;
+// (2026-12-01, Rellz: "dont make it 7 battles 1 vid long make it 1 long battle with visible and understandable progression")
+// LONG=1 LONG_ONE=1: one long siege for the long-form video (rules.long.one: seconds, waves, acts), drawn as a 1920x1080 broadcast
+// (broadcast.js: the battlefield in the middle, the sides' live cards, the progress timeline, the story graph, the event log)
+const LONG1 = process.env.LONG === '1' && process.env.LONG_ONE === '1', LG = ((rules.long || {}).one) || {};
+const OUTRO = LONG1 ? (LG.outroSeconds || 9) : (VID.outroSeconds || 3), FIGHT = LONG1 ? Number(process.env.LONG_SECS || LG.seconds || 480) : (VID.fightSeconds || 60);
+const LWAVES = Number(process.env.LONG_WAVES || LG.waves || 28), LACTS = Number(process.env.LONG_ACTS || LG.acts || 4);   // (LONG_WAVES, LONG_ACTS: tests)
 const SECS = process.env.SECS ? Number(process.env.SECS) : FIGHT + OUTRO;
 // rules.video.pace: the battle plays at this fraction of real speed (0.85: a little slower, so every blow and every fall can be
 // seen; Rellz 2026-11-15 "it goes too fast"), so the video is about SECS / PACE long
@@ -41,6 +47,8 @@ const PACE = Math.max(0.5, Math.min(1, VID.pace || 1));
 const MAXFRAMES = Math.ceil(FPS * (SECS / PACE + 60));   // room for overtime (no time limit: the battle ends when the boss or the base falls)
 const OUT = path.join(__dirname, 'out');
 const seed = process.env.SEED ? Number(process.env.SEED) >>> 0 : crypto.randomBytes(4).readUInt32LE(0);
+// (rules.atmos, 2026-12-01) the light over the battlefield: clouds' shadows, the sun, dust (atmos.js, the same in all three games)
+RVB.ATMOS = rules.atmos && rules.atmos.on !== false && process.env.ATMOS !== '0' ? require('./atmos.js').create(seed, rules.atmos) : null;
 const pick = RVB.rng(seed ^ 0x7D3C1A);
 
 // what's been posted so far: line-ups, maps and layouts rotate from the count, and titles avoid repeats
@@ -78,14 +86,14 @@ const pair = pairs[slot % pairs.length];
 RVB.setTeams(pair[0], pair[1]);
 const events = (rules.events || []).map(type => ({ type }));
 
-const optsFor = (power, s) => ({ ...(process.env.LONG === '1' ? { landHud: true } : {}) /* (2026-11-29: the long's side-column treasury, td-draw.js) */, map, layout, target: FIGHT, fixedLength: FIGHT + OUTRO, outroSecs: OUTRO, ui: 2, art: 2, anim: true, humans: (rules.ui || {}).humans !== false, noRings: !!(rules.ui || {}).noRings, ...((rules.ui || {}).blood && rules.ui.blood.on ? { blood: rules.ui.blood } : {}), shine: { on: true, gloss: 1, rim: 1, damage: true, screen: 1, density: 1.6 }, remains: true, clean: true, smooth: true, tdPace: PACE,
+const optsFor = (power, s) => ({ ...(process.env.LONG === '1' ? { landHud: true } : {}) /* (2026-11-29: the long's side-column treasury, td-draw.js) */, ...(LONG1 ? { waves: LWAVES, acts: LACTS } : {}), map, layout, target: FIGHT, fixedLength: FIGHT + OUTRO, outroSecs: OUTRO, ui: 2, art: 2, anim: true, humans: (rules.ui || {}).humans !== false, noRings: !!(rules.ui || {}).noRings, ...((rules.ui || {}).blood && rules.ui.blood.on ? { blood: rules.ui.blood } : {}), shine: { on: true, gloss: 1, rim: 1, damage: true, screen: 1, density: 1.6 }, remains: true, clean: true, smooth: true, tdPace: PACE,
   tdMode: mode, attack, towers: defense.towers, defOrder, atkBand, events, power, seed: s, pacing: rules.pacing, slay: process.env.SLAY === '0' ? null : rules.slay, ...(PK ? { picks: Object.assign({}, PK, { on: true, holiday: HOL ? HOL.key : null }) } : {}) });
 
 // ----- balance on the spot: quick headless battles with this set-up and other dice, aiming at an even chance -----
 function quick(power, s) {
   const g = new TD(s, optsFor(power, s));
   g.fixedTicks = true; g.tickAcc = 0;
-  let k = 0; while (g.phase === 'fight' && k < FPS * 110 / PACE) { g.frame(1 / FPS); g.sfx.length = 0; k++; }
+  let k = 0; while (g.phase === 'fight' && k < FPS * (FIGHT + 50) / PACE) { g.frame(1 / FPS); g.sfx.length = 0; k++; }
   return { def: g.tdWinner === 0, T: g.fightT, hp: g.base.hp, fell: g.stat.fell.length, kills: Object.values(g.stat.towerKills).reduce((x, y) => x + y, 0), troops: g.start[1] };
 }
 // a close finish for this very battle: the dice pick which side should win (an even chance), then the attackers' strength
@@ -94,16 +102,18 @@ function quick(power, s) {
 function closeFinish() {
   const want = pick.next() < ((rules.balance || {}).target ?? 0.5) ? 'def' : 'atk';
   const t0 = Date.now(); let best = null;
-  for (let p = 0.4; p <= ((rules.slay || {}).on ? (rules.slay.maxPower ?? 5.2) : 5.2); p *= ((rules.quality || {}).fine ? 1.07 : 1.12)) {
+  // (a long siege needs stronger attackers to have a chance: the defenders' gold and upgrades pile up over many waves)
+  for (let p = 0.4; p <= (LONG1 ? (LG.maxPower || 16) : (rules.slay || {}).on ? (rules.slay.maxPower ?? 5.2) : 5.2); p *= ((rules.quality || {}).fine ? 1.07 : 1.12)) {
     const r = quick(p, seed), side = r.def ? 'def' : 'atk';
     // close: a defenders' win with the base scraped down (about 10-35%), or an attackers' win in the last seconds
-    const close = r.def ? 60 - Math.abs(r.hp - 20) * 1.2 + Math.min(r.T, 58) * 0.4 : Math.min(r.T, 59.4) * 1.1;
-    const sc = close + (side === want ? 40 : 0) - Math.max(0, r.T - 62) * 3;   // a long overtime is a worse video
+    const F = FIGHT, u = 60 / F;   // (the battle's planned length: 60 s for a Short, the numbers are the same)
+    const close = r.def ? 60 - Math.abs(r.hp - 20) * 1.2 + Math.min(r.T, F - 2) * 0.4 * u : Math.min(r.T, F - 0.6) * 1.1 * u;
+    const sc = close + (side === want ? 40 : 0) - Math.max(0, r.T - (F + 2)) * 3 * u;   // a long overtime is a worse video
     if (!best || sc > best.sc) best = { p, sc, r };
   }
   console.log(`close finish: wanted the ${want === 'def' ? 'defenders' : 'attackers'}; x${best.p.toFixed(2)} gives ${best.r.def ? 'defenders' : 'attackers'} at ${best.r.T.toFixed(1)} s, base ${Math.round(best.r.hp)}% (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   // how dramatic this battle can be made (for choosing between candidate battles: pick-seed.js)
-  closeFinish.r = best.r; closeFinish.drama = best.sc + (best.r.fell || 0) * 3 + (best.r.T >= 54 ? 10 : 0) - (best.r.T < 48 ? 15 : 0);
+  closeFinish.r = best.r; closeFinish.drama = best.sc + (best.r.fell || 0) * 3 + (best.r.T >= FIGHT * 0.9 ? 10 : 0) - (best.r.T < FIGHT * 0.8 ? 15 : 0);
   return best.sc > 0 ? best.p : null;
 }
 function tune() {
@@ -160,10 +170,12 @@ async function main() {
   const stills = process.env.STILLS === '1';
   const silent = path.join(OUT, 'video-only.mp4');
   const enc = stills ? null : ffmpeg([
-    '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', `${W * RS}x${H * RS}`, '-r', String(FPS), '-i', '-',
+    '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', LONG1 ? '1920x1080' : `${W * RS}x${H * RS}`, '-r', String(FPS), '-i', '-',
     // (2026-11-28, Rellz: "make it more saturated") a colour grade on the way out, the same in all three games: richer colour and
     // a touch more contrast (rules.video.grade; saturation 1 and contrast 1 = the old look). Looks only.
-    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p' + GRADE_VF,
+    // (2026-12-01, Rellz: "add post processing to make it look better") then the finishing pass (post.js, the same in all three
+    // games): bloom, a filmic curve, the channel's grade, a vignette and a fine grain. rules.post.on false = the old chain exactly
+    '-vf', LONG1 ? POST.vf(rules, 1920, 1080, GRADE_VF) : POST.vf(rules, W * RS, H * RS, GRADE_VF),
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', RS > 1 ? '19' : '18', '-maxrate', RS > 1 ? '34M' : '12M', '-bufsize', RS > 1 ? '68M' : '24M',
     '-profile:v', 'high', '-level', RS > 1 ? '5.2' : '4.2', '-g', String(FPS * 2), '-fps_mode', 'cfr',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
@@ -202,7 +214,7 @@ async function main() {
     }
     // the cold open's moment (coldopen.js, the same in all three games): the busiest stretch of the battle, with a bonus for
     // action that builds into it; never the first 8 s or the last 4 s, so the result stays a secret
-    { const endT = g2.lastFightT ?? g2.fightT; coldT = CO.pick(heat, { endT, minT: 8, tail: 4 }) ?? thumbT; }
+    { const endT = g2.lastFightT ?? g2.fightT; coldT = (LONG1 ? CO.pick(heat, { endT, minT: endT * 0.25, tail: endT * 0.25 }) : CO.pick(heat, { endT, minT: 8, tail: 4 })) ?? thumbT; }   // (the long's teaser: from the middle of the siege)
     if (!thumbBg) { c2.setTransform(RS, 0, 0, RS, 0, 0); g2.drawPicture(c2); thumbBg = createCanvas(W, H); thumbBg.getContext('2d').drawImage(cv2, 0, 0, W, H); }
     const tcv = createCanvas(W, H), tctx = tcv.getContext('2d');
     const keepRS = RVB.RS; RVB.RS = 1;
@@ -211,10 +223,64 @@ async function main() {
       introInfo = { g: g2, tower: best || null, towerType: best && best.u.type, towerName: best ? best.def.name : 'THE TOWERS', towers: Math.max(g2.towers.length, g2.stat.built, 1), bossType: g2.bossType, bossName: (D.BOSSES[g2.bossType] || {}).name || E.labelOf(g2.bossType), waves: g2.plan.filter(w => !w.mini).length }; }
     RVB.RS = keepRS;
     fs.writeFileSync(path.join(OUT, 'thumb.jpg'), tcv.toBuffer('image/jpeg', { quality: 0.92 }));
+    POST.still(rules, path.join(OUT, 'thumb.jpg'));   // (2026-12-01) the same finishing look as the video (post.js)
     thumbCv = createCanvas(W * RS, H * RS); thumbCv.getContext('2d').drawImage(tcv, 0, 0, W * RS, H * RS);
     console.log(`thumbnail made in ${((Date.now() - tt0) / 1000).toFixed(0)} s`);
   }
   if (director && finale) { director.fin = finale; game.finalePlan = finale; game.noLate = true; }
+  // ----- (long-form, LONG_ONE=1) the broadcast (broadcast.js): the acts come from the headless copy's waves (each act starts with
+  // its first wave), the battle's length from its ending; every frame the live state is read from the game (looks only) -----
+  let BC = null, bcState = null, BC_T = FIGHT, bcPhases = [], bcResultAt = null, bcPeakVt = null, bcThumbSc = -1, bcThumbVt = null;
+  const bcChapters = [], bcSeen = new Set();
+  if (LONG1 && fullGame) {
+    const g2 = fullGame, acts = LACTS;
+    BC_T = Math.max(10, g2.lastFightT ?? g2.fightT);
+    const normal = g2.plan.filter(w => !w.boss).sort((a, b) => a.i - b.i), nN = normal.length;
+    const NAMES = LG.names || ['FIRST CONTACT', 'THE IRON TIDE', 'THE BREAKING POINT', 'THE FINAL ASSAULT', 'NO WAY BACK', 'LAST LIGHT'];
+    for (let a = 0; a < acts; a++) {
+      const w0 = normal[Math.floor(nN * a / acts)]; if (!w0) continue;
+      const t0 = a === 0 ? 0 : (w0.startT ?? w0.at);
+      if (t0 >= BC_T - 2) break;
+      const lo = Math.floor(nN * a / acts) + 1, hi = Math.floor(nN * (a + 1) / acts);
+      bcPhases.push({ name: NAMES[a % NAMES.length], sub: `WAVES ${lo} TO ${hi}${a === acts - 1 ? ' · THEN THE BOSS' : ' · THEN AN ACT BOSS'}`, t0 });
+    }
+    bcPhases.forEach((p, i) => { p.t1 = i < bcPhases.length - 1 ? bcPhases[i + 1].t0 : BC_T; });
+    const AR0 = E.AR, dy = E.UI_DY || 0;
+    BC = require('./broadcast.js').create({ game: 'tower-clash', src: { W, H, RS }, arena: [AR0.x + 2, AR0.y + dy + 2, AR0.w - 4, AR0.h - 4], phases: bcPhases, T: BC_T,
+      sides: [{ name: game.defOrder[0], short: 'DEFENDERS', col: E.TEAMS[DEF].c }, { name: game.atkBand[0], short: 'ATTACKERS', col: E.TEAMS[ATK].c }] });
+    const GOLDC = '#FFD23F';
+    bcState = (mode, vt) => {
+      const g = game, b = g.base, t = mode === 'window' ? 0 : Math.min(g.fightT, BC_T);
+      const st = { mode, vt, t };
+      if (mode === 'window') {
+        st.windowLeft = [{ text: 'ONE BATTLE · NO CUTS', small: true }, { text: `${g.waveN} WAVES`, big: true }, { text: 'ONE BASE' }, { text: 'THE FULL SIEGE TO THE END', small: true, col: GOLDC }];
+        st.windowRight = [{ text: 'PICK A SIDE NOW', small: true }, { text: 'WILL THE BASE' }, { text: 'SURVIVE?', big: true, col: GOLDC }, { text: 'COMMENT SURVIVE OR FALL', small: true }];
+        return st;
+      }
+      const live = g.towers.filter(q => !q.dead).length, alive = g.units.filter(u => u.team === ATK && !u.dead && !u.gone && !u.tower).length, left = alive + g.reserve[ATK];
+      const hp = Math.max(0, b.hp) / (b.max || 100), atkF = left / Math.max(1, g.start[ATK]), kills = g.killLog.length + (g.killLogShifted || 0);
+      st.sides = [
+        { num: Math.max(0, Math.round(b.hp)), unit: '%', label: 'BASE HEALTH', bar: hp, sub: 'DEFENDING THE BASE', stats: [['TOWERS STANDING', live], ['TOWERS BUILT', g.stat.built], ['UPGRADES', g.stat.upgrades], ['GOLD', Math.round(g.gold)]] },
+        { num: left, label: 'ATTACKERS STILL TO COME OR ON THE FIELD', bar: atkF, sub: 'BREAKING THE BASE', stats: [['WAVE', `${Math.min(g.waveShown || 0, g.waveN)} / ${g.waveN}`], ['ON THE FIELD', alive], ['DEFEATED', kills], ['TOWERS DESTROYED', g.stat.fell.length]] },
+      ];
+      st.share = [hp / Math.max(0.001, hp + atkF)];
+      st.events = [];
+      for (const c of g.cards) if (!bcSeen.has(c) && c.t0 <= g.t && c.text && c.kind !== 'guess') { bcSeen.add(c); st.events.push({ t, text: c.text, col: c.col }); }
+      st.callouts = [];
+      if (t > 7) st.callouts.push({ id: 'stakes', title: `${g.waveN} WAVES · ONE BASE`, lines: ['THE BASE MUST OUTLAST EVERY WAVE AND THE BOSS', 'COMMENT SURVIVE OR FALL BEFORE IT ENDS'], col: GOLDC, dur: 5.5 });
+      if (t > BC_T * 0.5) st.callouts.push({ id: 'half', title: 'HALFWAY REPORT', lines: [`BASE AT ${Math.round(b.hp)}% · ${live} TOWER${live === 1 ? '' : 'S'} STANDING`, `${Math.min(g.waveShown || 0, g.waveN)} OF ${g.waveN} WAVES SENT · ${left} ATTACKERS LEFT`], col: '#7DD3FC', dur: 6 });
+      if (t > BC_T * 0.8) st.callouts.push({ id: 'pick', title: 'LOCK IN YOUR PREDICTION', lines: ['THE LAST WAVES ARE COMING', 'SURVIVE OR FALL? COMMENT NOW'], col: '#FDA4AF', dur: 5 });
+      st.onPhase = (pi, at) => { bcChapters.push({ name: bcPhases[pi].name, at }); if (FUN) { FUN.sting(at, 'whoosh', 0.45); FUN.sting(at + 0.38, 'impact', 0.42); } };
+      if (g.phase !== 'fight') {
+        if (bcResultAt == null) { bcResultAt = vt; bcChapters.push({ name: 'The result', at: vt }); if (FUN) FUN.sting(vt + 0.1, 'tada', 0.4); }
+        const win = g.tdWinner === DEF;
+        st.result = { at: bcResultAt, kicker: `AFTER ${require('./broadcast.js').mmss(BC_T)} OF SIEGE`, text: win ? 'THE BASE SURVIVED!' : 'THE BASE HAS FALLEN!', sub: win ? `${g.defOrder[0]} HOLD THE LINE` : `${g.atkBand[0]} BREAK THROUGH`, col: win ? '#4ADE80' : '#F87171',
+          lines: [`${Math.min(g.waveShown || 0, g.waveN)} WAVES · ${kills} ATTACKERS DEFEATED`, `${g.stat.built} TOWERS BUILT · ${g.stat.fell.length} DESTROYED · ${g.stat.upgrades} UPGRADES`] };
+      }
+      return st;
+    };
+  }
+  const OUTF = (mode, vt) => (LONG1 && BC ? BC.frame(canvas, bcState(mode, vt)) : canvas);
   const stillAt = process.env.STILL_AT ? process.env.STILL_AT.split(',').map(Number) : [2, 6, 15, 30, 45, 58];
   // ----- music (rules.music, music.js, shared with Army Clash): an original soundtrack written from the seed, following the
   // battle; the camera punches in on the beat in the last seconds, and the outro fades into the cover frame so the replay loops -----
@@ -241,7 +307,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   // start and flashes into the face-off (see coldopen.js). Played on a third copy of the battle (looks only). -----
   let TEASE = 0;
   const CO_R = rules.coldOpen || {}, AR = E.AR;
-  if (CO_R.on !== false && coldT > 0 && !process.env.SECS) {
+  if (CO_R.on !== false && coldT > 0 && !process.env.SECS && !LONG1) {
     const ct0 = Date.now(), g3 = new TD(seed, optsFor(power, seed)); g3.golden = golden; g3.fixedTicks = true; g3.tickAcc = 0;
     const CT = CO.make({ fps: FPS, seconds: CO_R.seconds || 3.4, rewind: CO_R.rewind !== false });
     const t0 = Math.max(4, coldT - CT.lead * PACE);
@@ -324,8 +390,8 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
       for (let j = 0; j < INTRO; j++) {
         FO.drawFaceoff(ctx, j / FPS, fo);
         if (j === 0 && muOn && MU.loop !== false && !firstCv) { firstCv = createCanvas(W * RS, H * RS); firstCv.getContext('2d').drawImage(canvas, 0, 0); }
-        if (stills) { if ([12, 30, 60, 100, INTRO - 10].includes(j)) fs.writeFileSync(path.join(OUT, `still-intro-${String(j).padStart(3, '0')}.png`), canvas.toBuffer('image/png')); }
-        else { const frame = canvas.toBuffer('raw'); if (!enc.p.stdin.write(frame)) await once(enc.p.stdin, 'drain'); }
+        if (stills) { if ([12, 30, 60, 100, INTRO - 10].includes(j)) fs.writeFileSync(path.join(OUT, `still-intro-${String(j).padStart(3, '0')}.png`), OUTF('window', j / FPS + TOFF).toBuffer('image/png')); }
+        else { const frame = OUTF('window', j / FPS + TOFF).toBuffer('raw'); if (!enc.p.stdin.write(frame)) await once(enc.p.stdin, 'drain'); }
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(b0, 0, 0); ctx.setTransform(RS, 0, 0, RS, 0, 0);
     }
@@ -353,8 +419,12 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     if (FUN && game.warpK > 1.2 && !ffWas && ffCrick < 2) { ffCrick++; FUN.sting(i / FPS + IOFF + 0.15, 'crickets', 0.8); }
     ffWas = game.warpK > 1.2;
     if (game.warpK > 1.2) { ffSecs += 1 / FPS; if (stills && game.warpK > 1.6 && !ffShot) { ffShot = true; fs.writeFileSync(path.join(OUT, `still-ff-${String(i).padStart(5, '0')}.png`), canvas.toBuffer('image/png')); } }
-    if (stills) { if (stillAt.some(s => Math.abs(i / FPS - s) < 0.5 / FPS)) fs.writeFileSync(path.join(OUT, `still-${String(Math.round(i / FPS)).padStart(2, '0')}.png`), canvas.toBuffer('image/png')); }
-    else { const frame = canvas.toBuffer('raw'); if (!enc.p.stdin.write(frame)) await once(enc.p.stdin, 'drain'); }
+    if (LONG1 && bcPeakVt == null && game.fightT >= coldT) bcPeakVt = i / FPS + IOFF;   // (the long's teaser: the most dramatic moment)
+    // (the long's thumbnail: a busy moment early in the siege, with the base still standing tall: never a hint at the ending)
+    if (LONG1 && game.phase === 'fight' && game.fightT > Math.max(14, BC_T * 0.15) && game.fightT < BC_T * 0.45 && i % 15 === 0 && game.base.hp > (game.base.max || 100) * 0.6 && !bcPhases.some(ph => game.fightT > ph.t0 - 0.5 && game.fightT < ph.t0 + 3.6)) {
+      const sc = game.units.filter(u => u.team === ATK && !u.dead && !u.gone && !u.tower).length; if (sc > bcThumbSc) { bcThumbSc = sc; bcThumbVt = i / FPS + IOFF; } }
+    if (stills) { if (stillAt.some(s => Math.abs(i / FPS - s) < 0.5 / FPS)) fs.writeFileSync(path.join(OUT, `still-${String(Math.round(i / FPS)).padStart(2, '0')}.png`), OUTF('live', i / FPS + IOFF).toBuffer('image/png')); }
+    else { const frame = OUTF('live', i / FPS + IOFF).toBuffer('raw'); if (!enc.p.stdin.write(frame)) await once(enc.p.stdin, 'drain'); }
     nFrames++;
     // ----- the cliffhanger ending (rules.cliffhanger, cliffhanger.js, the same in all three games; Rellz 2026-11-21: "instead of
     // fully ending and saying game over just end at the cliff hanger and say subscribe"): a moment before the final blow lands
@@ -413,7 +483,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     if (PK && (PK.commentator !== false || PK.crowd !== false)) {
       const ORACLE = path.join(__dirname, 'sfx', 'oracle'), oracle = fs.existsSync(path.join(ORACLE, 'call-first-blood.wav'));
       const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: IOFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5), ...(oracle ? { dir: ORACLE } : {}),
-        bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) / gain : 0, voice: (oracle ? (PK.oracleVoice ?? 0.62) : (PK.voice ?? 0.62)) / gain, max: PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: FUN ? FUN.stings() : [], avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6 ,
+        bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) / gain : 0, voice: (oracle ? (PK.oracleVoice ?? 0.62) : (PK.voice ?? 0.62)) / gain, max: LONG1 ? (LG.calls ?? 7) : (PK.maxCalls ?? 8), min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: FUN ? FUN.stings() : [], avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6 ,
         ...(BL ? { bus: vBus, fade: BL.fade || [0.06, 0.35], wet: BL.wet ?? 0.4, soft: BL.soft !== false, beat: mp && BL.onBeat !== false ? mp.beat : 0, dips: vDips } : {}) });
       if (FUN && FUN.guest && !said.some(x => / guest$/.test(x))) FUN.dropGuest();   // (2026-11-29: no line, no claim of a guest)
       console.log(`Commentator: ${said.length ? said.join(', ') : 'quiet'}; crowd ${PK.crowd !== false ? `on, ${pkCrowd.length} swells` : 'off'}`);
@@ -531,6 +601,8 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     layout, map, mode, teams: pair, defense: defense.name, attack: attack.name, order: defOrder[0], warband: atkBand[0], boss: game.bossType,
     power: +power.toFixed(3), winner: (cliffed ? fullGame : game).headline, winTeam: (cliffed ? fullGame : game).tdWinner, detail: (cliffed ? fullGame : game).detail, cliffhanger: cliffed || undefined, fight: +game.fightT.toFixed(1),
     episode, golden: golden || undefined, finale: finale ? +finale.t.toFixed(1) : undefined,
+    // (long-form, LONG_ONE=1) what long.js needs: the chapters (video seconds), the acts, the battle's length, the teaser's moment
+    long1: LONG1 ? { T: +BC_T.toFixed(1), phases: bcPhases.map(p => ({ name: p.name, t0: +p.t0.toFixed(1) })), chapters: bcChapters.map(c => ({ name: c.name, at: +c.at.toFixed(2) })), peak: bcPeakVt != null ? +bcPeakVt.toFixed(2) : null, thumbAt: bcThumbVt != null ? +bcThumbVt.toFixed(2) : null, waves: game.waveN, survived: game.tdWinner === DEF, sides: [game.defOrder[0], game.atkBand[0]], boss: bossName, map: D.TD_MAPS[map].name, kills: game.killLog.length + (game.killLogShifted || 0), built: game.stat.built, fell, lowBase: low, arn: BC ? BC.ARN : null, cols: [E.TEAMS[DEF].c, E.TEAMS[ATK].c] } : undefined,
     built: game.stat.built, upgrades: game.stat.upgrades, fell, lowBase: low, spells: game.stat.spells, related: related ? related.id : undefined,
   };
   // (2026-11-28) the hidden duck: the description asks viewers to comment the time they spotted it (rewatch bait)

@@ -18,7 +18,9 @@ const SIM = {
     if (WAVE_KINDS[kinds[0]].air) { const j = kinds.findIndex(k => !WAVE_KINDS[k].air); if (j > 0) [kinds[0], kinds[j]] = [kinds[j], kinds[0]]; }
     if (mode === 'bossrush') kinds = ['giants', 'titans', 'giants', 'titans', 'titans'];
     if (mode === 'swarm') kinds = ['swarm', 'swarm', 'infantry', 'swarm', 'swarm', 'infantry', 'swarm', 'swarm'];
-    const nNormal = mode === 'swarm' ? 8 : mode === 'bossrush' ? 4 : 5 + R.int(0, 2);       // 6 to 8 waves with the boss
+    // (2026-12-01, the long-form siege: opts.waves) one long battle of many waves, in acts, each act closed by a lesser boss
+    const LONGW = o.waves > 0 ? Math.round(o.waves) : 0;
+    const nNormal = LONGW || (mode === 'swarm' ? 8 : mode === 'bossrush' ? 4 : 5 + R.int(0, 2));       // 6 to 8 waves with the boss
     const bossAt = this.cap - (o.bossLead || 17) + R.range(-1, 1);
     const first = 3.2;
     this.plan = [];
@@ -54,6 +56,17 @@ const SIM = {
     const blist = esc.slice(0, 3).concat([boss]).concat(esc.slice(3));
     if (mode === 'bossrush') { const b2 = bpool.find(k => k !== boss) || 'titan'; this.plan.splice(2, 0, { i: 0, kind: 'boss', name: 'FIRST BOSS', at: this.plan[2] ? this.plan[2].at : 20, list: [b2], gap: 1, next: 0, k: 0, lane: 0, done: false, boss: true, mini: true }); }
     if (mode === 'escort') blist.splice(4, 0, 'livingfortress');
+    // (long-form) each act ends with a lesser boss walking in with the act's last wave (another of the warband's bosses, at a
+    // little over half the big one's health), so every act has a climax; the big boss closes the last act
+    if (LONGW && (o.acts || 0) > 1) {
+      const others = bpool.filter(k => k !== boss).concat(['titan', 'magmacolossus', 'spiderqueen', 'hydra'].filter(k => UNIT[k] && k !== boss && !bpool.includes(k)));
+      for (let a = 1; a < o.acts; a++) {
+        const wi = Math.min(this.plan.length - 1, Math.round(LONGW * a / o.acts) - 1), w0 = this.plan[wi], b2 = others[(a - 1) % Math.max(1, others.length)] || 'titan';
+        if (!w0 || !UNIT[b2]) continue;
+        const esc2 = ['soldier', 'orc', 'skeleton'].map(k => k);
+        this.plan.push({ i: 0, kind: 'boss', name: 'ACT BOSS', at: w0.at + 2.5, list: [esc2[0], b2, esc2[1], esc2[2]], gap: 0.6, next: 0, k: 0, lane: (a + 1) % this.lanes.length, done: false, boss: true, mini: true, act: a });
+      }
+    }
     this.plan.push({ i: this.plan.length, kind: 'boss', name: 'BOSS WAVE', at: bossAt, list: blist, gap: 0.5, next: 0, k: 0, lane: this.lanes.length > 1 ? 1 % this.lanes.length : 0, done: false, boss: true });
     this.plan.sort((a, b) => a.at - b.at);
     this.plan.forEach((w, i) => { w.i = i; });
@@ -105,6 +118,7 @@ const SIM = {
         // reads, is untouched)
         this.waveShown = (this.waveShown || 0) + 1; const wn = this.waveShown;
         if (w.boss && !w.mini) this.card({ kind: 'wave', text: `WAVE ${wn} · ${BOSSES[this.bossType] ? BOSSES[this.bossType].name : 'THE BOSS'}`, col: '#FF5A5A', big: true });
+        else if (w.act) { const bk = w.list.find(k => BOSSES[k]); this.card({ kind: 'wave', text: `WAVE ${wn} · ${bk ? BOSSES[bk].name : 'A BOSS'}`, col: '#FF8A5A', big: true, sub: `THE END OF ACT ${w.act}` }); }
         else this.card({ kind: 'wave', text: `WAVE ${wn} · ${w.name}`, col: COL.gold, sub: w.native ? 'NATIVES OF THIS LAND · STRONGER ON HOME GROUND' : undefined });
         this.snd(w.boss ? 'roar' : 'alarm', { gain: w.boss ? 1 : 0.6 });
         if (w.boss && !w.mini) { this.chapter('THE BOSS WAVE', '#FF5A5A'); }
