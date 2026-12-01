@@ -1,5 +1,217 @@
 [
  {
+  "id": "sTKeDEO3DrQ",
+  "date": "2026-12-01 13:20",
+  "title": "Everything Went Wrong At Once... 😰",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Siege Golem vs The Oakshield Garrison",
+  "colors": [
+   "#FFE0AE",
+   "#C7D2FE"
+  ],
+  "result": "The base survives",
+  "seed": 3712992308,
+  "slot": 75,
+  "seconds": 64.02,
+  "titleKind": "wrong",
+  "layout": "split",
+  "map": "forest",
+  "mode": "classic",
+  "teams": [
+   "INDIGO",
+   "AMBER"
+  ],
+  "defense": "THE DRAGON KEEP",
+  "attack": "THE IRON LEGION",
+  "order": "THE OAKSHIELD GARRISON",
+  "warband": "GRAVEROT LEGION",
+  "boss": "siegegolem",
+  "power": 2.66,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 77% · 10 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 47.3,
+  "episode": 76,
+  "finale": 59.1,
+  "built": 7,
+  "upgrades": 3,
+  "fell": 0,
+  "lowBase": 77,
+  "spells": [
+   "spikes",
+   "stormtotem",
+   "pkrain",
+   "growth",
+   "wartotem",
+   "meteor"
+  ],
+  "related": "R8s5mwrtuns",
+  "fun": {
+   "duckAt": 26.9,
+   "captions": [
+    "14.1s THAT HAD TO HURT",
+    "48.5s OOF",
+    "55.8s BYE BIG GUY"
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "20.3s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "29.9s STILL SURE ABOUT YOUR PICK?",
+    "52.4s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "thumb": "set",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 65,
+  "published": "2026-12-01T13:21:04Z"
+ },
+ {
+  "id": "R8s5mwrtuns",
+  "date": "2026-11-30 21:18",
+  "title": "POV: You're The Last Tower Standing 😰",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Spider Queen vs Wardens of the Grey Pass",
+  "colors": [
+   "#F9C2F0",
+   "#C2F8E2"
+  ],
+  "result": "The base falls",
+  "seed": 2154036697,
+  "slot": 74,
+  "seconds": 65.63,
+  "titleKind": "povlast",
+  "layout": "cross",
+  "map": "shroom",
+  "mode": "classic",
+  "teams": [
+   "MINT",
+   "MAGENTA"
+  ],
+  "defense": "SIEGE ENGINES",
+  "attack": "THE SAPPER GANG",
+  "order": "WARDENS OF THE GREY PASS",
+  "warband": "THE ASHEN HORDE",
+  "boss": "spiderqueen",
+  "power": 1.104,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE ASHEN HORDE BREAKS THE KEEP",
+  "cliffhanger": true,
+  "fight": 48.9,
+  "episode": 75,
+  "finale": 61.1,
+  "built": 10,
+  "upgrades": 3,
+  "fell": 5,
+  "lowBase": 79,
+  "spells": [
+   "beartrap"
+  ],
+  "related": "I7gExmHmEjI",
+  "fun": {
+   "duckAt": 34.1,
+   "guest": "24.3s territory",
+   "captions": [
+    "14.1s COMBO TIME",
+    "31.5s CALCULATED"
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "20.8s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "23.8s GUEST STAR: TERRITORY CLASH'S HERALD",
+    "30.7s STILL SURE ABOUT YOUR PICK?",
+    "54.0s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "thumb": "set",
+  "views": 19,
+  "likes": 0,
+  "comments": 0,
+  "secs": 66,
+  "published": "2026-11-30T21:19:49Z"
+ },
+ {
+  "id": "I7gExmHmEjI",
+  "date": "2026-11-30 17:17",
+  "title": "Can YOU Predict This Ending? 🤔",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Ironhorn vs Sentinels of the North Tower",
+  "colors": [
+   "#F6A8B4",
+   "#C9ECFC"
+  ],
+  "result": "The base survives",
+  "seed": 744469319,
+  "slot": 73,
+  "seconds": 65.13,
+  "titleKind": "ending",
+  "layout": "spiral",
+  "map": "furnace",
+  "mode": "siege",
+  "teams": [
+   "SKY",
+   "CRIMSON"
+  ],
+  "defense": "IRON AND THUNDER",
+  "attack": "THE WILD HUNT",
+  "order": "SENTINELS OF THE NORTH TOWER",
+  "warband": "THE NIGHT TIDE",
+  "boss": "ironhorn",
+  "power": 0.842,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 100% · 12 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 48.5,
+  "episode": 74,
+  "finale": 60.6,
+  "built": 8,
+  "upgrades": 9,
+  "fell": 0,
+  "lowBase": 100,
+  "spells": [
+   "firevent"
+  ],
+  "related": "EROcjNL7I6k",
+  "fun": {
+   "duckAt": 34,
+   "guest": "24.1s territory",
+   "captions": [
+    "26.4s CALCULATED",
+    "33.6s BIG GUY DOWN",
+    "49.8s BONK"
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "20.6s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "23.6s GUEST STAR: TERRITORY CLASH'S HERALD",
+    "30.5s STILL SURE ABOUT YOUR PICK?",
+    "53.5s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "thumb": "set",
+  "views": 2,
+  "likes": 0,
+  "comments": 0,
+  "secs": 66,
+  "published": "2026-11-30T17:18:20Z"
+ },
+ {
   "id": "EROcjNL7I6k",
   "date": "2026-11-30 13:16",
   "title": "Ironhorn vs The Strongest Base Yet 🏰",
@@ -65,7 +277,7 @@
    ]
   },
   "thumb": "set",
-  "views": 0,
+  "views": 28,
   "likes": 0,
   "comments": 0,
   "secs": 64,
@@ -138,7 +350,7 @@
    ]
   },
   "thumb": "set",
-  "views": 13,
+  "views": 42,
   "likes": 0,
   "comments": 0,
   "secs": 63,
@@ -206,7 +418,7 @@
    ]
   },
   "thumb": "set",
-  "views": 12,
+  "views": 31,
   "likes": 0,
   "comments": 0,
   "secs": 62,
@@ -274,7 +486,7 @@
    ]
   },
   "thumb": "set",
-  "views": 24,
+  "views": 41,
   "likes": 0,
   "comments": 0,
   "secs": 63,
