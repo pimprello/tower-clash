@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-01 17:31 | Star Eater Found The Weak Spot... 👀 | Fallen! | https://youtube.com/shorts/kGqxsDGmdIs |
 | 2026-12-01 13:20 | Everything Went Wrong At Once... 😰 | Survived! | https://youtube.com/shorts/sTKeDEO3DrQ |
 | 2026-11-30 21:18 | POV: You're The Last Tower Standing 😰 | Fallen! | https://youtube.com/shorts/R8s5mwrtuns |
 | 2026-11-30 17:17 | Can YOU Predict This Ending? 🤔 | Survived! | https://youtube.com/shorts/I7gExmHmEjI |
