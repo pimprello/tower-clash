@@ -21,7 +21,7 @@ const RVB = (() => {
   ];
   // neutral monsters (portals, ancient beasts) fight everyone and don't count as an army
   const MONSTERS = 9;
-  TEAMS[MONSTERS] = { name: 'MONSTERS', key: 'MONSTERS', c: '#7A8B5C', d: '#3E4A2C', l: '#C9D8A8' };
+  TEAMS[MONSTERS] = { name: 'WILD', key: 'MONSTERS', c: '#7A8B5C', d: '#3E4A2C', l: '#C9D8A8' };
   // Colour sets a team can use. setTeams('GREEN', 'PURPLE') switches the two teams before a match is made.
   const PALETTES = {
     RED: { c: COL.red, d: COL.redD, l: COL.redL },
@@ -4265,7 +4265,9 @@ const RVB = (() => {
         const Q = this._labQ, V = this.viewRect(ctx), bz = Q.length ? this.bannerZone(ctx) : null; this._labQ = null; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         // (2026-11-30) a tactic call drawn this frame counts like the hero tag: a name under it steps aside while it's up (a test had
         // HYDRA printed across SURROUND!)
-        for (const L of this.tacLabels || []) if (L.dt === this.t && L.px !== undefined) tagBox.push([L.px, L.dy, L.w, 34]);
+        // (2026-12-02) the tactic tags are drawn after the names, in the UI pass, so the names step aside from where each tag was
+        // drawn last frame (they asked for this frame's, which was never there yet: a test had SURROUND! over a CHAMPION name)
+        for (const L of this.tacLabels || []) if (L.dt !== undefined && this.t - L.dt < 0.25 && L.px !== undefined) tagBox.push([L.px, L.dy, L.w, 34]);
         // (smooth UI) names fade in and out over a few frames; a single still (no frame just before it) shows them as they are
         const live = this._labFT !== undefined && this.t >= this._labFT && this.t - this._labFT < 0.3; this._labFT = this.t;
         for (const q of Q) {
@@ -5059,6 +5061,13 @@ const RVB = (() => {
   function disc(ctx, x, y, r, fill, lw) {
     ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, TAU); ctx.fillStyle = fill; ctx.fill();
     if (lw !== 0) { ctx.lineWidth = lw || 2.5; ctx.strokeStyle = COL.ink; ctx.stroke(); }
+  }
+  // (2026-12-02) a fog bank: a soft, wide drift of mist with no edge, brightest in its middle
+  function fogBank(ctx, x, y, rx, ry, a, col = '230,236,244') {
+    ctx.save(); ctx.translate(x, y); ctx.scale(1, ry / rx);
+    const g = ctx.createRadialGradient(0, 0, rx * 0.05, 0, 0, rx);
+    g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(0.5, `rgba(${col},${(a * 0.55).toFixed(3)})`); g.addColorStop(1, `rgba(${col},0)`);
+    ctx.fillStyle = g; ctx.fillRect(-rx, -rx, rx * 2, rx * 2); ctx.restore();
   }
   function ell(ctx, x, y, rx, ry, rot, fill, lw) {
     ctx.beginPath(); ctx.ellipse(x, y, Math.max(0.5, rx), Math.max(0.5, ry), rot, 0, TAU); ctx.fillStyle = fill; ctx.fill();
@@ -5936,8 +5945,9 @@ const RVB = (() => {
       }
       if (this.freezeFx > T) { ctx.fillStyle = `rgba(160,220,255,${0.12 * Math.min(1, (this.freezeFx - T) / 0.5)})`; ctx.fillRect(AR.x, AR.y, AR.w, AR.h); }
       if (this.weather === 'fog') {
-        ctx.fillStyle = 'rgba(205,214,224,0.16)'; ctx.fillRect(AR.x, AR.y, AR.w, AR.h);
-        for (let i = 0; i < 6; i++) { const x = AR.x + ((i * 211 + t * 18) % (AR.w + 300)) - 150, y = AR.y + 120 + i * 140; ell(ctx, x, y, 220, 90, 0, 'rgba(225,232,240,0.13)', 0); }
+        ctx.fillStyle = 'rgba(205,214,224,0.08)'; ctx.fillRect(AR.x, AR.y, AR.w, AR.h);   // (2026-12-02: a lighter sheet under soft banks: the field no longer looks washed out)
+        // (2026-12-02) soft fog banks with no rim (they were flat ovals: on a dark map they read as grey blobs)
+        for (let i = 0; i < 6; i++) { const x = AR.x + ((i * 211 + t * 18) % (AR.w + 300)) - 150, y = AR.y + 120 + i * 140; fogBank(ctx, x, y, 270, 105, 0.16); }
       } else if (this.weather === 'rain') {
         ctx.fillStyle = 'rgba(20,30,60,0.14)'; ctx.fillRect(AR.x, AR.y, AR.w, AR.h);
         ctx.beginPath(); for (let i = 0; i < 80; i++) { const x = AR.x + ((i * 97.3 + t * 140) % AR.w), y = AR.y + ((i * 53.1 + t * 900) % AR.h); ctx.moveTo(x, y); ctx.lineTo(x - 6, y - 22); }
@@ -9064,7 +9074,7 @@ const RVB = (() => {
         d.done = true;
         const w = d.a.dead && !d.b.dead ? d.b : d.b.dead && !d.a.dead ? d.a : null;
         if (w) { this.banner(`${TEAMS[w.team].name} CHAMPION WINS THE DUEL!`, TEAMS[w.team].c, 1.8); this.xf.duel = labelOf(w.type); this.xf.duelTeam = w.team; if (this.camEv) this.camEv.push({ type: 'spot', follow: w, prio: 85, dur: 1.8, z: 2.2, slow: true }); }
-        else this.banner('NO WINNER: CHARGE!', COL.gold, 1.6);
+        else this.banner('THE DUEL IS A DRAW: CHARGE!', COL.gold, 1.6);
         for (const u of this.units) { u.retarget = 0; if (u.duelist && !u.dead) u.duelist = false; }
         this.snd('alarm');
       }
@@ -16833,8 +16843,8 @@ const RVB = (() => {
         // splashes where drops land
         for (let i = 0; i < 14; i++) { const p = P[i], ph = (t * 2.2 + p.p) % 1, x = AR.x + p.x * AR.w, y = AR.y + ((p.y + Math.floor(t * 2.2 + p.p) * 0.37) % 1) * AR.h; ctx.beginPath(); ctx.ellipse(x, y, 3 + ph * 9, (3 + ph * 9) * 0.4, 0, 0, TAU); ctx.lineWidth = 1.2; ctx.strokeStyle = `rgba(210,228,255,${0.5 * (1 - ph)})`; ctx.stroke(); }
       } else if (W === 'fog') {
-        ctx.fillStyle = 'rgba(214,222,232,0.1)'; ctx.fillRect(AR.x, AR.y, AR.w, AR.h);
-        for (let i = 0; i < 7; i++) { const p = P[i], x = AR.x + ((p.x * (AR.w + 500) + t * 16 * p.s) % (AR.w + 500)) - 250, y = AR.y + p.y * AR.h; ell(ctx, x, y, 260, 100, 0, 'rgba(230,236,244,0.12)', 0); }
+        ctx.fillStyle = 'rgba(214,222,232,0.06)'; ctx.fillRect(AR.x, AR.y, AR.w, AR.h);
+        for (let i = 0; i < 7; i++) { const p = P[i], x = AR.x + ((p.x * (AR.w + 500) + t * 16 * p.s) % (AR.w + 500)) - 250, y = AR.y + p.y * AR.h; fogBank(ctx, x, y, 300, 115, 0.15); }   // (2026-12-02: soft banks, no rim)
       } else if (W === 'snow') {
         ctx.fillStyle = 'rgba(235,244,255,0.05)'; ctx.fillRect(AR.x, AR.y, AR.w, AR.h);
         for (const p of P) { const x = AR.x + ((p.x * AR.w + Math.sin(t * 0.9 + p.p) * 24 + t * 18) % AR.w + AR.w) % AR.w, y = AR.y + ((p.y * AR.h + t * 70 * p.s) % AR.h); disc(ctx, x, y, 1.6 + 1.8 * p.s, 'rgba(255,255,255,0.8)', 0); }

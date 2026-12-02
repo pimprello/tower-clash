@@ -31,6 +31,8 @@ const { TD } = require('./td-game.js');
 const { TDCam } = require('./td-cam.js');
 const FO = require('./faceoff.js');
 const Fun = require('./fun.js');   // (2026-11-28) the fun layer: captions, reaction faces, prompts (looks and sound only)
+const Ambience = require('./ambience.js');   // (2026-12-02) the quiet sound of the place under the music: sea, wind, forest, fire...
+const Master = require('./master.js');   // (2026-12-02) the finishing pass for the sound: -14 LUFS, true peak, AAC 384k
 const Eggs = require('./eggs.js');   // (2026-12-02) the Easter eggs hidden in the map: the golden duck and more (looks only)
 // (2026-12-02) the places on this map where an Easter egg can hide (eggs.js): off the paths (where troops walk), the tower pads,
 // the base, the lava and the ground patches, and clear of the scenery (td-draw.js propSpots), tucked beside a tree or a rock when
@@ -312,12 +314,13 @@ async function main() {
       ];
       st.share = [hp / Math.max(0.001, hp + atkF)];
       st.events = [];
-      for (const c of g.cards) if (!bcSeen.has(c) && c.t0 <= g.t && c.text && c.kind !== 'guess') { bcSeen.add(c); st.events.push({ t, text: c.text, col: c.col }); }
+      for (const c of g.cards) if (!bcSeen.has(c) && c.t0 <= g.t && c.text && c.kind !== 'guess') { bcSeen.add(c); st.events.push({ t, text: c.text, col: c.col, big: !!c.big && c.kind !== 'chapter' }); }
       st.callouts = [];
       if (t > 7) st.callouts.push({ id: 'stakes', title: `${g.waveN} WAVES · ONE BASE`, lines: ['THE BASE MUST OUTLAST EVERY WAVE AND THE BOSS', 'COMMENT SURVIVE OR FALL BEFORE IT ENDS'], col: GOLDC, dur: 5.5 });
       if (t > BC_T * 0.5) st.callouts.push({ id: 'half', title: 'HALFWAY REPORT', lines: [`BASE AT ${Math.round(b.hp)}% · ${live} TOWER${live === 1 ? '' : 'S'} STANDING`, `${Math.min(g.waveShown || 0, g.waveN)} OF ${g.waveN} WAVES SENT · ${left} ATTACKERS LEFT`], col: '#7DD3FC', dur: 6 });
       if (t > BC_T * 0.8) st.callouts.push({ id: 'pick', title: 'LOCK IN YOUR PREDICTION', lines: ['THE LAST WAVES ARE COMING', 'SURVIVE OR FALL? COMMENT NOW'], col: '#FDA4AF', dur: 5 });
       st.onPhase = (pi, at) => { bcChapters.push({ name: bcPhases[pi].name, at }); if (FUN) { FUN.sting(at, 'whoosh', 0.45); FUN.sting(at + 0.38, 'impact', 0.42); } };
+      st.onMoment = at => { if (FUN) FUN.sting(at, 'whoosh', 0.3); };   // (2026-12-02: a big moment's lower third slides in)
       if (g.phase !== 'fight') {
         if (bcResultAt == null) { bcResultAt = vt; bcChapters.push({ name: 'The result', at: vt }); if (FUN) FUN.sting(vt + 0.1, 'tada', 0.4); }
         const win = g.tdWinner === DEF;
@@ -554,9 +557,16 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
       console.log(`Music: ${mp.style}, ${mp.bpm} bpm, the drop at ${mus.drop.toFixed(1)} s, the final hit at ${mus.fin.toFixed(1)} s`);
     }
     const wav = path.join(OUT, 'sound.wav');
+    // (2026-12-02, Rellz: "more realistic and better audio quality") the sound of the place under everything (ambience.js, the
+    // same in all three games: sea, wind, forest, fire, night, space), quiet: about 13 dB under the music
+    { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35 }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
     writeWav(wav, mixed.L, mixed.R, frames);
-    await ffmpeg(['-i', silent, '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', DUR.toFixed(3), '-movflags', '+faststart', final]).done;
-    fs.rmSync(silent); fs.rmSync(wav);
+    // (2026-12-02, Rellz: "better audio quality and more professional") the finishing pass for the sound (master.js, the same in
+    // all three games): a steady gain to -14 LUFS, peaks under -1.5 dBTP, AAC at 384 kb/s; the plain mix if it fails
+    const MSR = rules.master || {}, mst = MSR.on === false ? { file: wav, ok: false } : Master.wav(wav, path.join(OUT, 'sound-master.wav'), { I: MSR.lufs, TP: MSR.truePeak });
+    if (mst.ok) console.log(`Master: ${mst.before.I.toFixed(1)} LUFS, peak ${mst.before.TP.toFixed(1)} dBTP -> -14 LUFS (gain ${mst.gain.toFixed(1)} dB)`);
+    await ffmpeg(['-i', silent, '-i', mst.file, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', ...Master.AAC, '-t', DUR.toFixed(3), '-movflags', '+faststart', final]).done;
+    fs.rmSync(silent); fs.rmSync(wav); if (mst.ok) fs.rmSync(mst.file, { force: true });
   }
 
   // ----- title, description and tags (the title never gives the result away) -----

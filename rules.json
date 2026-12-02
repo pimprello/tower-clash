@@ -252,5 +252,7 @@
     "one": { "seconds": 480, "waves": 28, "acts": 4, "outroSeconds": 9, "calls": 7, "maxPower": 16 }
   },
   "fun": {"on": true, "maxCaps": 4, "capGap": 7},
+  "ambience": {"on": true, "level": -35},
+  "master": {"on": true, "lufs": -14, "truePeak": -1.5},
   "eggs": {"on": true, "shorts": 3, "long": 5, "rainbow": 0.1, "scale": 1.15}
 }

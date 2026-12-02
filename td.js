@@ -247,6 +247,9 @@ class TD extends RVB.Army {
       // scoreboard read WAVE 7/8 while the card said WAVE 5 (three waves came in a row while other cards waited their turn). The
       // cards that were waiting go after it; a small one that would now be more than 2.5 s late is dropped.
       for (let i = q.length - 1; i >= 0; i--) if (q[i].kind === 'wave' && q[i].t0 > this.t) q.splice(i, 1);
+      // (2026-12-02) and a wave's card still on screen bows out with a quick fade as soon as the next wave starts: in a test the
+      // scoreboard read WAVE 6/7 under a WAVE 5 card that still had a second to go (it keeps at least 0.6 s, to be read)
+      for (const c of q) if (c.kind === 'wave' && c.t0 <= this.t && this.t < c.t0 + (c.dur || 1.9)) c.dur = Math.max(this.t - c.t0 + 0.4, Math.min(c.dur || 1.9, 0.6));   // (0.4 s: the card's own fade-out, so it never jumps)
       const waiting = q.filter(c => c.t0 > this.t), done = q.filter(c => c.t0 <= this.t);
       let at = free; for (const c of done) at = Math.max(at, c.t0 + (c.dur || 1.9) + 0.12);
       const card = Object.assign({ t0: at, dur: 1.9, want: free }, o); at += card.dur + 0.12;
