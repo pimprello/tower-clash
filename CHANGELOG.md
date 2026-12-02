@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-02: the rest of the realism and UI pass (Shorts and long-form)
+
+Rellz: "make everything more realistic in every aspect ... ui beautifier" (1 Dec), then "finish all tasks" (2 Dec).
+
+- **One sun** (`atmos.js`, the same file in all three games): the light now always comes from the upper left, where every shadow in the three games already falls from (trees, rocks, creatures: down and to the right), so the warm side, the cool side and the shadows agree. New in the same pass, all looks only and painted into its quarter-size layer: soft **shafts of light** slanting down across the field from the sun, each breathing slowly (`rules.atmos.shafts`, 4; 0 = none), and a pale **haze** over the far (top) edge of the field.
+- **Little people's shadows** fall a touch down and to the right, from the same sun (`engine.js`, looks only; the same line as Army Clash's).
+- **Health bars** (`engine.js`, the same change as Army Clash's): rounded, with a gloss on the fill and a **white trail that drains a moment after each hit** (the drawing's own memory on the troop; the battle never reads it).
+- **The base's health bar** (`td-draw.js`) gets the same white trail: each hit on the base leaves a white chunk that drains away after 0.4 s.
+- **The scoreboard's big numbers** (base health, troops left) sit on a soft drop shadow.
+
 ## 2026-12-02: a safety net for the long-form post
 
 - `long.js` (the same file in all three games): if the one long battle can't be made (both tries crashed) within 90 minutes (`rules.long.fallbackMinutes`), the video of several battles is made instead, so the long-form post is never missed. Tested by making the battle fail on purpose: both tries, then the switch.

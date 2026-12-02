@@ -1176,7 +1176,8 @@ const DRAW = {
       const tm = TEAMS[i], x = i ? VW - 96 : 96, al = i ? 'right' : 'left';
       ctx.textAlign = al;
       spaced(ctx, 3); ctx.font = font(32, 800); ctx.fillStyle = tm.c; ctx.fillText(rows[i][0], x, 224, 300);
-      spaced(ctx, 0); ctx.font = font(104, 800); ctx.fillStyle = i === 0 && b.hp < 25 && this.phase === 'fight' ? (Math.sin(t * 10) > 0 ? '#FF5A5A' : COL.white) : COL.white; ctx.fillText(rows[i][1], x, 324);
+      // (2026-12-02, the UI beautifier) the big number sits on a soft drop shadow, so it lifts off whatever is behind it
+      spaced(ctx, 0); ctx.font = font(104, 800); ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fillText(rows[i][1], x + 4, 329); ctx.fillStyle = i === 0 && b.hp < 25 && this.phase === 'fight' ? (Math.sin(t * 10) > 0 ? '#FF5A5A' : COL.white) : COL.white; ctx.fillText(rows[i][1], x, 324);
       spaced(ctx, 2); ctx.font = font(22, 700, false); ctx.fillStyle = COL.muted; ctx.fillText(rows[i][2], x, 358, 300); spaced(ctx, 0);
     }
     // the wave and the clock
@@ -1192,6 +1193,12 @@ const DRAW = {
     const bx = 96, by = 374, bw = VW - 192, bh = 16, f = clamp(this.hudN[0] / 100, 0, 1);
     ctx.save(); roundRect(ctx, bx, by, bw, bh, bh / 2); ctx.clip();
     ctx.fillStyle = rgba(TEAMS[ATK].c, 0.85); ctx.fillRect(bx, by, bw, bh);
+    // (2026-12-02, the UI beautifier: looks only) a white trail that drains a moment after each hit on the base
+    { const now = this.t; if (this._bT == null) { this._bT = f; this._bF = f; this._bTt = now; this._bHit = -9; }
+      if (f < this._bF - 1e-4) this._bHit = now; this._bF = f;
+      const dt = Math.max(0, Math.min(0.1, now - this._bTt)); this._bTt = now;
+      if (this._bT < f) this._bT = f; else if (now - this._bHit > 0.4) this._bT = Math.max(f, this._bT - dt * 0.12);
+      if (this._bT > f + 0.002) { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillRect(bx, by, bw * this._bT, bh); } }
     ctx.fillStyle = TEAMS[DEF].c; ctx.fillRect(bx, by, bw * f, bh);
     ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fillRect(bx, by, bw, 4);
     ctx.restore();
