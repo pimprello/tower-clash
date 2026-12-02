@@ -157,6 +157,10 @@ async function main() {
   const power = process.env.POWER ? Number(process.env.POWER) : (closeFinish() ?? tune());
   if (process.env.SCORE_ONLY) { fs.writeFileSync(path.join(OUT, `score-${seed}.json`), JSON.stringify({ seed, power, drama: closeFinish.drama ?? 0, r: closeFinish.r })); return; }
   const game = new TD(seed, optsFor(power, seed));
+  // (the long battle, 2026-12-02, Rellz: "longs have nothing to do with shorts": none of the Shorts' screen UI over the battlefield
+  // (scoreboard, banners, cards, strips, combo, MVP, poll); only the world's own words stay: health bars, names, floating numbers,
+  // the base's damage, the merchant's badges, the boss's taunt. broadcast.js draws everything else. Looks only)
+  if (LONG1) { game.noUi = true; game.worldUi = true; }
   const director = rules.cinematic !== false ? new TDCam(game, { seed }) : null;
   // (retention, 2026-11-16) a rare golden boss in about one battle in eight (looks only; rules.rare.golden is the chance)
   const golden = (Math.imul(seed ^ 0x60D15, 2654435761) >>> 0) / 4294967296 < ((rules.rare || {}).golden ?? 0.125);
@@ -350,14 +354,16 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   const pkCalls = [], pkCrowd = [];
   let pkEndAt = null;
   const TOFF = TEASE / FPS;
-  const INTRO = (rules.intro || {}).on !== false && thumbCv && introInfo ? Math.round(FPS * ((rules.intro || {}).seconds || 2.6)) : 0, IOFF = TOFF + INTRO / FPS;
+  // (the long battle: no Shorts face-off; long.js opens it with its own title card)
+  const INTRO = !LONG1 && (rules.intro || {}).on !== false && thumbCv && introInfo ? Math.round(FPS * ((rules.intro || {}).seconds || 2.6)) : 0, IOFF = TOFF + INTRO / FPS;
   // (2026-11-28, Rellz: "make the videos funnier ... prompts with context ... viewer retention") the fun layer (fun.js, the same in
   // all three games): comic captions with cartoon stings on big moments, reaction faces, a hidden golden duck to spot, and two
   // context prompts (find the duck; still sure about your pick?), in a lane above the combo counter. Looks and sound only.
   // (2026-11-29) a Short can freeze at cliffhanger.at of the finale, and fast-forwarded stretches make the video shorter than the
   // fight, so everything the fun layer times (the duck, the prompts, a guest) is placed within 85% of that point
   const FU = rules.fun || {}, fEnd = finale ? Math.min(finale.t * (process.env.LONG === '1' ? 1 : ((rules.cliffhanger || {}).at || 1)), 70) * 0.85 : 45;
-  const FUN = FU.on === false ? null : Fun.create({ seed, cues: pkCalls, font: (s, w = 800) => E.font(s, w), maxCaps: FU.maxCaps ?? 4, capGap: FU.capGap ?? 7,
+  // (the long battle: none of the Shorts' fun layer, no captions, faces, duck or prompts; it only carries the broadcast's stings)
+  const FUN = FU.on === false ? null : Fun.create({ seed, extrasOnly: LONG1, cues: pkCalls, font: (s, w = 800) => E.font(s, w), maxCaps: FU.maxCaps ?? 4, capGap: FU.capGap ?? 7,
     box: { x0: 130, y0: 460, x1: 950, y1: 1320 }, duck: { from: IOFF + 8, to: IOFF + Math.max(12, fEnd * 0.8) }, laneY: 1180,
     guest: { self: 'tower', from: IOFF + 12, to: IOFF + fEnd * 0.75, chance: process.env.FUN_GUEST === '1' ? 1 : undefined },   // (FUN_GUEST=1: always, for testing)
     prompts: [{ at: IOFF + 1.2, dur: 3.2, text: 'FIND THE HIDDEN GOLDEN DUCK', icon: 'duck' },
@@ -416,7 +422,8 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     // (testing: STILL_AFTER=<battle second> also saves a still every 0.75 s of video from then on, through the finale and the end)
     if (stills && process.env.STILL_AFTER && (game.phase !== 'fight' || game.fightT >= Number(process.env.STILL_AFTER)) && i % 45 === 0) fs.writeFileSync(path.join(OUT, `still-after-${String(i).padStart(5, '0')}.png`), canvas.toBuffer('image/png'));
     // (2026-11-28) crickets as a quiet stretch fast-forwards (twice a video at most)
-    if (FUN && game.warpK > 1.2 && !ffWas && ffCrick < 2) { ffCrick++; FUN.sting(i / FPS + IOFF + 0.15, 'crickets', 0.8); }
+    // (the crickets are a Shorts gag: not in the long battle)
+    if (FUN && !LONG1 && game.warpK > 1.2 && !ffWas && ffCrick < 2) { ffCrick++; FUN.sting(i / FPS + IOFF + 0.15, 'crickets', 0.8); }
     ffWas = game.warpK > 1.2;
     if (game.warpK > 1.2) { ffSecs += 1 / FPS; if (stills && game.warpK > 1.6 && !ffShot) { ffShot = true; fs.writeFileSync(path.join(OUT, `still-ff-${String(i).padStart(5, '0')}.png`), canvas.toBuffer('image/png')); } }
     if (LONG1 && bcPeakVt == null && game.fightT >= coldT) bcPeakVt = i / FPS + IOFF;   // (the long's teaser: the most dramatic moment)
@@ -606,7 +613,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     built: game.stat.built, upgrades: game.stat.upgrades, fell, lowBase: low, spells: game.stat.spells, related: related ? related.id : undefined,
   };
   // (2026-11-28) the hidden duck: the description asks viewers to comment the time they spotted it (rewatch bait)
-  if (FUN) { meta.description = `${meta.description}\n\n${FUN.duckLine()}${FUN.guest ? `\n${FUN.guestLine()}` : ''}`.slice(0, 4900); meta.fun = FUN.meta(); }
+  if (FUN && FUN.on) { meta.description = `${meta.description}\n\n${FUN.duckLine()}${FUN.guest ? `\n${FUN.guestLine()}` : ''}`.slice(0, 4900); meta.fun = FUN.meta(); }
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta, null, 2));
   const mb = stills ? 0 : (fs.statSync(final).size / 1048576).toFixed(1);
   console.log(`Done in ${((Date.now() - t0) / 1000).toFixed(0)} s: ${stills ? 'stills' : final} (${mb} MB, ${DUR.toFixed(1)} s long, battle ended at ${game.fightT.toFixed(1)} s) | ${title} | ${game.headline}, ${game.detail}`);

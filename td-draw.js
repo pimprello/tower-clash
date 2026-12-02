@@ -316,8 +316,8 @@ const DRAW = {
   // troops") the battle drawn as a picture only: no scoreboard, boss bar, cards, banners, combo, floating numbers, names, tier
   // pips or health bars. Everything it hides is put back straight after (looks only).
   drawPicture(ctx) {
-    const keep = { noUi: this.noUi, cards: this.cards, floats: this.floats, banners: this.banners, bannerQ: this.bannerQ }, hp = [];
-    this.noUi = true; this.picOnly = true; this.cards = []; this.floats = []; if (this.banners) this.banners = []; 
+    const keep = { noUi: this.noUi, worldUi: this.worldUi, cards: this.cards, floats: this.floats, banners: this.banners, bannerQ: this.bannerQ }, hp = [];
+    this.noUi = true; this.worldUi = false; this.picOnly = true; this.cards = []; this.floats = []; if (this.banners) this.banners = []; 
     for (const u of this.units) { hp.push([u, u.hp, u.title, u.champ]); if (!u.dead) u.hp = u.max; u.title = null; u.champ = null; }
     try { this.draw(ctx); } finally {
       Object.assign(this, keep); this.picOnly = false;
@@ -873,7 +873,9 @@ const DRAW = {
   drawWorldUi(ctx) {
     const t = this.t, T = this.fightT;
     // the base's damage, as red numbers rising off it
-    if (this.base.hits && !this.noUi) for (const h of this.base.hits) {
+    // (worldUi: the long-form broadcast hides the Shorts' screen UI but keeps these, the world's own words)
+    const words = !this.noUi || this.worldUi;
+    if (this.base.hits && words) for (const h of this.base.hits) {
       const age = t - h.t0; if (age > 1) continue;
       const k = age / 1, y = this.base.y - 70 - 46 * easeOutCubic(k), a = Math.min(1, (1 - k) * 2.5) * Math.min(1, age / 0.08);
       ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = font(h.d >= 4 ? 40 : 30, 800);
@@ -881,7 +883,7 @@ const DRAW = {
     }
     // what the merchant sold: each spell as a badge (its colour, its name) rising off the cart in turn, over the battle,
     // then fading (Rellz 2026-11-16: "improve layering logic and visual for spells ... especially when the marketplace comes")
-    if (this.merch && !this.noUi) {
+    if (this.merch && words) {
       const m = this.merch;
       m.sold.forEach((k, i) => {
         const at = m.t0 + 0.25 + i * 1.9, q = (T - at) / 1.6; if (q < 0 || q > 1) return;   // (rising just before it is cast)
@@ -901,7 +903,7 @@ const DRAW = {
   drawOw(ctx) {
     const T = this.fightT;
     // (2026-11-28) the base's first hit of the battle: a little "OW!" bubble (looks only)
-    { const b = this.base; if (b && this.phase === 'fight' && !this.picOnly && !this.noUi) {
+    { const b = this.base; if (b && this.phase === 'fight' && !this.picOnly && (!this.noUi || this.worldUi)) {
       // (only when it's seen to happen: a picture of a later moment, like the cold open, never shows it)
       if (this._owT === undefined && this._owPrev === b.max && b.hp < b.max) this._owT = T;
       this._owPrev = b.hp;
@@ -923,7 +925,7 @@ const DRAW = {
   // it only reads the battle; its own clock lives on the game, never read by the battle)
   drawTaunt(ctx) {
     const T = this.fightT, u = this.bossU;
-    if (!u || u.dead || this.bossAt0 === undefined || this.picOnly || this.noUi) return;   // (never in the cold open: noUi)
+    if (!u || u.dead || this.bossAt0 === undefined || this.picOnly || (this.noUi && !this.worldUi)) return;   // (never in the cold open: noUi)
     const dur = 2.8, r = u.r || 20, h = 50, RSx = RVB.RS || 1, m = ctx.getTransform(), flat = m.d > 0 && m.b === 0 && m.c === 0;
     const scr = y => flat ? m.d * y + m.f : y * RSx;   // a world y on the screen, in pixels
     // in screen terms the bubble stays under the card lane and the boss bar (the cards are drawn in frame coordinates, after the
