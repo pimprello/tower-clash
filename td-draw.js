@@ -97,9 +97,11 @@ const DRAW = {
     }
   },
   // scenery off the paths, in the map's style (fixed spots for each layout and map; looks only)
-  paintProps(g) {
-    const key = this.opts.map, era = (this.tdMap || {}).era;
-    const kind = { forest: 'tree', enchanted: 'magic', castle: 'tree', swamp: 'swamp', snow: 'pine', frozen: 'pine', beach: 'palm', dunes: 'desert', bombed: 'city', moon: 'moon', neon: 'neon', graveyard: 'grave', furnace: 'ember', temple: 'temple', blossom: 'blossom' }[key] || (era === 'scifi' ? 'moon' : 'tree');
+  // (2026-12-02) where the scenery stands (worked out once, the first time it is asked: by eggs.js's places at the start, or by
+  // the first paint, the same either way): the Easter eggs keep clear of it. Arena units (0..AR.w, 0..AR.h).
+  propSpots() {
+    if (this._props) return this._props;
+    const key = this.opts.map;
     const pts = [];
     for (const L of this.lanes) for (let s = 0; s < L.len; s += 12) { const p = laneAt(L, s); pts.push([p.x - AR.x, p.y - AR.y]); }
     const free = (x, y, r) => {
@@ -121,6 +123,12 @@ const DRAW = {
       placed.push({ x, y, r, v: S.next(), a: S.range(0, TAU) });
     }
     placed.sort((a, b) => a.y - b.y);
+    return (this._props = placed);
+  },
+  paintProps(g) {
+    const key = this.opts.map, era = (this.tdMap || {}).era;
+    const kind = { forest: 'tree', enchanted: 'magic', castle: 'tree', swamp: 'swamp', snow: 'pine', frozen: 'pine', beach: 'palm', dunes: 'desert', bombed: 'city', moon: 'moon', neon: 'neon', graveyard: 'grave', furnace: 'ember', temple: 'temple', blossom: 'blossom' }[key] || (era === 'scifi' ? 'moon' : 'tree');
+    const placed = this.propSpots();
     const shadow = (x, y, r) => { g.beginPath(); g.ellipse(x + r * 0.35, y + r * 0.45, r * 1.05, r * 0.8, 0, 0, TAU); g.fillStyle = 'rgba(0,0,0,0.28)'; g.fill(); };
     const blob = (x, y, r, c, line = 3) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = c; g.fill(); if (line) { g.lineWidth = line; g.strokeStyle = INK; g.stroke(); } };
     const shade = (x, y, r, c) => { const rg = g.createRadialGradient(x - r * 0.4, y - r * 0.45, r * 0.1, x, y, r); rg.addColorStop(0, 'rgba(255,255,255,0.35)'); rg.addColorStop(0.6, 'rgba(255,255,255,0)'); rg.addColorStop(1, 'rgba(0,0,0,0.25)'); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = rg; g.fill(); void c; };
