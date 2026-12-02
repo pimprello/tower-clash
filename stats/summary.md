@@ -1,32 +1,35 @@
 # View stats
 
-Updated 2026-12-01 13:23 UTC. 7 videos, 4 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-12-02 13:35 UTC. 10 videos, 7 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 163. Median views per video: 41.
+Total views: 534. Median views per video: 63.
 
 ### By upload hour (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| 13:00 | 3 | 63 | 60 |
 
 ### By weekday (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| Sun | 3 | 41 | 38 |
+| Mon | 3 | 76 | 79 |
+| Sun | 3 | 42 | 46 |
 
 ### By video length
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 61-75 s | 4 | 41 | 36 |
+| 61-75 s | 7 | 63 | 63 |
 
 ### Posts per day
 
 | Day | Videos | Median views | Total views |
 | --- | --- | --- | --- |
-| 2026-11-29 | 3 | 41 | 114 |
-| 2026-11-30 | 1 | 28 | 28 |
+| 2026-11-29 | 3 | 42 | 137 |
+| 2026-11-30 | 3 | 76 | 238 |
+| 2026-12-01 | 1 | 63 | 63 |
 
 ### By layout
 
@@ -47,7 +50,7 @@ Total views: 163. Median views per video: 41.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| FALLEN! | 4 | 41 | 36 |
+| FALLEN! | 5 | 55 | 60 |
 
 ### By boss
 
@@ -78,10 +81,13 @@ Total views: 163. Median views per video: 41.
 
 | Views | Likes | Title |
 | --- | --- | --- |
-| 42 | 0 | This Base Is IMPOSSIBLE To Break... Right? 🤨 |
-| 41 | 0 | The Waves Don't Stop Coming... 😵 |
-| 31 | 0 | Survive Or Fall? Comment Before The End 👇 |
-| 28 | 0 | Ironhorn vs The Strongest Base Yet 🏰 |
-| 19 | 0 | POV: You're The Last Tower Standing 😰 |
-| 2 | 0 | Can YOU Predict This Ending? 🤔 |
-| 0 | 0 | Everything Went Wrong At Once... 😰 |
+| 88 | 0 | POV: You're The Last Tower Standing 😰 |
+| 76 | 1 | Can YOU Predict This Ending? 🤔 |
+| 74 | 2 | Ironhorn vs The Strongest Base Yet 🏰 |
+| 63 | 0 | Everything Went Wrong At Once... 😰 |
+| 55 | 0 | This Base Is IMPOSSIBLE To Break... Right? 🤨 |
+| 51 | 0 | Cinderclaw Horde Attack The Reactor... Who Wins? ⚔️ |
+| 45 | 0 | Star Eater Found The Weak Spot... 👀 |
+| 42 | 0 | The Waves Don't Stop Coming... 😵 |
+| 40 | 0 | Survive Or Fall? Comment Before The End 👇 |
+| 0 | 0 | Bone Colossus Has ZERO Chill 😂 |

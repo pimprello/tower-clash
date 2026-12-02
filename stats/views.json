@@ -1,5 +1,220 @@
 [
  {
+  "id": "Bc_92WXskgY",
+  "date": "2026-12-02 13:31",
+  "title": "Bone Colossus Has ZERO Chill 😂",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Bone Colossus vs Wardens of the Grey Pass",
+  "colors": [
+   "#FFF0B3",
+   "#B9C5F5"
+  ],
+  "result": "The base falls",
+  "seed": 774417122,
+  "slot": 78,
+  "seconds": 66.7,
+  "titleKind": "chill",
+  "layout": "twin",
+  "map": "sweets",
+  "mode": "classic",
+  "teams": [
+   "NAVY",
+   "YELLOW"
+  ],
+  "defense": "FROST AND STORM",
+  "attack": "THE BONE TIDE",
+  "order": "WARDENS OF THE GREY PASS",
+  "warband": "THE RUSTED HAMMER",
+  "boss": "bonecolossus",
+  "power": 0.524,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE RUSTED HAMMER BREAKS THE KEEP",
+  "cliffhanger": true,
+  "fight": 48.9,
+  "episode": 79,
+  "finale": 61.1,
+  "built": 11,
+  "upgrades": 0,
+  "fell": 10,
+  "lowBase": 23,
+  "spells": [
+   "rage",
+   "pksmoke"
+  ],
+  "related": "VYgv8BaXYyE",
+  "fun": {
+   "duckAt": 21,
+   "guest": "24.3s army",
+   "captions": [
+    "13.4s THAT HAD TO HURT",
+    "21.9s BONK",
+    "34.7s NO CHILL",
+    "46.5s ON A ROLL"
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "20.8s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "23.8s GUEST STAR: ARMY CLASH'S ANNOUNCER",
+    "30.7s STILL SURE ABOUT YOUR PICK?",
+    "54.6s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "thumb": "set",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 67,
+  "published": "2026-12-02T13:32:53Z"
+ },
+ {
+  "id": "VYgv8BaXYyE",
+  "date": "2026-12-01 21:28",
+  "title": "Cinderclaw Horde Attack The Reactor... Who Wins? ⚔️",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Acid Leviathan vs Wardens of the Grey Pass",
+  "colors": [
+   "#E0C4FF",
+   "#DDF7B0"
+  ],
+  "result": "The base survives",
+  "seed": 1531193951,
+  "slot": 77,
+  "seconds": 62.9,
+  "titleKind": "siege",
+  "layout": "snake",
+  "map": "moon",
+  "mode": "laststand",
+  "teams": [
+   "LIME",
+   "PURPLE"
+  ],
+  "defense": "WITCHCRAFT",
+  "attack": "THE WITCH COVEN",
+  "order": "WARDENS OF THE GREY PASS",
+  "warband": "CINDERCLAW HORDE",
+  "boss": "acidwyrm",
+  "power": 1.352,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 30% · 3 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 48.3,
+  "episode": 78,
+  "finale": 60.4,
+  "built": 0,
+  "upgrades": 4,
+  "fell": 0,
+  "lowBase": 73,
+  "spells": [
+   "beartrap",
+   "rage",
+   "growth",
+   "wartotem"
+  ],
+  "related": "kGqxsDGmdIs",
+  "fun": {
+   "duckAt": 18,
+   "guest": "24.1s territory",
+   "captions": [
+    "14.3s THAT HAD TO HURT",
+    "30.0s COMBO TIME",
+    "37.6s SIT DOWN",
+    "44.7s NO CHILL"
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "20.6s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "23.6s GUEST STAR: TERRITORY CLASH'S HERALD",
+    "30.4s STILL SURE ABOUT YOUR PICK?",
+    "50.7s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "thumb": "set",
+  "views": 51,
+  "likes": 0,
+  "comments": 0,
+  "secs": 63,
+  "published": "2026-12-01T21:29:43Z"
+ },
+ {
+  "id": "kGqxsDGmdIs",
+  "date": "2026-12-01 17:31",
+  "title": "Star Eater Found The Weak Spot... 👀",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Star Eater vs Wardens of the Deep Moat",
+  "colors": [
+   "#FFD0DC",
+   "#B5F1FA"
+  ],
+  "result": "The base falls",
+  "seed": 2773194750,
+  "slot": 76,
+  "seconds": 65.08,
+  "titleKind": "weakspot",
+  "layout": "bridge",
+  "map": "dunes",
+  "mode": "lava",
+  "teams": [
+   "CYAN",
+   "ROSE"
+  ],
+  "defense": "WITCHCRAFT",
+  "attack": "THE SKY RAIDERS",
+  "order": "WARDENS OF THE DEEP MOAT",
+  "warband": "THE NIGHT TIDE",
+  "boss": "stareater",
+  "power": 0.787,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE NIGHT TIDE BREAKS THE TEMPLE",
+  "cliffhanger": true,
+  "fight": 49.5,
+  "episode": 77,
+  "finale": 61.8,
+  "built": 7,
+  "upgrades": 12,
+  "fell": 0,
+  "lowBase": 100,
+  "spells": [
+   "pkchain"
+  ],
+  "related": "sTKeDEO3DrQ",
+  "fun": {
+   "duckAt": 33.1,
+   "captions": [
+    "15.8s YIKES",
+    "26.2s SPELL SPAM",
+    "36.0s TIMBER!",
+    "53.9s ON A ROLL"
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "20.9s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "31.0s STILL SURE ABOUT YOUR PICK?",
+    "53.4s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "thumb": "set",
+  "views": 45,
+  "likes": 0,
+  "comments": 0,
+  "secs": 66,
+  "published": "2026-12-01T17:32:54Z"
+ },
+ {
   "id": "sTKeDEO3DrQ",
   "date": "2026-12-01 13:20",
   "title": "Everything Went Wrong At Once... 😰",
@@ -66,7 +281,7 @@
    ]
   },
   "thumb": "set",
-  "views": 0,
+  "views": 63,
   "likes": 0,
   "comments": 0,
   "secs": 65,
@@ -135,7 +350,7 @@
    ]
   },
   "thumb": "set",
-  "views": 19,
+  "views": 88,
   "likes": 0,
   "comments": 0,
   "secs": 66,
@@ -205,8 +420,8 @@
    ]
   },
   "thumb": "set",
-  "views": 2,
-  "likes": 0,
+  "views": 76,
+  "likes": 1,
   "comments": 0,
   "secs": 66,
   "published": "2026-11-30T17:18:20Z"
@@ -277,8 +492,8 @@
    ]
   },
   "thumb": "set",
-  "views": 28,
-  "likes": 0,
+  "views": 74,
+  "likes": 2,
   "comments": 0,
   "secs": 64,
   "published": "2026-11-30T13:18:05Z"
@@ -350,7 +565,7 @@
    ]
   },
   "thumb": "set",
-  "views": 42,
+  "views": 55,
   "likes": 0,
   "comments": 0,
   "secs": 63,
@@ -418,7 +633,7 @@
    ]
   },
   "thumb": "set",
-  "views": 31,
+  "views": 40,
   "likes": 0,
   "comments": 0,
   "secs": 62,
@@ -486,7 +701,7 @@
    ]
   },
   "thumb": "set",
-  "views": 41,
+  "views": 42,
   "likes": 0,
   "comments": 0,
   "secs": 63,
