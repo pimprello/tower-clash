@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-02 17:39 | Don't Blink At The End 😳 | Survived! | https://youtube.com/shorts/vme-KAxlYsQ |
 | 2026-12-02 13:31 | Bone Colossus Has ZERO Chill 😂 | Fallen! | https://youtube.com/shorts/Bc_92WXskgY |
 | 2026-12-01 21:28 | Cinderclaw Horde Attack The Reactor... Who Wins? ⚔️ | Survived! | https://youtube.com/shorts/VYgv8BaXYyE |
 | 2026-12-01 17:31 | Star Eater Found The Weak Spot... 👀 | Fallen! | https://youtube.com/shorts/kGqxsDGmdIs |
