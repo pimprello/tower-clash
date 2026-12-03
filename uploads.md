@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-03 17:31 | They Brought The Spider Queen To A Tower Fight 💀 | Survived! | https://youtube.com/shorts/09MKaOjjkbM |
 | 2026-12-03 13:23 | Can ANYTHING Stop The Ironhorn? 😨 | Survived! | https://youtube.com/shorts/qjXRp8XRLtY |
 | 2026-12-02 21:30 | There's A Golden Duck Hiding In This Siege 🦆 | Fallen! | https://youtube.com/shorts/Dq96LqADJRo |
 | 2026-12-02 17:39 | Don't Blink At The End 😳 | Survived! | https://youtube.com/shorts/vme-KAxlYsQ |
