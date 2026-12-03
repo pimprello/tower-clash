@@ -1,5 +1,250 @@
 [
  {
+  "id": "qjXRp8XRLtY",
+  "date": "2026-12-03 13:23",
+  "title": "Can ANYTHING Stop The Ironhorn? 😨",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Ironhorn vs The Glass Citadel",
+  "colors": [
+   "#FFD2A6",
+   "#B2D0FF"
+  ],
+  "result": "The base survives",
+  "seed": 673611336,
+  "slot": 81,
+  "seconds": 65.85,
+  "titleKind": "anything",
+  "layout": "cross",
+  "map": "graveyard",
+  "mode": "laststand",
+  "teams": [
+   "BLUE",
+   "ORANGE"
+  ],
+  "defense": "THE STRANGE ONES",
+  "attack": "THE WILD HUNT",
+  "order": "THE GLASS CITADEL",
+  "warband": "THE IRON SWARM",
+  "boss": "ironhorn",
+  "power": 0.458,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 17% · 3 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 50.1,
+  "episode": 82,
+  "finale": 62.6,
+  "built": 0,
+  "upgrades": 6,
+  "fell": 0,
+  "lowBase": 77,
+  "spells": [
+   "reinforce",
+   "goldtotem",
+   "growth",
+   "beartrap",
+   "stormtotem"
+  ],
+  "related": "Dq96LqADJRo",
+  "fun": {
+   "captions": [
+    "15.3s THAT HAD TO HURT",
+    "31.5s ON A ROLL",
+    "41.8s CALCULATED",
+    "51.7s CRITICAL HIT"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "21.1s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "31.3s STILL SURE ABOUT YOUR PICK?",
+    "53.7s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     565,
+     1137
+    ],
+    "seen": 44.4,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "bottle",
+    "at": [
+     148,
+     1172
+    ],
+    "seen": 9.4,
+    "first": 5.8
+   },
+   {
+    "kind": "gnome",
+    "at": [
+     420,
+     709
+    ],
+    "seen": 40.4,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a message in a bottle and a garden gnome. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 66,
+  "published": "2026-12-03T13:24:24Z"
+ },
+ {
+  "id": "Dq96LqADJRo",
+  "date": "2026-12-02 21:30",
+  "title": "There's A Golden Duck Hiding In This Siege 🦆",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Magma Colossus vs The Ashen Watch",
+  "colors": [
+   "#FFB0BA",
+   "#A6EFE6"
+  ],
+  "result": "The base falls",
+  "seed": 835321403,
+  "slot": 80,
+  "seconds": 69.03,
+  "titleKind": "duck",
+  "layout": "spiral",
+  "map": "snow",
+  "mode": "escort",
+  "teams": [
+   "TEAL",
+   "RED"
+  ],
+  "defense": "WEIRD SCIENCE",
+  "attack": "THE HORDE",
+  "order": "THE ASHEN WATCH",
+  "warband": "THE HOLLOW CROWN RAIDERS",
+  "boss": "magmacolossus",
+  "power": 2.846,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE HOLLOW CROWN RAIDERS BREAK THE KEEP",
+  "cliffhanger": true,
+  "fight": 51.3,
+  "episode": 81,
+  "finale": 64.2,
+  "built": 8,
+  "upgrades": 8,
+  "fell": 0,
+  "lowBase": 31,
+  "spells": [
+   "rage",
+   "firevent"
+  ],
+  "related": "vme-KAxlYsQ",
+  "fun": {
+   "duckAt": 17.9,
+   "captions": [
+    "16.6s NO CHILL",
+    "31.5s SNAKE!",
+    "43.1s COMBO TIME",
+    "53.6s CRITICAL HIT"
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "21.5s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "32.0s STILL SURE ABOUT YOUR PICK?",
+    "57.4s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "thumb": "set",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 70,
+  "published": "2026-12-02T21:31:10Z"
+ },
+ {
+  "id": "vme-KAxlYsQ",
+  "date": "2026-12-02 17:39",
+  "title": "Don't Blink At The End 😳",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The War Mammoth vs The Anchor Hold",
+  "colors": [
+   "#FFC7BE",
+   "#B4F2C4"
+  ],
+  "result": "The base survives",
+  "seed": 1175824680,
+  "slot": 79,
+  "seconds": 61.02,
+  "titleKind": "blink",
+  "layout": "three",
+  "map": "blossom",
+  "mode": "bossrush",
+  "teams": [
+   "GREEN",
+   "CORAL"
+  ],
+  "defense": "FIRE AND ACID",
+  "attack": "THE TITAN MARCH",
+  "order": "THE ANCHOR HOLD",
+  "warband": "THE ASHEN HORDE",
+  "boss": "mammoth",
+  "power": 0.561,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 11% · 10 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 47.8,
+  "episode": 80,
+  "finale": 59.7,
+  "built": 6,
+  "upgrades": 2,
+  "fell": 0,
+  "lowBase": 60,
+  "spells": [
+   "rage",
+   "wartotem",
+   "golem",
+   "wolves",
+   "firevent"
+  ],
+  "related": "Bc_92WXskgY",
+  "fun": {
+   "duckAt": 37.4,
+   "captions": [
+    "16.1s SIT DOWN",
+    "39.5s HE WAS SO BIG",
+    "46.8s BONK"
+   ],
+   "prompts": [
+    "7.0s FIND THE HIDDEN GOLDEN DUCK",
+    "20.4s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "30.2s STILL SURE ABOUT YOUR PICK?",
+    "49.5s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "thumb": "set",
+  "views": 38,
+  "likes": 0,
+  "comments": 0,
+  "secs": 62,
+  "published": "2026-12-02T17:40:32Z"
+ },
+ {
   "id": "Bc_92WXskgY",
   "date": "2026-12-02 13:31",
   "title": "Bone Colossus Has ZERO Chill 😂",
@@ -65,7 +310,7 @@
    ]
   },
   "thumb": "set",
-  "views": 0,
+  "views": 34,
   "likes": 0,
   "comments": 0,
   "secs": 67,
@@ -139,7 +384,7 @@
    ]
   },
   "thumb": "set",
-  "views": 51,
+  "views": 61,
   "likes": 0,
   "comments": 0,
   "secs": 63,
@@ -208,7 +453,7 @@
    ]
   },
   "thumb": "set",
-  "views": 45,
+  "views": 54,
   "likes": 0,
   "comments": 0,
   "secs": 66,
@@ -281,7 +526,7 @@
    ]
   },
   "thumb": "set",
-  "views": 63,
+  "views": 96,
   "likes": 0,
   "comments": 0,
   "secs": 65,
@@ -350,7 +595,7 @@
    ]
   },
   "thumb": "set",
-  "views": 88,
+  "views": 110,
   "likes": 0,
   "comments": 0,
   "secs": 66,
@@ -420,8 +665,8 @@
    ]
   },
   "thumb": "set",
-  "views": 76,
-  "likes": 1,
+  "views": 151,
+  "likes": 2,
   "comments": 0,
   "secs": 66,
   "published": "2026-11-30T17:18:20Z"
@@ -492,7 +737,7 @@
    ]
   },
   "thumb": "set",
-  "views": 74,
+  "views": 81,
   "likes": 2,
   "comments": 0,
   "secs": 64,
@@ -565,7 +810,7 @@
    ]
   },
   "thumb": "set",
-  "views": 55,
+  "views": 54,
   "likes": 0,
   "comments": 0,
   "secs": 63,
@@ -633,7 +878,7 @@
    ]
   },
   "thumb": "set",
-  "views": 40,
+  "views": 39,
   "likes": 0,
   "comments": 0,
   "secs": 62,
@@ -701,7 +946,7 @@
    ]
   },
   "thumb": "set",
-  "views": 42,
+  "views": 41,
   "likes": 0,
   "comments": 0,
   "secs": 63,
