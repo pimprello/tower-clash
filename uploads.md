@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-04 17:29 | The Merchant Sold Them WHAT?! 💀 | Fallen! | https://youtube.com/shorts/7BzT8AlOTu4 |
 | 2026-12-04 13:33 | A Rare Golden Storm Colossus Appeared... 😱 | Survived! | https://youtube.com/shorts/ZgmxXql_oH4 |
 | 2026-12-03 21:40 | They Did NOT Expect The Siege Golem 😬 | Survived! | https://youtube.com/shorts/7wnEYstCPW0 |
 | 2026-12-03 17:31 | They Brought The Spider Queen To A Tower Fight 💀 | Survived! | https://youtube.com/shorts/09MKaOjjkbM |
