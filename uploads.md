@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-04 13:33 | A Rare Golden Storm Colossus Appeared... 😱 | Survived! | https://youtube.com/shorts/ZgmxXql_oH4 |
 | 2026-12-03 21:40 | They Did NOT Expect The Siege Golem 😬 | Survived! | https://youtube.com/shorts/7wnEYstCPW0 |
 | 2026-12-03 17:31 | They Brought The Spider Queen To A Tower Fight 💀 | Survived! | https://youtube.com/shorts/09MKaOjjkbM |
 | 2026-12-03 13:23 | Can ANYTHING Stop The Ironhorn? 😨 | Survived! | https://youtube.com/shorts/qjXRp8XRLtY |
