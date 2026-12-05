@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-05 17:32 | Magma Colossus Is UNSTOPPABLE?! 🔥 | Survived! | https://youtube.com/shorts/93O9km6vbTo |
 | 2026-12-05 13:32 | The Last 10 Seconds Are INSANE 🤯 | Survived! | https://youtube.com/shorts/IMpEdP9M8T4 |
 | 2026-12-04 21:36 | 6 Towers DESTROYED... Is The Base Next? 😱 | Fallen! | https://youtube.com/shorts/Aiexumd556w |
 | 2026-12-04 17:29 | The Merchant Sold Them WHAT?! 💀 | Fallen! | https://youtube.com/shorts/7BzT8AlOTu4 |
