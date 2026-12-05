@@ -1,5 +1,310 @@
 [
  {
+  "id": "IMpEdP9M8T4",
+  "date": "2026-12-05 13:32",
+  "title": "The Last 10 Seconds Are INSANE 🤯",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Titan vs The Glass Citadel",
+  "colors": [
+   "#E0C4FF",
+   "#DDF7B0"
+  ],
+  "result": "The base survives",
+  "seed": 2768449274,
+  "slot": 87,
+  "seconds": 75.38,
+  "titleKind": "last10",
+  "layout": "spiral",
+  "map": "clouds",
+  "mode": "escort",
+  "teams": [
+   "LIME",
+   "PURPLE"
+  ],
+  "defense": "SIEGE ENGINES",
+  "attack": "THE TITAN MARCH",
+  "order": "THE GLASS CITADEL",
+  "warband": "THE ASHEN HORDE",
+  "boss": "titan",
+  "power": 2.486,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 38% · 13 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 57.3,
+  "episode": 88,
+  "finale": 71.6,
+  "built": 8,
+  "upgrades": 9,
+  "fell": 0,
+  "lowBase": 38,
+  "spells": [
+   "reinforce",
+   "treant",
+   "frosttotem",
+   "rage",
+   "breath",
+   "quake"
+  ],
+  "related": "Aiexumd556w",
+  "fun": {
+   "captions": [
+    "21.9s OOF",
+    "37.9s WAIT WHAT",
+    "46.6s THAT HAD TO HURT",
+    "53.9s COMBO TIME"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "23.3s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "35.0s STILL SURE ABOUT YOUR PICK?",
+    "63.7s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     452,
+     1085
+    ],
+    "seen": 35.6,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "shrooms",
+    "at": [
+     404,
+     853
+    ],
+    "seen": 29.3,
+    "first": 5.8
+   },
+   {
+    "kind": "snail",
+    "at": [
+     338,
+     675
+    ],
+    "seen": 20.2,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a fairy ring and a very slow snail. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 76,
+  "published": "2026-12-05T13:33:22Z"
+ },
+ {
+  "id": "Aiexumd556w",
+  "date": "2026-12-04 21:36",
+  "title": "6 Towers DESTROYED... Is The Base Next? 😱",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Dread Knight vs Wardens of the Deep Moat",
+  "colors": [
+   "#FFD0DC",
+   "#B5F1FA"
+  ],
+  "result": "The base falls",
+  "seed": 4207156747,
+  "slot": 86,
+  "seconds": 67.85,
+  "titleKind": "destroyed",
+  "layout": "three",
+  "map": "castle",
+  "mode": "classic",
+  "teams": [
+   "CYAN",
+   "ROSE"
+  ],
+  "defense": "IRON AND THUNDER",
+  "attack": "THE BONE TIDE",
+  "order": "WARDENS OF THE DEEP MOAT",
+  "warband": "THE ASHEN HORDE",
+  "boss": "deathknight",
+  "power": 1.447,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE ASHEN HORDE BREAKS THE KEEP",
+  "cliffhanger": true,
+  "fight": 49.7,
+  "episode": 87,
+  "finale": 62.1,
+  "built": 12,
+  "upgrades": 0,
+  "fell": 6,
+  "lowBase": 78,
+  "spells": [
+   "goldtotem"
+  ],
+  "related": "7BzT8AlOTu4",
+  "fun": {
+   "captions": [
+    "13.6s THAT HAD TO HURT",
+    "20.6s CALCULATED",
+    "32.6s SIT DOWN",
+    "43.3s ON A ROLL"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "21.0s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "31.2s STILL SURE ABOUT YOUR PICK?",
+    "55.9s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     693,
+     787
+    ],
+    "seen": 27.6,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "snail",
+    "at": [
+     339,
+     677
+    ],
+    "seen": 38.3,
+    "first": 5.8
+   },
+   {
+    "kind": "cat",
+    "at": [
+     752,
+     554
+    ],
+    "seen": 18.2,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a very slow snail and a sleeping cat. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 37,
+  "likes": 0,
+  "comments": 0,
+  "secs": 68,
+  "published": "2026-12-04T21:37:57Z"
+ },
+ {
+  "id": "7BzT8AlOTu4",
+  "date": "2026-12-04 17:29",
+  "title": "The Merchant Sold Them WHAT?! 💀",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Gravity Tyrant vs Sentinels of the North Tower",
+  "colors": [
+   "#FFE0AE",
+   "#C7D2FE"
+  ],
+  "result": "The base falls",
+  "seed": 1088068573,
+  "slot": 85,
+  "seconds": 63.77,
+  "titleKind": "merchant",
+  "layout": "twin",
+  "map": "temple",
+  "mode": "classic",
+  "teams": [
+   "INDIGO",
+   "AMBER"
+  ],
+  "defense": "COSMIC WONDERS",
+  "attack": "THE WITCH COVEN",
+  "order": "SENTINELS OF THE NORTH TOWER",
+  "warband": "CINDERCLAW HORDE",
+  "boss": "gravitytyrant",
+  "power": 0.428,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "CINDERCLAW HORDE BREAKS THE TEMPLE",
+  "cliffhanger": true,
+  "fight": 47.9,
+  "episode": 86,
+  "finale": 59.8,
+  "built": 10,
+  "upgrades": 2,
+  "fell": 7,
+  "lowBase": 98,
+  "spells": [
+   "rage",
+   "growth"
+  ],
+  "related": "ZgmxXql_oH4",
+  "fun": {
+   "guest": "23.9s army",
+   "captions": [
+    "14.1s CRITICAL HIT",
+    "32.4s YIKES",
+    "43.7s RAMPAGE",
+    "52.0s NO CHILL"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "20.4s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "23.4s GUEST STAR: ARMY CLASH'S ANNOUNCER",
+    "30.2s STILL SURE ABOUT YOUR PICK?",
+    "52.1s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     183,
+     1173
+    ],
+    "seen": 21.7,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "snail",
+    "at": [
+     645,
+     735
+    ],
+    "seen": 44.8,
+    "first": 5.8
+   },
+   {
+    "kind": "shrooms",
+    "at": [
+     327,
+     1216
+    ],
+    "seen": 31,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a very slow snail and a fairy ring. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 43,
+  "likes": 0,
+  "comments": 0,
+  "secs": 64,
+  "published": "2026-12-04T17:30:54Z"
+ },
+ {
   "id": "ZgmxXql_oH4",
   "date": "2026-12-04 13:33",
   "title": "A Rare Golden Storm Colossus Appeared... 😱",
@@ -93,7 +398,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a RARE rainbow duck, a sleeping cat and a very slow snail. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 0,
+  "views": 36,
   "likes": 0,
   "comments": 0,
   "secs": 66,
@@ -195,7 +500,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a crashed UFO and a sleeping cat. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 10,
+  "views": 12,
   "likes": 0,
   "comments": 0,
   "secs": 70,
@@ -294,7 +599,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a RARE rainbow duck, buried treasure and a garden gnome. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 15,
+  "views": 37,
   "likes": 0,
   "comments": 0,
   "secs": 62,
@@ -397,7 +702,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a message in a bottle and a garden gnome. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 16,
+  "views": 25,
   "likes": 0,
   "comments": 0,
   "secs": 66,
@@ -467,7 +772,7 @@
    ]
   },
   "thumb": "set",
-  "views": 16,
+  "views": 22,
   "likes": 0,
   "comments": 0,
   "secs": 70,
@@ -539,7 +844,7 @@
    ]
   },
   "thumb": "set",
-  "views": 48,
+  "views": 52,
   "likes": 0,
   "comments": 0,
   "secs": 62,
@@ -611,7 +916,7 @@
    ]
   },
   "thumb": "set",
-  "views": 38,
+  "views": 40,
   "likes": 0,
   "comments": 0,
   "secs": 67,
@@ -685,7 +990,7 @@
    ]
   },
   "thumb": "set",
-  "views": 61,
+  "views": 58,
   "likes": 0,
   "comments": 0,
   "secs": 63,
@@ -827,7 +1132,7 @@
    ]
   },
   "thumb": "set",
-  "views": 97,
+  "views": 93,
   "likes": 0,
   "comments": 0,
   "secs": 65,
@@ -896,7 +1201,7 @@
    ]
   },
   "thumb": "set",
-  "views": 112,
+  "views": 111,
   "likes": 0,
   "comments": 0,
   "secs": 66,
@@ -1111,7 +1416,7 @@
    ]
   },
   "thumb": "set",
-  "views": 54,
+  "views": 53,
   "likes": 0,
   "comments": 0,
   "secs": 63,
