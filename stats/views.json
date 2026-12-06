@@ -1,5 +1,311 @@
 [
  {
+  "id": "0yrBKj7vy1Y",
+  "date": "2026-12-06 13:30",
+  "title": "Wait For The Last Wave... 😳",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Spider Queen vs House of the Ember Wall",
+  "colors": [
+   "#FFB0BA",
+   "#A6EFE6"
+  ],
+  "result": "The base survives",
+  "seed": 4062162250,
+  "slot": 90,
+  "seconds": 65.35,
+  "titleKind": "lastwave",
+  "layout": "bridge",
+  "map": "frozen",
+  "mode": "siege",
+  "teams": [
+   "TEAL",
+   "RED"
+  ],
+  "defense": "THE STORMWORKS",
+  "attack": "THE SAPPER GANG",
+  "order": "HOUSE OF THE EMBER WALL",
+  "warband": "THE BLOODMOON PACK",
+  "boss": "spiderqueen",
+  "power": 1.104,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 100% · 12 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 49.4,
+  "episode": 91,
+  "finale": 61.7,
+  "built": 8,
+  "upgrades": 6,
+  "fell": 0,
+  "lowBase": 100,
+  "spells": [
+   "bones",
+   "rage",
+   "wartotem",
+   "spikes"
+  ],
+  "related": "Tj2hozhNC_Q",
+  "fun": {
+   "guest": "24.4s territory",
+   "captions": [
+    "15.6s CRITICAL HIT",
+    "27.7s CALCULATED",
+    "52.9s THAT HAD TO HURT"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "20.9s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "23.9s GUEST STAR: TERRITORY CLASH'S HERALD",
+    "31.0s STILL SURE ABOUT YOUR PICK?",
+    "53.8s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     432,
+     675
+    ],
+    "seen": 37.7,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "chest",
+    "at": [
+     410,
+     1191
+    ],
+    "seen": 28.5,
+    "first": 5.8
+   },
+   {
+    "kind": "gnome",
+    "at": [
+     165,
+     775
+    ],
+    "seen": 5.8,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, buried treasure and a garden gnome. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 66,
+  "published": "2026-12-06T13:31:03Z"
+ },
+ {
+  "id": "Tj2hozhNC_Q",
+  "date": "2026-12-05 21:33",
+  "title": "A Surprise Guest Crashed This Siege 😳",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Ironhorn vs The Copper Rampart",
+  "colors": [
+   "#FFC7BE",
+   "#B4F2C4"
+  ],
+  "result": "The base falls",
+  "seed": 404295894,
+  "slot": 89,
+  "seconds": 64,
+  "titleKind": "guest",
+  "layout": "split",
+  "map": "neon",
+  "mode": "siege",
+  "teams": [
+   "GREEN",
+   "CORAL"
+  ],
+  "defense": "SIEGE ENGINES",
+  "attack": "THE WILD HUNT",
+  "order": "THE COPPER RAMPART",
+  "warband": "THE BLOODMOON PACK",
+  "boss": "ironhorn",
+  "power": 1.104,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE BLOODMOON PACK BREAKS THE REACTOR",
+  "cliffhanger": true,
+  "fight": 49.5,
+  "episode": 90,
+  "finale": 61.8,
+  "built": 8,
+  "upgrades": 7,
+  "fell": 0,
+  "lowBase": 98,
+  "spells": [
+   "spikes",
+   "firevent"
+  ],
+  "related": "93O9km6vbTo",
+  "fun": {
+   "guest": "24.4s army",
+   "captions": [
+    "13.6s SIT DOWN",
+    "40.7s NO CHILL",
+    "52.3s THAT HAD TO HURT"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "20.9s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "23.9s GUEST STAR: ARMY CLASH'S ANNOUNCER",
+    "31.0s STILL SURE ABOUT YOUR PICK?",
+    "52.3s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     207,
+     1006
+    ],
+    "seen": 10.7,
+    "first": 5.8,
+    "wake": 30.9
+   },
+   {
+    "kind": "cat",
+    "at": [
+     564,
+     816
+    ],
+    "seen": 53.2,
+    "first": 5.8
+   },
+   {
+    "kind": "visitor:soldier",
+    "at": [
+     815,
+     1139
+    ],
+    "seen": 14.4,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a sleeping cat and a toy soldier from Army Clash. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 25,
+  "likes": 0,
+  "comments": 0,
+  "secs": 65,
+  "published": "2026-12-05T21:34:43Z"
+ },
+ {
+  "id": "93O9km6vbTo",
+  "date": "2026-12-05 17:32",
+  "title": "Magma Colossus Is UNSTOPPABLE?! 🔥",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Magma Colossus vs The Lantern Guard",
+  "colors": [
+   "#FFF0B3",
+   "#B9C5F5"
+  ],
+  "result": "The base survives",
+  "seed": 2150959138,
+  "slot": 88,
+  "seconds": 72.28,
+  "titleKind": "unstoppable",
+  "layout": "cross",
+  "map": "enchanted",
+  "mode": "swarm",
+  "teams": [
+   "NAVY",
+   "YELLOW"
+  ],
+  "defense": "THE DRAGON KEEP",
+  "attack": "THE HORDE",
+  "order": "THE LANTERN GUARD",
+  "warband": "THE ASHEN HORDE",
+  "boss": "magmacolossus",
+  "power": 0.6,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 17% · 14 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 54.8,
+  "episode": 89,
+  "finale": 68.5,
+  "built": 12,
+  "upgrades": 2,
+  "fell": 7,
+  "lowBase": 82,
+  "spells": [
+   "spikes",
+   "quake"
+  ],
+  "related": "IMpEdP9M8T4",
+  "fun": {
+   "guest": "26.1s territory",
+   "captions": [
+    "14.0s COMBO TIME",
+    "30.4s SPEEDRUN",
+    "48.0s CRITICAL HIT",
+    "56.0s THAT HAD TO HURT"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "22.6s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "25.6s GUEST STAR: TERRITORY CLASH'S HERALD",
+    "33.7s STILL SURE ABOUT YOUR PICK?",
+    "60.6s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     332,
+     567
+    ],
+    "seen": 37.9,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "visitor:castle",
+    "at": [
+     623,
+     1067
+    ],
+    "seen": 56.8,
+    "first": 5.8
+   },
+   {
+    "kind": "shrooms",
+    "at": [
+     932,
+     559
+    ],
+    "seen": 5.6,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a tiny castle from Territory Clash and a fairy ring. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 28,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-05T17:33:35Z"
+ },
+ {
   "id": "IMpEdP9M8T4",
   "date": "2026-12-05 13:32",
   "title": "The Last 10 Seconds Are INSANE 🤯",
@@ -97,7 +403,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a fairy ring and a very slow snail. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 0,
+  "views": 64,
   "likes": 0,
   "comments": 0,
   "secs": 76,
@@ -196,7 +502,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a very slow snail and a sleeping cat. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 37,
+  "views": 52,
   "likes": 0,
   "comments": 0,
   "secs": 68,
@@ -298,7 +604,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a very slow snail and a fairy ring. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 43,
+  "views": 76,
   "likes": 0,
   "comments": 0,
   "secs": 64,
@@ -398,7 +704,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a RARE rainbow duck, a sleeping cat and a very slow snail. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 36,
+  "views": 59,
   "likes": 0,
   "comments": 0,
   "secs": 66,
@@ -500,7 +806,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a crashed UFO and a sleeping cat. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 12,
+  "views": 14,
   "likes": 0,
   "comments": 0,
   "secs": 70,
@@ -599,7 +905,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a RARE rainbow duck, buried treasure and a garden gnome. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 37,
+  "views": 61,
   "likes": 0,
   "comments": 0,
   "secs": 62,
@@ -1271,7 +1577,7 @@
    ]
   },
   "thumb": "set",
-  "views": 151,
+  "views": 153,
   "likes": 2,
   "comments": 0,
   "secs": 66,
