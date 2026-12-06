@@ -116,7 +116,7 @@ const SIM = {
         // (2026-11-29, looks only) the cards and the scoreboard number the waves in the order they start: with pacing, a later wave
         // can start before an earlier one, and the cards read WAVE 5 then WAVE 4 in a test render (waveNow, which the gold bank
         // reads, is untouched)
-        this.waveShown = (this.waveShown || 0) + 1; const wn = this.waveShown;
+        this.waveShown = (this.waveShown || 0) + 1; const wn = this.waveShown; w.no = wn;
         if (w.boss && !w.mini) this.card({ kind: 'wave', text: `WAVE ${wn} · ${BOSSES[this.bossType] ? BOSSES[this.bossType].name : 'THE BOSS'}`, col: '#FF5A5A', big: true });
         else if (w.act) { const bk = w.list.find(k => BOSSES[k]); this.card({ kind: 'wave', text: `WAVE ${wn} · ${bk ? BOSSES[bk].name : 'A BOSS'}`, col: '#FF8A5A', big: true, sub: `THE END OF ACT ${w.act}` }); }
         else this.card({ kind: 'wave', text: `WAVE ${wn} · ${w.name}`, col: COL.gold, sub: w.native ? 'NATIVES OF THIS LAND · STRONGER ON HOME GROUND' : undefined });
@@ -139,7 +139,7 @@ const SIM = {
     const L = this.lanes[lane], U = UNIT[type], R = this.WVR;
     // (Rellz 2026-11-17: "centre characters like how the titan is centred when he walks the path") troops walk near the middle
     const p = laneAt(L, 0), lat = R.range(-1, 1) * Math.max(0, PATH_W / 2 - U.r - 4) * 0.25;
-    const u = this.addUnit(ATK, type, p.x + p.nx * lat, p.y + p.ny * lat);
+    const u = this.addUnit(ATK, type, p.x + p.nx * lat, p.y + p.ny * lat); if (w) u.wv = w.i;   // (the wave it came with: looks only, PERFECT WAVE!)
     this.reserve[ATK]--;
     u.lane = lane; u.s = 0; u.lat = lat; u.face = Math.atan2(p.dy, p.dx);
     // (Rellz 2026-11-21: "sometimes characters should walk side by side") in two waves out of three, small and middling troops
@@ -277,6 +277,13 @@ const SIM = {
     if (this.wq) this.worldTick(h);
     const frozen = this.frozenT > T;
     this.spawnTick();
+    // (2026-12-06, looks only) PERFECT WAVE!: a wave (the third on) beaten without one of its attackers hurting the base, at most one
+    // every 12 s; a card like the others (it never changes the battle)
+    if (this.opts.perfect !== false && !this.overtime && this.base.hp > 0) for (const w of this.plan) {
+      if (!w.done || w.judged || w.list.length < 4 || this.units.some(u => !u.dead && u.wv === w.i)) continue;
+      w.judged = true;
+      if ((w.no || 0) >= 3 && !(this.waveHit && this.waveHit[w.i]) && T - (this.perfectAt ?? -99) >= 12) { this.perfectAt = T; this.card({ kind: 'perfect', text: 'PERFECT WAVE!', col: '#5BE37D', sub: `WAVE ${w.no} · NOT ONE GOT THROUGH` }); }
+    }
     // the treasury: a steady trickle of gold on top of the bounties (kills pay the most)
     if (T > 4 && T >= (this.incAt || 0)) { this.incAt = T + 1; this.gold += 6; }
     this.buildTick();
@@ -614,6 +621,7 @@ const SIM = {
     if (bw && !(u.boss || u.escort) && T < bw.at + 9) dmg *= clamp((b.hp - 18) / 60, 0.12, 1);
     if (this.sp3.domes.some(d => d.base && T < d.end)) { dmg *= 0.3; const dm = this.sp3.domes.find(d => d.base); if (dm && dm.hits.length < 12) dm.hits.push([u.x, u.y, this.t]); }
     b.hp = Math.max(0, b.hp - dmg); b.hitT = this.t; b.shake = 1; this.stat.breaches++;
+    if (u && u.wv != null) (this.waveHit || (this.waveHit = {}))[u.wv] = true;   // (looks only: PERFECT WAVE! below)
     if (dmg >= 0.3) { const H = b.hits || (b.hits = []), last = H[H.length - 1]; if (last && this.t - last.t0 < 0.35) { last.d += dmg; last.t0 = this.t; } else { H.push({ t0: this.t, d: dmg, x: (u.x - b.x) * 0.3 }); if (H.length > 8) H.shift(); } }
     this.stat.lowBase = Math.min(this.stat.lowBase, b.hp);
     this.shake(dmg > 6 ? 9 : 4); this.snd(dmg > 6 ? 'boom' : 'thud', { pan: this.pan(b.x), gain: 0.7 });

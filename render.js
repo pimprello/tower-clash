@@ -4,6 +4,10 @@
 // SEED=<n> picks the battle; SECS=<n> makes a short test clip; SCALE=1 renders at 1080x1920; STILLS=1 writes a few
 // still frames to out/ instead of a video.
 'use strict';
+// (2026-12-06) the long's big moments (broadcast.js lower thirds), for the crowd's roar under each (ambience.js)
+const BC_MOMENTS = [];
+// (2026-12-06) a heartbeat under the music while it's neck and neck late on (ambience.js heartbeat/tension; rules.tension)
+const HBR = [];
 const { createCanvas, registerFont } = require('canvas');
 const GRADE_VF = (() => { try { const g = (require('./rules.json').video || {}).grade || {}; const sat = g.saturation ?? 1.4, con = g.contrast ?? 1.06, gam = g.gamma ?? 0.97;
   return sat === 1 && con === 1 && gam === 1 ? '' : `,eq=saturation=${sat}:contrast=${con}:gamma=${gam}`; } catch (e) { return ''; } })();
@@ -86,6 +90,10 @@ const OUT = path.join(__dirname, 'out');
 const seed = process.env.SEED ? Number(process.env.SEED) >>> 0 : crypto.randomBytes(4).readUInt32LE(0);
 // (rules.atmos, 2026-12-01) the light over the battlefield: clouds' shadows, the sun, dust (atmos.js, the same in all three games)
 RVB.ATMOS = rules.atmos && rules.atmos.on !== false && process.env.ATMOS !== '0' ? require('./atmos.js').create(seed, rules.atmos) : null;
+// (rules.life, 2026-12-06) the living world over the battlefield: birds and their shadows, butterflies, leaves, embers, sand, bats,
+// fireflies, seeds, motes, mist, rain rings... (life.js, the same in all three games; looks only, its own dice), made for each
+// battle from its map the first time it is drawn (the picks' own snow isn't doubled; rain brings rings on the ground)
+RVB.LIFE = rules.life && rules.life.on !== false && process.env.LIFE !== '0' ? (L => game => L.create((seed ^ (game.seed >>> 0)) >>> 0, Object.assign({}, rules.life, { map: game.opts.map, wind: RVB.ATMOS && RVB.ATMOS.wind, drop: game.pkWx === 'snow' ? ['snow'] : [], add: game.pkWx === 'rain' || game.weather === 'rain' ? ['ripples'] : [] })))(require('./life.js')) : null;
 const pick = RVB.rng(seed ^ 0x7D3C1A);
 
 // what's been posted so far: line-ups, maps and layouts rotate from the count, and titles avoid repeats
@@ -202,7 +210,7 @@ async function main() {
   // (eggs.js, the same in all three games): the golden duck and a few more secrets hidden IN the map, off the paths and the pads,
   // drawn in the world pass under the troops (engine.js eggsDraw); the description lists only the ones really on screen
   const EGR = rules.eggs || {}, EAR = E.AR, EDY = E.UI_DY || 0;
-  const EGG = EGR.on === false ? null : Eggs.create(Object.assign({ seed, self: 'tower', n: LONG1 ? (EGR.long ?? 5) : (EGR.shorts ?? 3), holiday: HOL && HOL.key,
+  const EGG = EGR.on === false ? null : Eggs.create(Object.assign({ seed, self: 'tower', n: LONG1 ? (EGR.long ?? 5) : (EGR.shorts ?? 3), holiday: HOL && HOL.key, map: game.opts.map, month: new Date().getUTCMonth(), night: game.mod === 'night' || !!game.pkDusk || ['graveyard', 'grave', 'haunted', 'swamp', 'shroom'].includes(game.opts.map),
     rainbow: EGR.rainbow, scale: EGR.scale ?? 1.15, T: SECS + 6, rs: RS, font: (sz, w = 800) => E.font(sz, w),
     area: LONG1 ? { x0: EAR.x + 8, y0: EAR.y + EDY + 8, x1: EAR.x + EAR.w - 8, y1: EAR.y + EDY + EAR.h - 8 } : undefined, column: !LONG1 }, towerEggPlaces(game)));
   if (EGG) game.eggsDraw = c => EGG.draw(c, game.eggT || 0);
@@ -314,13 +322,13 @@ async function main() {
       ];
       st.share = [hp / Math.max(0.001, hp + atkF)];
       st.events = [];
-      for (const c of g.cards) if (!bcSeen.has(c) && c.t0 <= g.t && c.text && c.kind !== 'guess') { bcSeen.add(c); st.events.push({ t, text: c.text, col: c.col, big: !!c.big && c.kind !== 'chapter' }); }
+      for (const c of g.cards) if (!bcSeen.has(c) && c.t0 <= g.t && c.text && c.kind !== 'guess') { bcSeen.add(c); st.events.push({ t, text: c.text, col: c.col, big: !!c.big && c.kind !== 'chapter', icon: c.big && c.kind === 'wave' ? 'horns' : undefined }); }
       st.callouts = [];
       if (t > 7) st.callouts.push({ id: 'stakes', title: `${g.waveN} WAVES · ONE BASE`, lines: ['THE BASE MUST OUTLAST EVERY WAVE AND THE BOSS', 'COMMENT SURVIVE OR FALL BEFORE IT ENDS'], col: GOLDC, dur: 5.5 });
       if (t > BC_T * 0.5) st.callouts.push({ id: 'half', title: 'HALFWAY REPORT', lines: [`BASE AT ${Math.round(b.hp)}% · ${live} TOWER${live === 1 ? '' : 'S'} STANDING`, `${Math.min(g.waveShown || 0, g.waveN)} OF ${g.waveN} WAVES SENT · ${left} ATTACKERS LEFT`], col: '#7DD3FC', dur: 6 });
       if (t > BC_T * 0.8) st.callouts.push({ id: 'pick', title: 'LOCK IN YOUR PREDICTION', lines: ['THE LAST WAVES ARE COMING', 'SURVIVE OR FALL? COMMENT NOW'], col: '#FDA4AF', dur: 5 });
       st.onPhase = (pi, at) => { bcChapters.push({ name: bcPhases[pi].name, at }); if (FUN) { FUN.sting(at, 'whoosh', 0.45); FUN.sting(at + 0.38, 'impact', 0.42); } };
-      st.onMoment = at => { if (FUN) FUN.sting(at, 'whoosh', 0.3); };   // (2026-12-02: a big moment's lower third slides in)
+      st.onMoment = at => { BC_MOMENTS.push(at); if (FUN) FUN.sting(at, 'whoosh', 0.3); };   // (2026-12-02: a big moment's lower third slides in)
       if (g.phase !== 'fight') {
         if (bcResultAt == null) { bcResultAt = vt; bcChapters.push({ name: 'The result', at: vt }); if (FUN) FUN.sting(vt + 0.1, 'tada', 0.4); }
         const win = g.tdWinner === DEF;
@@ -415,6 +423,8 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     box: { x0: 130, y0: 460, x1: 950, y1: 1320 }, duck: { from: IOFF + 8, to: IOFF + Math.max(12, fEnd * 0.8) }, laneY: 1180,
     guest: { self: 'tower', from: IOFF + 12, to: IOFF + fEnd * 0.75, chance: process.env.FUN_GUEST === '1' ? 1 : undefined },   // (FUN_GUEST=1: always, for testing)
     prompts: [...(EGG && EGG.list.length ? [{ at: IOFF + 1.2, dur: 3.2, text: 'SPOT THE HIDDEN EASTER EGGS', icon: 'egg' }] : []),
+      // (2026-12-06, retention) a nudge to watch again: how many of the hidden eggs did you find? (no number: not every egg is always on screen)
+      ...(EGG && EGG.list.length && !LONG1 ? [{ at: IOFF + fEnd * 0.8, dur: 2.6, text: 'HOW MANY EGGS DID YOU FIND?', icon: 'egg', col: '#FDE68A' }] : []),
       { at: IOFF + fEnd * 0.36, dur: 2.6, text: 'LIKE IF YOU\'RE ENJOYING THE BATTLE', icon: 'heart', col: '#FDA4AF' },
       { at: IOFF + fEnd * 0.6, dur: 2.8, text: 'STILL SURE ABOUT YOUR PICK?', col: '#7DD3FC' }],
     words: { last: ['IT\'S GETTING SWEATY', 'NO PRESSURE', 'HOLD IT!', 'NOT LIKE THIS', 'CLUTCH TIME', 'HE HAD ONE JOB'] } });
@@ -513,12 +523,14 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
       // the commentator's cues and the crowd's swells go to commentary.js after the battle
       if (ev.type === 'pk_call') { pkCalls.push({ t: (i + 1) / FPS + IOFF, kind: ev.kind }); continue; }
       if (ev.type === 'pk_crowd') { pkCrowd.push({ t: (i + 1) / FPS + IOFF, k: ev.k || 1 }); continue; }
+      if (ev.type === 'mk') { if (typeof FUN !== 'undefined' && FUN) FUN.sting((i + 1) / FPS + IOFF, ev.n >= 4 ? 'airhorn' : 'impact', ev.n >= 4 ? 0.2 : 0.26); continue; }   // (2026-12-06: a multi-kill's sting)
       synth.play(ev, (i + 1) / FPS + IOFF);
     }
     if (PK && game.phase !== 'fight' && pkEndAt == null && game.fightT > 1) { pkEndAt = (i + 1) / FPS + IOFF; pkCalls.push({ t: pkEndAt, kind: 'end' }); }
     // (the music's drop comes on the first kill: tower kills don't make a knock-out sound, so they're passed on as one)
     if (mtr) { const kills = game.killLog.length + (game.killLogShifted || 0), ko = kills > (mtr.kills || 0); mtr.kills = kills;
       mtr.frame((i + 1) / FPS + IOFF, ko ? { phase: game.phase, sfx: game.sfx.concat({ type: 'ko' }), holdOutro: game.holdOutro, outroLen: game.outroLen, outroT: game.outroT } : game); }
+    if (i % 15 === 0 && game.phase === 'fight' && game.base) HBR.push([(i + 1) / FPS + IOFF, game.base.hp / (game.base.max || 1)]);
     game.sfx.length = 0;
     if ((i + 1) % (FPS * 6) === 0) console.log(`frame ${i + 1} (${((i + 1) / FPS).toFixed(0)} s of video) after ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   }
@@ -559,7 +571,13 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     const wav = path.join(OUT, 'sound.wav');
     // (2026-12-02, Rellz: "more realistic and better audio quality") the sound of the place under everything (ambience.js, the
     // same in all three games: sea, wind, forest, fire, night, space), quiet: about 13 dB under the music
-    { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35 }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
+    // (2026-12-06) the heartbeat: neck and neck late on (Army: the top two sides within a few troops; Tower: the base under 25%; Territory: the top two kingdoms within a land or two)
+    { const TN = rules.tension || {}; if (TN.heartbeat !== false && HBR.length > 8) { try {
+      const t0 = HBR[0][0], t1 = HBR[HBR.length - 1][0], smp = HBR.map(([t, v]) => [t, (f => f > 0 && f <= 0.25)(v)]);
+      const sp = Ambience.tension(smp, { after: t0, before: t1 - 0.3, maxLen: TN.maxLen ?? 9 });
+      if (sp) { Ambience.heartbeat(mixed, SR, sp.from, sp.to, TN.db ?? -24); console.log(`Heartbeat: ${sp.from.toFixed(1)}-${sp.to.toFixed(1)} s`); }
+    } catch (e) { console.log('Heartbeat skipped:', e.message); } } }
+    { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const wet = game.pkWx === 'rain' || game.weather === 'rain', b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35, rain: wet, storm: wet || game.weather === 'bloodmoon' || game.weather === 'eclipse', night: game.mod === 'night' || !!game.pkDusk, nightFrom: game.mod === 'night' ? 0 : frames / SR * 0.62, ...(BC_MOMENTS.length ? { extras: ['crowd'], crowd: BC_MOMENTS.map(x => Math.max(0, x - 0.2)) } : {}) }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}${b.extras && b.extras.length ? ' + ' + b.extras.join(', ') : ''}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
     writeWav(wav, mixed.L, mixed.R, frames);
     // (2026-12-02, Rellz: "better audio quality and more professional") the finishing pass for the sound (master.js, the same in
     // all three games): a steady gain to -14 LUFS, peaks under -1.5 dBTP, AAC at 384 kb/s; the plain mix if it fails
@@ -666,7 +684,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     power: +power.toFixed(3), winner: (cliffed ? fullGame : game).headline, winTeam: (cliffed ? fullGame : game).tdWinner, detail: (cliffed ? fullGame : game).detail, cliffhanger: cliffed || undefined, fight: +game.fightT.toFixed(1),
     episode, golden: golden || undefined, finale: finale ? +finale.t.toFixed(1) : undefined,
     // (long-form, LONG_ONE=1) what long.js needs: the chapters (video seconds), the acts, the battle's length, the teaser's moment
-    long1: LONG1 ? { T: +BC_T.toFixed(1), phases: bcPhases.map(p => ({ name: p.name, t0: +p.t0.toFixed(1) })), chapters: bcChapters.map(c => ({ name: c.name, at: +c.at.toFixed(2) })), peak: bcPeakVt != null ? +bcPeakVt.toFixed(2) : null, thumbAt: bcThumbVt != null ? +bcThumbVt.toFixed(2) : null, waves: game.waveN, survived: game.tdWinner === DEF, sides: [game.defOrder[0], game.atkBand[0]], boss: bossName, map: D.TD_MAPS[map].name, kills: game.killLog.length + (game.killLogShifted || 0), built: game.stat.built, fell, lowBase: low, arn: BC ? BC.ARN : null, cols: [E.TEAMS[DEF].c, E.TEAMS[ATK].c] } : undefined,
+    long1: LONG1 ? { T: +BC_T.toFixed(1), moments: BC_MOMENTS.map(x => +x.toFixed(2)), phases: bcPhases.map(p => ({ name: p.name, t0: +p.t0.toFixed(1) })), chapters: bcChapters.map(c => ({ name: c.name, at: +c.at.toFixed(2) })), peak: bcPeakVt != null ? +bcPeakVt.toFixed(2) : null, thumbAt: bcThumbVt != null ? +bcThumbVt.toFixed(2) : null, waves: game.waveN, survived: game.tdWinner === DEF, sides: [game.defOrder[0], game.atkBand[0]], boss: bossName, map: D.TD_MAPS[map].name, kills: game.killLog.length + (game.killLogShifted || 0), built: game.stat.built, fell, lowBase: low, arn: BC ? BC.ARN : null, cols: [E.TEAMS[DEF].c, E.TEAMS[ATK].c] } : undefined,
     built: game.stat.built, upgrades: game.stat.upgrades, fell, lowBase: low, spells: game.stat.spells, related: related ? related.id : undefined,
   };
   // (2026-12-02) the Easter eggs: the description lists the ones that were really on screen and asks for the times they were

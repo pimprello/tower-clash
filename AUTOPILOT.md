@@ -45,6 +45,8 @@ If uploads are healthy this step is one `gh` call and a glance at `uploads.md`. 
 - Lean toward winners: `rules.modes` weights, the order of `teamPairs`, title kinds (in `render.js`). Change any weight by at most 25% a day, never drop a group to zero, and keep at least a third of the weight off the current winner so the channel keeps exploring.
 - Write the numbers into the changelog. If nothing crossed a threshold, one line ("views: nothing crossed a threshold") and move on.
 
+**The upgrade queue first** (Rellz, 2026-12-06: "i want at least 100 updates ... 300 bullet points then execute it"): `UPGRADES.md` (the same in all three repos) lists the 300 upgrades; the `[ ]` ones are still to do. Each run, take the next unticked items for this game from the top (as many as fit the run, each small and checked on stills), build them, tick them `[x]` in all three copies of the file, and log them; they count as today's new things.
+
 **B. Add three unique new things** (Rellz, 2026-11-15: "it should add 3 unique things each time to each game"): one combined brief, then build all three.
 
 *Step 1, the brief.* Write one brief, 5 to 8 sentences covering all three ideas together: what would surprise a viewer who has seen the last 10 videos, three times over, without the three stepping on each other? Base it on the last 3 changelog entries and the stats you already read. Put it at the top of today's changelog entry under **"Today's three ideas:"** (the pitch for each, not a category name), then build exactly that.
