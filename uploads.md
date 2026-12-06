@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-06 17:28 | Watch What Happens To The Base 👀 | Survived! | https://youtube.com/shorts/SiWeUXrcQ0Q |
 | 2026-12-06 13:30 | Wait For The Last Wave... 😳 | Survived! | https://youtube.com/shorts/0yrBKj7vy1Y |
 | 2026-12-05 21:33 | A Surprise Guest Crashed This Siege 😳 | Fallen! | https://youtube.com/shorts/Tj2hozhNC_Q |
 | 2026-12-05 17:32 | Magma Colossus Is UNSTOPPABLE?! 🔥 | Survived! | https://youtube.com/shorts/93O9km6vbTo |
