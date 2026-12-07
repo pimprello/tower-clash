@@ -1,33 +1,34 @@
 # View stats
 
-Updated 2026-12-06 13:33 UTC. 22 videos, 19 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-12-07 13:34 UTC. 25 videos, 22 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 1201. Median views per video: 54.
+Total views: 1283. Median views per video: 54.
 
 ### By upload hour (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 13:00 | 7 | 59 | 58 |
-| 17:00 | 6 | 61 | 73 |
-| 21:00 | 6 | 53 | 52 |
+| 13:00 | 8 | 62 | 55 |
+| 17:00 | 7 | 54 | 68 |
+| 21:00 | 7 | 53 | 49 |
 
 ### By weekday (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
 | Mon | 3 | 111 | 115 |
-| Fri | 3 | 59 | 62 |
-| Tue | 3 | 58 | 68 |
-| Sun | 3 | 41 | 44 |
+| Fri | 3 | 64 | 65 |
+| Tue | 3 | 58 | 69 |
+| Sun | 4 | 41 | 42 |
+| Sat | 3 | 41 | 44 |
 | Wed | 3 | 40 | 38 |
-| Thu | 3 | 25 | 33 |
+| Thu | 3 | 24 | 33 |
 
 ### By video length
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 61-75 s | 18 | 54 | 60 |
+| 61-75 s | 21 | 53 | 57 |
 
 ### Posts per day
 
@@ -35,21 +36,24 @@ Total views: 1201. Median views per video: 54.
 | --- | --- | --- | --- |
 | 2026-11-29 | 3 | 41 | 133 |
 | 2026-11-30 | 3 | 111 | 345 |
-| 2026-12-01 | 3 | 58 | 205 |
+| 2026-12-01 | 3 | 58 | 206 |
 | 2026-12-02 | 3 | 40 | 114 |
-| 2026-12-03 | 3 | 25 | 100 |
-| 2026-12-04 | 3 | 59 | 187 |
-| 2026-12-05 | 1 | 64 | 64 |
+| 2026-12-03 | 3 | 24 | 99 |
+| 2026-12-04 | 3 | 64 | 195 |
+| 2026-12-05 | 3 | 41 | 131 |
+| 2026-12-06 | 1 | 34 | 34 |
 
 ### By layout
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| spiral | 3 | 64 | 80 |
-| snake | 3 | 58 | 52 |
+| spiral | 3 | 62 | 79 |
+| split | 3 | 61 | 61 |
+| snake | 3 | 58 | 54 |
+| three | 3 | 55 | 63 |
 | twin | 3 | 53 | 56 |
-| three | 3 | 52 | 62 |
-| bridge | 3 | 41 | 36 |
+| bridge | 4 | 41 | 36 |
+| cross | 3 | 41 | 59 |
 
 ### By map
 
@@ -60,40 +64,48 @@ Total views: 1201. Median views per video: 54.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| classic | 6 | 76 | 72 |
-| escort | 3 | 64 | 56 |
+| classic | 6 | 76 | 73 |
+| escort | 3 | 62 | 55 |
 | lava | 3 | 54 | 51 |
+| siege | 3 | 34 | 72 |
 
 ### Result
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| SURVIVED! | 9 | 59 | 64 |
-| FALLEN! | 10 | 53 | 57 |
+| SURVIVED! | 11 | 58 | 60 |
+| FALLEN! | 11 | 53 | 55 |
 
 ### By boss
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| ironhorn | 3 | 81 | 86 |
+| ironhorn | 4 | 81 | 72 |
+| spiderqueen | 3 | 61 | 69 |
 
 ### By attackers
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| THE SAPPER GANG | 3 | 61 | 69 |
 | THE WITCH COVEN | 3 | 58 | 58 |
 | THE TITAN MARCH | 3 | 53 | 56 |
-| THE BONE TIDE | 3 | 40 | 44 |
+| THE HORDE | 3 | 41 | 48 |
+| THE BONE TIDE | 3 | 40 | 45 |
+| THE WILD HUNT | 3 | 28 | 68 |
 
 ### By defenders
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| SIEGE ENGINES | 3 | 62 | 67 |
 
 ### By colour pair
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| CORAL vs GREEN | 3 | 41 | 40 |
+| RED vs TEAL | 3 | 34 | 32 |
 
 ### By title kind
 
@@ -106,11 +118,11 @@ Total views: 1201. Median views per video: 54.
 | --- | --- | --- |
 | 153 | 2 | Can YOU Predict This Ending? 🤔 |
 | 111 | 0 | POV: You're The Last Tower Standing 😰 |
-| 93 | 0 | Everything Went Wrong At Once... 😰 |
+| 94 | 0 | Everything Went Wrong At Once... 😰 |
 | 81 | 2 | Ironhorn vs The Strongest Base Yet 🏰 |
 | 76 | 0 | The Merchant Sold Them WHAT?! 💀 |
-| 64 | 0 | The Last 10 Seconds Are INSANE 🤯 |
+| 64 | 0 | A Rare Golden Storm Colossus Appeared... 😱 |
+| 62 | 0 | The Last 10 Seconds Are INSANE 🤯 |
 | 61 | 0 | They Brought The Spider Queen To A Tower Fight 💀 |
-| 59 | 0 | A Rare Golden Storm Colossus Appeared... 😱 |
 | 58 | 0 | Cinderclaw Horde Attack The Reactor... Who Wins? ⚔️ |
-| 54 | 0 | Star Eater Found The Weak Spot... 👀 |
+| 55 | 0 | 6 Towers DESTROYED... Is The Base Next? 😱 |
