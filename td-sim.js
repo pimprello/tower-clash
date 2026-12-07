@@ -372,6 +372,12 @@ const SIM = {
     u.cd -= h;
     if (this.held(u)) { u.vx *= 0.85; u.vy *= 0.85; return; }
     let v = this.speedOf(u);
+    // (2026-12-07, UPGRADES T046, rules.tdLogic.hurry: off = old seeds unchanged; no dice) the last two of a broken wave (all of it out,
+    // at least five strong) hurry for the base
+    { const LG = this.opts.tdLogic; if (LG && LG.hurry && u.wv != null) {
+      if (this._waT !== this.fightT) { this._waT = this.fightT; const c = this._wa = {}; for (const o of this.units) if (!o.dead && o.wv != null) c[o.wv] = (c[o.wv] || 0) + 1; }
+      const w = this.plan.find(x => x.i === u.wv); if (w && w.done && w.list.length >= 5 && (this._wa[u.wv] || 0) <= 2) v *= 1.15;
+    } }
     // charmed by the siren: walks back the way it came
     const back = u.charmT > T;
     // something in the way: a blocker (swordsman, skeleton, knight) or a wall on its lane
@@ -689,7 +695,7 @@ const SIM = {
     u.cd -= h * (this.towerRage(tw) ? 1.5 : 1);
     const range = Df.range * TIER.range[tw.tier] * (this.trait.def === 'hunters' ? 1.08 : 1) * (tw.growT > T ? 1.2 : 1);
     // pick a target: the one closest to the base (the classic tower-defence choice), or the strongest, or a flier for anti-air
-    let tgt = null, best = -Infinity;
+    let tgt = null, best = -Infinity; const LG = this.opts.tdLogic;
     if (Df.shot !== 'spawn' || Df.spawn === 'drone') for (const o of this.near(u.x, u.y, range + 20)) {
       if (o.team !== ATK || o.dead || o.gone || o.under) continue;
       if (o.flying && !o.grounded && Df.ground) continue;
@@ -697,6 +703,16 @@ const SIM = {
       let v = Df.prio === 'strong' ? o.hp : (o.fly ? o.s / o.fly.len : o.s / this.lanes[o.lane].len) * 100;
       if ((Df.cls === 'air' || Df.shot === 'pull') && o.flying && !o.grounded) v += 1000;
       if (o.boss) v += Df.truedmg ? 2000 : 30;
+      // (2026-12-07, UPGRADES T041/T042/T043/T044, rules.tdLogic: off = old seeds unchanged; no dice) a boss close to the base comes
+      // first; a splash tower aims where the crowd is thickest; a frost tower prefers an enemy not slowed yet; a leaker (most of the
+      // way down its path) is never left for later
+      if (LG) {
+        const prog = o.fly ? o.s / o.fly.len : o.s / this.lanes[o.lane].len;
+        if (LG.boss && o.boss && prog > 0.7) v += 4000;
+        if (LG.leak && prog > 0.85) v += 160;
+        if (LG.splash && Df.splash && Df.prio !== 'strong') { let n = 0; for (const q of this.near(o.x, o.y, Df.splash)) if (q !== o && q.team === ATK && !q.dead && !q.gone) n++; v += Math.min(n, 6) * 9; }
+        if (LG.slow && (Df.slow || tw.el === 'frost' || Df.shot === 'frostbolt') && o.slowT > T) v -= 45;
+      }
       if (o.escort) v += 3000;
       if (Df.shot === 'charm' && (o.boss || isTitan(o.type) || o.charmT > T)) v -= 5000;
       if ((Df.shot === 'hex' && (o.boss || isTitan(o.type) || o.chickT > T || o.flying)) || (Df.shot === 'shrink' && o.shrunk) || (Df.shot === 'rewind' && (o.boss || o.rewindT > T))) v -= 5000;

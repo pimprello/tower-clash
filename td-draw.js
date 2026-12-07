@@ -8,6 +8,7 @@ const D = require('./td-data.js');
 const { TD, laneAt, PATH_W, DEF, ATK } = require('./td.js');
 const E = RVB._;
 const { AR, COL, TEAMS, UNIT, TAU, VW, VH, SAFE, UI_DY, MAP_THEME, clamp, lerp, roundRect, strokeText, font, spaced, easeOutCubic, easeOutBack, rgba, disc, labelOf, fmtTime, drawEmblem, hash01 } = E;
+const noteIcon = E.noteIcon || (() => null), drawNoteIcon = E.drawNoteIcon || (() => {});
 const { TOWERS, TCLASS, ELEM, BOSSES, BOOK, SHAMAN, WAVE_KINDS, LAYOUTS, MODES } = D;
 
 const STONE = '#8C95A8', STONE_D = '#5A6276', STONE_L = '#C3CAD8', INK = COL.ink;
@@ -194,6 +195,22 @@ const DRAW = {
   // ---------- under the characters: build pads, rubble, walls, the base, the towers, the merchant ----------
   drawLiveDecor(ctx) {
     const t = this.t, T = this.fightT;
+    // (2026-12-07, UPGRADES T027, looks only) path wear: the ground darkens a little more under the attackers every fifth of a second
+    // of the battle, so the busiest stretches of the path end up worn (a layer of its own, at half size; it never fades)
+    if (RVB.makeCanvas && this.phase === 'fight' && this.opts.wear !== false) {
+      if (!this.wearCv) { this.wearCv = RVB.makeCanvas(Math.ceil(AR.w / 2), Math.ceil(AR.h / 2)); this.wearT = T; }
+      if (T - this.wearT >= 0.2) {
+        this.wearT = T; const g = this.wearCv.getContext('2d'), snowy = /^(snow|frozen)$/.test(String(this.opts.map || ''));
+        g.fillStyle = snowy ? 'rgba(90,110,150,0.035)' : 'rgba(28,18,8,0.03)';
+        for (const u of this.units) if (!u.dead && !u.flying && u.team === ATK && (u.vx || u.vy)) { g.beginPath(); g.ellipse((u.x - AR.x) / 2, (u.y - AR.y + (u.r || 10) * 0.4) / 2, (u.r || 10) * 0.6, (u.r || 10) * 0.38, 0, 0, TAU); g.fill(); }
+      }
+    }
+    if (this.wearCv) ctx.drawImage(this.wearCv, AR.x, AR.y, AR.w, AR.h);
+    // (2026-12-07, UPGRADES T032, looks only) a boss's steps send tremor rings across the ground under it
+    { const b = this.bossU; if (b && !b.dead && this.phase === 'fight' && (Math.abs(b.vx || 0) + Math.abs(b.vy || 0)) > 4) for (let i = 0; i < 2; i++) {
+      const ph = (t * 1.6 + i * 0.5) % 1, R = (b.r || 30) * (1 + ph * 1.6);
+      ctx.beginPath(); ctx.ellipse(b.x, b.y + (b.r || 30) * 0.35, R, R * 0.62, 0, 0, TAU); ctx.lineWidth = 3 * (1 - ph) + 0.5; ctx.strokeStyle = `rgba(40,28,18,${(0.32 * (1 - ph)).toFixed(3)})`; ctx.stroke();
+    } }
     if (this.worldLive) this.worldLive(ctx);
     // lava glow over the bridge's lava, and the vents flaring
     if (this.lavaBand) { const B = this.lavaBand; ctx.fillStyle = `rgba(255,170,60,${0.1 + 0.08 * Math.sin(t * 2.3)})`; ctx.fillRect(AR.x, B.y, AR.w, B.h); }
@@ -734,6 +751,7 @@ const DRAW = {
     if (by < AR.y + AR.h - 4) {
       roundRect(ctx, bx - 3, by - 3, bw + 6, 16, 8); ctx.fillStyle = INK; ctx.fill();
       roundRect(ctx, bx, by, bw * clamp(hp, 0, 1), 10, 5); ctx.fillStyle = hp > 0.5 ? '#4ADE80' : hp > 0.25 ? '#FACC15' : '#F43F5E'; ctx.fill();
+      ctx.fillStyle = 'rgba(4,6,11,0.6)'; for (const q of [0.25, 0.5, 0.75]) ctx.fillRect(bx + bw * q - 1, by, 2, 10);   // (T037) quarters
     }
   },
   // a tower under its character: a round stone platform with battlements (bigger, taller and glowing as it's upgraded)
@@ -1191,7 +1209,7 @@ const DRAW = {
       spaced(ctx, 2); ctx.font = font(22, 700, false); ctx.fillStyle = COL.muted; ctx.fillText(rows[i][2], x, 358, 300); spaced(ctx, 0);
     }
     // the wave and the clock
-    const px = VW / 2, py = 282, pw = 196, ph = 90, urgent = this.phase === 'fight' && !!this.overtime;
+    const px = VW / 2, py = 282, pw = 196, ph = 90, urgent = this.phase === 'fight' && (!!this.overtime || (this.cliffAt !== undefined && this.cliffAt - this.fightT < 6 && this.cliffAt - this.fightT > -1));
     ctx.font = font(26, 800); spaced(ctx, 3); ctx.textAlign = 'center'; ctx.fillStyle = COL.gold;
     ctx.fillText(this.overtime ? 'OVERTIME' : this.waveNow ? `WAVE ${Math.min(this.waveShown || this.waveNow, this.waveN)}/${this.waveN}` : 'GET READY', px, 224); spaced(ctx, 0);
     roundRect(ctx, px - pw / 2, py - ph / 2, pw, ph, ph / 2); ctx.fillStyle = '#121A2D'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = urgent ? COL.gold : COL.frame; ctx.stroke();
@@ -1212,8 +1230,20 @@ const DRAW = {
     ctx.fillStyle = TEAMS[DEF].c; ctx.fillRect(bx, by, bw * f, bh);
     ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fillRect(bx, by, bw, 4);
     ctx.restore();
+    // (2026-12-07, UPGRADES T037) quarter marks, so the base's health reads at a glance
+    ctx.fillStyle = 'rgba(4,6,11,0.55)'; for (const q of [0.25, 0.5, 0.75]) ctx.fillRect(bx + bw * q - 1.5, by + 2, 3, bh - 4);
     roundRect(ctx, bx, by, bw, bh, bh / 2); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(4,6,11,0.8)'; ctx.stroke();
     roundRect(ctx, bx + bw * f - 3, by - 6, 6, bh + 12, 3); ctx.fillStyle = COL.white; ctx.fill();
+    // (2026-12-07, UPGRADES T006, looks only) ONE HIT FROM FALLING: a pill under the bar while the base is under 10% and still standing
+    const oh = this.glide(this, 'oneHitA', this.phase === 'fight' && f > 0 && f < 0.1 ? 1 : 0, 7);
+    if (oh > 0.02) {
+      const p = 1 + 0.05 * Math.max(0, Math.sin(this.t * 9));
+      ctx.save(); ctx.globalAlpha *= oh; ctx.translate(VW / 2, by + bh + 26); ctx.scale(p * (0.8 + 0.2 * oh), p * (0.8 + 0.2 * oh));
+      ctx.font = font(24, 800); spaced(ctx, 2); const w = ctx.measureText('ONE HIT FROM FALLING').width + 44;
+      roundRect(ctx, -w / 2, -19, w, 38, 19); ctx.fillStyle = 'rgba(120,10,24,0.92)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#FF5A5A'; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = COL.white; ctx.fillText('ONE HIT FROM FALLING', 0, 1); spaced(ctx, 0);
+      ctx.restore();
+    }
   },
   // the opening (arena coordinates): the defenders' order against the attackers' warband, then the hook
   drawIntro(ctx) {
@@ -1308,7 +1338,7 @@ const DRAW = {
       const boss = this.bossU && !this.bossU.dead && this.phase === 'fight';
       // (2026-11-28) a quicker spring, so a card keeps clear of the roster strips as they slide in (it lagged and overlapped them)
       const y = this.glide(c, 'gy', AR.y + lerp(boss ? 112 : 70, 14 + 92 + 46, rk), 17);
-      const hasIcon = c.tk || c.spell || c.shaman || c.crystal, iconW = hasIcon ? 60 : 0;
+      const icK = c.tk || c.spell || c.shaman || c.crystal ? null : noteIcon(c.text), hasIcon = c.tk || c.spell || c.shaman || c.crystal || icK, iconW = hasIcon ? 60 : 0;   // (T039: notice icons by kind)
       ctx.save(); ctx.globalAlpha = a; ctx.translate(VW / 2, y); ctx.scale(0.7 + 0.3 * inK, 0.7 + 0.3 * inK);
       ctx.font = font(c.big ? 46 : 38, 800); spaced(ctx, 2);
       const tw = Math.min(ctx.measureText(c.text).width, 760), w = tw + 70 + iconW, hh = c.sub ? 84 : 64;
@@ -1327,7 +1357,7 @@ const DRAW = {
       } else if (c.spell || c.shaman) {
         disc(ctx, ix, 0, 24, c.col, 3);
         ctx.font = font(26, 800); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText(c.spell ? '✦' : '☠', ix, 1);
-      }
+      } else if (icK) drawNoteIcon(ctx, icK, ix, 0, 20);
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = font(c.big ? 46 : 38, 800);
       ctx.fillStyle = COL.white; ctx.fillText(c.text, iconW / 2, c.sub ? -12 : 2, 760);
       if (c.sub) { ctx.font = font(24, 700, false); spaced(ctx, 3); ctx.fillStyle = COL.gold; ctx.fillText(c.sub, iconW / 2, 22, 700); }
@@ -1384,6 +1414,10 @@ const DRAW = {
     disc(ctx, x0 + 34, gy, 16, COL.gold, 3); ctx.font = font(18, 800); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText('$', x0 + 34, gy + 1);
     ctx.restore();
     this.fitText(ctx, `${Math.round(this.goldShown)} GOLD`, x0 + 60, gy, 210, 32, 800, true, COL.gold, 'left', 18);
+    // (2026-12-07, UPGRADES T033, looks only) +N: the coins that just landed, rising and fading beside the counter
+    { let sum = 0, age = 9; for (const c of this.coins) { const a = t - c.t0 - 0.7; if (a >= 0 && a < 0.9) { sum += c.g || 0; age = Math.min(age, a); } }
+      if (sum >= 1) { const k = clamp(age / 0.9, 0, 1); ctx.save(); ctx.globalAlpha *= 1 - k * k; ctx.font = font(24, 800); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        strokeText(ctx, `+${Math.round(sum)}`, x0 + 60, gy - 30 - 14 * easeOutCubic(k), '#FFE08A', INK, 5); ctx.restore(); } }
     // what's next
     let next = '';
     if (this.phase === 'fight') {
@@ -1417,6 +1451,14 @@ const DRAW = {
       }
       this.lay = lay0; ctx.restore();
     }
+    // (2026-12-07, UPGRADES T034, looks only) the wave bar: how much of the newest wave is still to come or still standing
+    { let cw0 = null; for (const w of this.plan) if (w.started && (!cw0 || w.startT >= cw0.startT)) cw0 = w;
+      const on = this.phase === 'fight' && cw0 && cw0.list.length >= 3 && nA > 0.5;
+      const left = cw0 ? (cw0.list.length - cw0.k) + this.units.filter(u => !u.dead && u.wv === cw0.i).length : 0, f = cw0 ? clamp(left / cw0.list.length, 0, 1) : 0;
+      const wa = this.glide(this, 'waveBarA', on && left > 0 ? 1 : 0, 8), wf = this.glide(this, 'waveBarF', f, 10);
+      if (wa > 0.02) { const bw = 230, bx = x1 - 20 - bw, by = gy + 22; ctx.save(); ctx.globalAlpha *= wa;
+        roundRect(ctx, bx, by, bw, 8, 4); ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fill();
+        roundRect(ctx, bx, by, Math.max(8, bw * wf), 8, 4); ctx.fillStyle = cw0 && cw0.boss ? '#FF5A5A' : TEAMS[ATK].c; ctx.fill(); ctx.restore(); } }
     // the towers standing, with their tier
     const live = this.towers.filter(x => !x.dead).slice(0, 9), cw = Math.min(92, (x1 - x0 - 30) / Math.max(1, live.length)), cy = y0 + 104, pr = Math.min(28, cw / 2 - 6);
     live.forEach((tw, i) => {
@@ -1427,6 +1469,8 @@ const DRAW = {
       ctx.restore();
       ctx.font = font(18, 800); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       strokeText(ctx, tw.tier >= 5 ? 'MAX' : `T${tw.tier}`, cx, cy + pr + 12, tw.tier >= 5 ? COL.gold : COL.white, INK, 4);
+      // (2026-12-07, UPGRADES T036) a star for every 10 kills, along the portrait's top edge (up to 5)
+      { const ns = Math.min(5, Math.floor((tw.kills || 0) / 10)); for (let s2 = 0; s2 < ns; s2++) { const sx = cx + (s2 - (ns - 1) / 2) * 11, sy = cy - pr - 1; ctx.beginPath(); for (let q = 0; q < 10; q++) { const rr = q % 2 ? 2.4 : 5.6, a = q / 10 * TAU - Math.PI / 2; ctx.lineTo(sx + Math.cos(a) * rr, sy + Math.sin(a) * rr); } ctx.closePath(); ctx.fillStyle = COL.gold; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = INK; ctx.stroke(); } }
       if (t - tw.upT < 0.6 || t - (tw.t0 || -9) < 0.6) { ctx.beginPath(); ctx.arc(cx, cy, pr + 7, 0, TAU); ctx.lineWidth = 3; ctx.strokeStyle = `rgba(255,210,63,${1 - Math.min(t - tw.upT, t - tw.t0) / 0.6})`; ctx.stroke(); }
     });
     // (2026-11-29, LONG=1) the treasury and the towers again, laid out for the long-form video's side column (two rows of five):

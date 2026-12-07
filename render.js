@@ -132,7 +132,7 @@ RVB.setTeams(pair[0], pair[1]);
 const events = (rules.events || []).map(type => ({ type }));
 
 const optsFor = (power, s) => ({ ...(process.env.LONG === '1' ? { landHud: true } : {}) /* (2026-11-29: the long's side-column treasury, td-draw.js) */, ...(LONG1 ? { waves: LWAVES, acts: LACTS } : {}), map, layout, target: FIGHT, fixedLength: FIGHT + OUTRO, outroSecs: OUTRO, ui: 2, art: 2, anim: true, humans: (rules.ui || {}).humans !== false, noRings: !!(rules.ui || {}).noRings, ...((rules.ui || {}).blood && rules.ui.blood.on ? { blood: rules.ui.blood } : {}), shine: { on: true, gloss: 1, rim: 1, damage: true, screen: 1, density: 1.6 }, remains: true, clean: true, smooth: true, tdPace: PACE,
-  tdMode: mode, attack, towers: defense.towers, defOrder, atkBand, events, power, seed: s, pacing: rules.pacing, slay: process.env.SLAY === '0' ? null : rules.slay, ...(PK ? { picks: Object.assign({}, PK, { on: true, holiday: HOL ? HOL.key : null }) } : {}) });
+  tdMode: mode, attack, towers: defense.towers, defOrder, atkBand, events, power, seed: s, pacing: rules.pacing, tdLogic: process.env.LOGIC === '0' || !rules.tdLogic || rules.tdLogic.on === false ? null : rules.tdLogic, slay: process.env.SLAY === '0' ? null : rules.slay, ...(PK ? { picks: Object.assign({}, PK, { on: true, holiday: HOL ? HOL.key : null }) } : {}) });
 
 // ----- balance on the spot: quick headless battles with this set-up and other dice, aiming at an even chance -----
 function quick(power, s) {
@@ -325,8 +325,13 @@ async function main() {
       for (const c of g.cards) if (!bcSeen.has(c) && c.t0 <= g.t && c.text && c.kind !== 'guess') { bcSeen.add(c); st.events.push({ t, text: c.text, col: c.col, big: !!c.big && c.kind !== 'chapter', icon: c.big && c.kind === 'wave' ? 'horns' : undefined }); }
       st.callouts = [];
       if (t > 7) st.callouts.push({ id: 'stakes', title: `${g.waveN} WAVES · ONE BASE`, lines: ['THE BASE MUST OUTLAST EVERY WAVE AND THE BOSS', 'COMMENT SURVIVE OR FALL BEFORE IT ENDS'], col: GOLDC, dur: 5.5 });
-      if (t > BC_T * 0.5) st.callouts.push({ id: 'half', title: 'HALFWAY REPORT', lines: [`BASE AT ${Math.round(b.hp)}% · ${live} TOWER${live === 1 ? '' : 'S'} STANDING`, `${Math.min(g.waveShown || 0, g.waveN)} OF ${g.waveN} WAVES SENT · ${left} ATTACKERS LEFT`], col: '#7DD3FC', dur: 6 });
+      if (t > BC_T * 0.5) st.callouts.push({ id: 'half', title: 'HALFWAY REPORT', lines: [`BASE AT ${Math.round(b.hp)}% · ${live} TOWER${live === 1 ? '' : 'S'} STANDING`, `${Math.min(g.waveShown || 0, g.waveN)} OF ${g.waveN} WAVES SENT · ${left} ATTACKERS LEFT`, `${kills} ATTACKERS DEFEATED SO FAR · ${g.stat.fell.length} TOWER${g.stat.fell.length === 1 ? '' : 'S'} LOST`], col: '#7DD3FC', dur: 6.5 });
       if (t > BC_T * 0.8) st.callouts.push({ id: 'pick', title: 'LOCK IN YOUR PREDICTION', lines: ['THE LAST WAVES ARE COMING', 'SURVIVE OR FALL? COMMENT NOW'], col: '#FDA4AF', dur: 5 });
+      // (2026-12-07, UPGRADES T098) a recap card at each new act: what the base lost, how many attackers fell, towers lost (true numbers)
+      { let pi = 0; bcPhases.forEach((p, i) => { if (t >= p.t0) pi = i; }); const SN = g._bcSnap || (g._bcSnap = []); if (SN[pi] === undefined) SN[pi] = [Math.max(0, b.hp), kills, g.stat.fell.length];
+        const a = SN[pi - 1], c = SN[pi];
+        if (pi >= 1 && a && g.phase === 'fight') { const dh = Math.round(a[0] - c[0]), dk = c[1] - a[1], dt = c[2] - a[2];
+          st.callouts.push({ id: 'recap' + pi, title: `ACT ${pi} RECAP`, lines: [dh > 0 ? `THE BASE LOST ${dh}% · NOW AT ${Math.round(c[0])}%` : dh < 0 ? `THE BASE WAS PATCHED UP BY ${-dh}%` : 'THE BASE TOOK NO DAMAGE', `${dk} ATTACKERS DEFEATED · ${dt} TOWER${dt === 1 ? '' : 'S'} LOST`], col: '#C4B5FD', dur: 5 }); } }
       st.onPhase = (pi, at) => { bcChapters.push({ name: bcPhases[pi].name, at }); if (FUN) { FUN.sting(at, 'whoosh', 0.45); FUN.sting(at + 0.38, 'impact', 0.42); } };
       st.onMoment = at => { BC_MOMENTS.push(at); if (FUN) FUN.sting(at, 'whoosh', 0.3); };   // (2026-12-02: a big moment's lower third slides in)
       if (g.phase !== 'fight') {
@@ -500,6 +505,8 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     // already know what will happen") rules.cliffhanger.at: it freezes about that far through the battle, in the thick of it
     // (attackers on the board), so nobody can tell yet how it ends
     const cutAt = CLR.at ? finale && finale.t * CLR.at : null, inThick = () => game.units.some(u => u.team === 1 && !u.dead);
+    // (2026-12-07, UPGRADES T040, looks only) the clock knows roughly when the Short will freeze, and pulses for the last seconds
+    if (CLR.on !== false && process.env.LONG !== '1' && finale) game.cliffAt = Math.min(cutAt || 1e9, finale.t - (CLR.lead ?? 0.5));
     // (LONG=1: a battle for a long-form video, which plays to its real ending: no cliffhanger)
     if (CLR.on !== false && process.env.LONG !== '1' && finale && !cliffed && game.phase === 'fight' && (game.fightT >= finale.t - (CLR.lead ?? 0.5) || (cutAt && game.fightT >= cutAt && inThick()))) {
       cliffed = true;
