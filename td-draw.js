@@ -206,6 +206,12 @@ const DRAW = {
       }
     }
     if (this.wearCv) ctx.drawImage(this.wearCv, AR.x, AR.y, AR.w, AR.h);
+    // (2026-12-07, UPGRADES T102, looks only) chevrons flow along every path in the first seconds, so the route reads at a glance
+    { const ca = this.phase !== 'fight' ? 1 : clamp((7 - T) / 1.5, 0, 1);
+      if (ca > 0.01 && this.lanes) for (const L of this.lanes) for (let s0 = (t * 70) % 80; s0 < L.len - 60; s0 += 80) {
+        const p = laneAt(L, s0); if (!p || p.y < AR.y + 10) continue; const a = Math.atan2(p.dy, p.dx), fade = ca * clamp(s0 / 120, 0, 1) * clamp((L.len - 60 - s0) / 120, 0, 1);
+        if (fade < 0.02) continue; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(a); ctx.globalAlpha = 0.6 * fade;
+        ctx.beginPath(); ctx.moveTo(-8, -12); ctx.lineTo(6, 0); ctx.lineTo(-8, 12); ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(4,6,11,0.6)'; ctx.stroke(); ctx.lineWidth = 4.5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke(); ctx.restore(); } }
     // (2026-12-07, UPGRADES T032, looks only) a boss's steps send tremor rings across the ground under it
     { const b = this.bossU; if (b && !b.dead && this.phase === 'fight' && (Math.abs(b.vx || 0) + Math.abs(b.vy || 0)) > 4) for (let i = 0; i < 2; i++) {
       const ph = (t * 1.6 + i * 0.5) % 1, R = (b.r || 30) * (1 + ph * 1.6);
@@ -697,6 +703,14 @@ const DRAW = {
         disc(ctx, sx * R, sy * R, 11, tm.d, 3);
       }
     }
+    // (2026-12-07, UPGRADES T103, looks only) the keep's banner on its pole slides down as the base loses health (half-mast at half)
+    if (st !== 'ship') { const px = 52, top = -104, fy = top + 4 + (1 - clamp(hp, 0, 1)) * 46;
+      ctx.beginPath(); ctx.moveTo(px, -34); ctx.lineTo(px, top); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#D8C7A0'; ctx.stroke();
+      disc(ctx, px, top - 2, 4, COL.gold, 2);
+      ctx.beginPath(); ctx.moveTo(px - 1, fy); for (let q = 0; q <= 8; q++) { const u = q / 8; ctx.lineTo(px - 2 - 36 * u, fy + Math.sin(t * 5 + u * 4) * 3 * u); }
+      for (let q = 8; q >= 0; q--) { const u = q / 8; ctx.lineTo(px - 2 - 36 * u, fy + 22 + Math.sin(t * 5 + u * 4) * 3 * u); } ctx.closePath();
+      ctx.fillStyle = tm.c; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = INK; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px - 2, fy + 11); for (let q = 0; q <= 8; q++) { const u = q / 8; ctx.lineTo(px - 2 - 32 * u, fy + 11 + Math.sin(t * 5 + u * 4) * 3 * u); } ctx.lineWidth = 3.5; ctx.strokeStyle = tm.l || '#FFFFFF'; ctx.stroke(); }
     // damage in six stages as the health drops (looks only): cracks, scorch marks, chunks knocked out with rubble at the foot of
     // the walls, fires and smoke, a caved-in roof glowing from inside, and in the end heavy smoke and embers
     const st6 = hp < 0.1 ? 6 : hp < 0.25 ? 5 : hp < 0.4 ? 4 : hp < 0.55 ? 3 : hp < 0.7 ? 2 : hp < 0.85 ? 1 : 0;

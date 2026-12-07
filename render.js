@@ -338,7 +338,8 @@ async function main() {
         if (bcResultAt == null) { bcResultAt = vt; bcChapters.push({ name: 'The result', at: vt }); if (FUN) FUN.sting(vt + 0.1, 'tada', 0.4); }
         const win = g.tdWinner === DEF;
         st.result = { at: bcResultAt, kicker: `AFTER ${require('./broadcast.js').mmss(BC_T)} OF SIEGE`, text: win ? 'THE BASE SURVIVED!' : 'THE BASE HAS FALLEN!', sub: win ? `${g.defOrder[0]} HOLD THE LINE` : `${g.atkBand[0]} BREAK THROUGH`, col: win ? '#4ADE80' : '#F87171',
-          lines: [`${Math.min(g.waveShown || 0, g.waveN)} WAVES · ${kills} ATTACKERS DEFEATED`, `${g.stat.built} TOWERS BUILT · ${g.stat.fell.length} DESTROYED · ${g.stat.upgrades} UPGRADES`] };
+          // (2026-12-07, UPGRADES T106) the totals as FINAL STATS tiles under the card
+          stats: [['WAVES', Math.min(g.waveShown || 0, g.waveN)], ['DEFEATED', kills], ['TOWERS BUILT', g.stat.built], ['DESTROYED', g.stat.fell.length], ['UPGRADES', g.stat.upgrades]] };
       }
       return st;
     };
