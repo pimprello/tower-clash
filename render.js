@@ -504,7 +504,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     if (CLR.on !== false && process.env.LONG !== '1' && finale && !cliffed && game.phase === 'fight' && (game.fightT >= finale.t - (CLR.lead ?? 0.5) || (cutAt && game.fightT >= cutAt && inThick()))) {
       cliffed = true;
       const still = createCanvas(W * RS, H * RS); still.getContext('2d').drawImage(canvas, 0, 0);
-      const C = new Cliff({ W, H, RS, fps: FPS, seed, seconds: CLR.seconds || 3.4, question: 'WHO WINS?!', cta: ['SUBSCRIBE', 'TO SEE THE ENDING'], font: (s, w = 800) => E.font(s, w) });
+      const C = new Cliff({ W, H, RS, fps: FPS, seed, seconds: CLR.seconds || 3.4, question: 'WHO WINS?!', pick: 'THE TOWERS OR THE HORDE?', cta: ['SUBSCRIBE', 'TO SEE THE ENDING'], font: (s, w = 800) => E.font(s, w) });
       C.sounds(synth, (i + 1) / FPS + IOFF);
       for (let j = 0; j < C.n; j++) {
         C.frame(ctx, j, still);
@@ -572,12 +572,14 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     // (2026-12-02, Rellz: "more realistic and better audio quality") the sound of the place under everything (ambience.js, the
     // same in all three games: sea, wind, forest, fire, night, space), quiet: about 13 dB under the music
     // (2026-12-06) the heartbeat: neck and neck late on (Army: the top two sides within a few troops; Tower: the base under 25%; Territory: the top two kingdoms within a land or two)
-    { const TN = rules.tension || {}; if (TN.heartbeat !== false && HBR.length > 8) { try {
+    // (2026-12-06) the long's drum roll into the result card (ambience.js drumroll)
+  if (LONG1 && typeof bcResultAt === 'number' && bcResultAt > 3) { try { Ambience.drumroll(mixed, SR, bcResultAt - 2.1, bcResultAt, -22); console.log(`Drum roll: ${(bcResultAt - 2.1).toFixed(1)} s`); } catch (e) { console.log('Drum roll skipped:', e.message); } }
+  { const TN = rules.tension || {}; if (TN.heartbeat !== false && HBR.length > 8) { try {
       const t0 = HBR[0][0], t1 = HBR[HBR.length - 1][0], smp = HBR.map(([t, v]) => [t, (f => f > 0 && f <= 0.25)(v)]);
       const sp = Ambience.tension(smp, { after: t0, before: t1 - 0.3, maxLen: TN.maxLen ?? 9 });
       if (sp) { Ambience.heartbeat(mixed, SR, sp.from, sp.to, TN.db ?? -24); console.log(`Heartbeat: ${sp.from.toFixed(1)}-${sp.to.toFixed(1)} s`); }
     } catch (e) { console.log('Heartbeat skipped:', e.message); } } }
-    { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const wet = game.pkWx === 'rain' || game.weather === 'rain', b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35, rain: wet, storm: wet || game.weather === 'bloodmoon' || game.weather === 'eclipse', night: game.mod === 'night' || !!game.pkDusk, nightFrom: game.mod === 'night' ? 0 : frames / SR * 0.62, ...(BC_MOMENTS.length ? { extras: ['crowd'], crowd: BC_MOMENTS.map(x => Math.max(0, x - 0.2)) } : {}) }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}${b.extras && b.extras.length ? ' + ' + b.extras.join(', ') : ''}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
+    { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const wet = game.pkWx === 'rain' || game.weather === 'rain', b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35, rain: wet, storm: wet || game.weather === 'bloodmoon' || game.weather === 'eclipse', night: game.mod === 'night' || !!game.pkDusk, nightFrom: game.mod === 'night' ? 0 : frames / SR * 0.62, ...(BC_MOMENTS.length ? { extras: ['crowd', 'murmur'], crowd: BC_MOMENTS.map(x => Math.max(0, x - 0.2)) } : {}) }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}${b.extras && b.extras.length ? ' + ' + b.extras.join(', ') : ''}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
     writeWav(wav, mixed.L, mixed.R, frames);
     // (2026-12-02, Rellz: "better audio quality and more professional") the finishing pass for the sound (master.js, the same in
     // all three games): a steady gain to -14 LUFS, peaks under -1.5 dBTP, AAC at 384 kb/s; the plain mix if it fails
