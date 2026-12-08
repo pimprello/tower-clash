@@ -121,8 +121,15 @@ const MUSIC_MAP = { forest: ['epic', 'forest'], bombed: ['modern', 'war'], encha
   swamp: ['ancient', 'forest'], neon: ['scifi', 'synth'], temple: ['epic', 'snow'], graveyard: ['ancient', 'war'], moon: ['scifi', 'synth'], furnace: ['epic', 'war'], frozen: ['epic', 'snow'],
   castle: ['ancient', 'war'], rainbow: ['scifi', 'synth'], sweets: ['modern', 'snow'], shroom: ['ancient', 'forest'], pyramid: ['ancient', 'desert'], clouds: ['epic', 'snow'],
   crystal: ['scifi', 'snow'], blossom: ['ancient', 'forest'] };
+// (2026-12-08, Rellz: "improve music quality make it different range of different music that reflects the maps") with the shared
+// music.js's newer themes (rules.music.human), each map gets the one that fits it best instead of the nearest of the first six:
+// the graveyard an organ and a harpsichord, the castle and the temple brass and a choir, the beach a shanty, the moon and the
+// crystal caves shimmering bells, the rainbow bright pop, the sweets a bouncy marimba, the clouds a flute and a harp
+if ((rules.music || {}).human) Object.assign(MUSIC_MAP, { graveyard: ['ancient', 'spooky'], castle: ['epic', 'heroic'], temple: ['epic', 'heroic'], beach: ['ancient', 'shanty'],
+  moon: ['scifi', 'cosmic'], crystal: ['scifi', 'cosmic'], rainbow: ['modern', 'rainbow'], sweets: ['modern', 'candy'], clouds: ['epic', 'sky'], swamp: ['ancient', 'jungle'] });
 const PK = rules.picks && rules.picks.on && process.env.PICKS !== '0' ? rules.picks : null;
 const Commentary = require('./commentary.js');
+const Titans = require('./titans.js');
 const mode = process.env.MODE || weighted(Object.assign({}, rules.modes || { classic: 1 }, PK && PK.modes ? PK.modes : {}));
 const defOrder = D.ORDERS[Math.floor(pick.next() * D.ORDERS.length)];
 const atkBand = D.WARBANDS[Math.floor(pick.next() * D.WARBANDS.length)];
@@ -132,7 +139,7 @@ RVB.setTeams(pair[0], pair[1]);
 const events = (rules.events || []).map(type => ({ type }));
 
 const optsFor = (power, s) => ({ ...(process.env.LONG === '1' ? { landHud: true } : {}) /* (2026-11-29: the long's side-column treasury, td-draw.js) */, ...(LONG1 ? { waves: LWAVES, acts: LACTS } : {}), map, layout, target: FIGHT, fixedLength: FIGHT + OUTRO, outroSecs: OUTRO, ui: 2, art: 2, anim: true, humans: (rules.ui || {}).humans !== false, noRings: !!(rules.ui || {}).noRings, ...((rules.ui || {}).blood && rules.ui.blood.on ? { blood: rules.ui.blood } : {}), shine: { on: true, gloss: 1, rim: 1, damage: true, screen: 1, density: 1.6 }, remains: true, clean: true, smooth: true, tdPace: PACE,
-  tdMode: mode, attack, towers: defense.towers, defOrder, atkBand, events, power, seed: s, pacing: rules.pacing, tdLogic: process.env.LOGIC === '0' || !rules.tdLogic || rules.tdLogic.on === false ? null : rules.tdLogic, slay: process.env.SLAY === '0' ? null : rules.slay, ...(PK ? { picks: Object.assign({}, PK, { on: true, holiday: HOL ? HOL.key : null }) } : {}) });
+  tdMode: mode, attack, towers: defense.towers, defOrder, atkBand, events, power, seed: s, pacing: rules.pacing, backdrop: (rules.video || {}).backdrop && rules.video.backdrop.on !== false ? rules.video.backdrop : undefined, tdLogic: process.env.LOGIC === '0' || !rules.tdLogic || rules.tdLogic.on === false ? null : rules.tdLogic, slay: process.env.SLAY === '0' ? null : rules.slay, ...(PK ? { picks: Object.assign({}, PK, { on: true, holiday: HOL ? HOL.key : null }) } : {}) });
 
 // ----- balance on the spot: quick headless battles with this set-up and other dice, aiming at an even chance -----
 function quick(power, s) {
@@ -354,7 +361,7 @@ async function main() {
   // instruments: plucked strings and hand drums in the sands, flute in the forests and groves, glassy bells over the snow, the
   // clouds, the candy and the crystal caves, a synth arpeggio under neon and the rainbow, war drums in the furnace and the ruins
   const [mStyle, mTheme] = MUSIC_MAP[map] || [['epic', 'ancient', 'modern', 'scifi'][slot % 4], null];
-  const mp = muOn ? Music.plan(seed, mStyle, PK && PK.mapMusic !== false ? { theme: mTheme || undefined, map, festive: !!(HOL && HOL.key === 'christmas') } : {})  /* (four songs in turn, one per video: Rellz 2026-11-15) */ : null, mtr = muOn ? Music.tracker() : null;
+  const mp = muOn ? Music.plan(seed, mStyle, Object.assign(PK && PK.mapMusic !== false ? { theme: mTheme || undefined, map, festive: !!(HOL && HOL.key === 'christmas') } : {}, MU.human ? { human: true } : {}))  /* (four songs in turn, one per video: Rellz 2026-11-15) */ : null, mtr = muOn ? Music.tracker() : null;
 const clamp01 = x => Math.max(0, Math.min(1, x));
   let firstCv = null;
   // ----- the intro card (rules.intro, Rellz 2026-11-15): the thumbnail's layout (who vs who) for a couple of seconds before the
@@ -413,6 +420,25 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   }
   let ffSecs = 0, ffShot = false;
   const pkCalls = [], pkCrowd = [];
+  // (2026-12-08, Rellz: "create a sound profile for all titans ... so that when they send a speech bubble in tower clash we can hear
+  // them") the boss speaks: its taunt as it walks in, a line when it's down to half health, its last words if it falls, each in a
+  // speech bubble with its own voice (titans.js, sfx/titans/). One at a time, at most rules.titanVoices.max a video, only while the
+  // boss is in the picture, never in the seconds before the Short's freeze (quietAt). Looks and sound only.
+  const TVR = rules.titanVoices || {}, talkList = [], LONGv = process.env.LONG === '1';
+  const TT = TVR.on === false ? null : Titans.talker({ font: (sz, w = 800) => E.font(sz, w), max: LONGv ? (TVR.longMax ?? 10) : (TVR.max ?? 3), gap: LONGv ? (TVR.longGap ?? 12) : (TVR.tdGap ?? 4), from: 0.5, top: (E.AR.y + 175 + (E.UI_DY || 0)), minDur: 1.6, pad: 0.4 });
+  if (TT) game.talk = TT;
+  const tDone = new Set();
+  const titanTalkTD = (i) => {
+    if (!TT || game.phase !== 'fight') return;
+    const T = game.fightT, u = game.bossU; if (!u || !Titans.has(u.type)) return;
+    const cam = game.cam || { x: E.AR.x + E.AR.w / 2, y: E.AR.y + E.AR.h / 2, z: 1 }, hv = E.AR.w / 2 / (cam.z || 1) * 0.95;
+    const seen = o => Math.abs(o.x - cam.x) < hv && Math.abs(o.y - cam.y) < hv;
+    const say = (who, m, at) => { if (tDone.has(who + m)) return; const r = TT.say(at, who, m, T, (game.bossAt0 || 0) * 997 + (u.uid || 0), LONGv || game.quietAt == null ? null : game.quietAt + 2.6); /* (quietAt + 2.6: the freeze itself) */ if (r) { tDone.add(who + m); console.log(`Titan: ${who} ${m} at ${T.toFixed(1)} s: ${r.text}`); talkList.push({ t: (i + 1) / FPS + IOFF, file: r.file, len: r.len, pan: (at.x - (E.AR.x + E.AR.w / 2)) / 700 }); } };
+    if (u.dead) { if (!tDone.has(u.type + 'fall') && !u._fallT) u._fallT = T; if (u._fallT && T - u._fallT < 0.6) say(u.type, 'fall', { x: u.x, y: u.y, r: u.r, dead: true }); return; }
+    if (!seen(u) || T < (game.bossAt0 ?? 1e9) + 0.6) return;
+    say(u.type, 'taunt', u);
+    if (u.hp < u.max * 0.5) say(u.type, 'hurt', u);
+  };
   let pkEndAt = null;
   const TOFF = TEASE / FPS;
   // (the long battle: no Shorts face-off; long.js opens it with its own title card)
@@ -527,6 +553,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     if (game.finished || nFrames >= FPS * SECS / PACE + FPS * 55) break;
     if (process.env.SECS && nFrames >= FPS * SECS) break;
     if (director) director.advance(1 / FPS); else game.frame(1 / FPS);
+    titanTalkTD(i);
     for (const ev of game.sfx) {
       // the commentator's cues and the crowd's swells go to commentary.js after the battle
       if (ev.type === 'pk_call') { pkCalls.push({ t: (i + 1) / FPS + IOFF, kind: ev.kind }); continue; }
@@ -559,7 +586,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     if (PK && (PK.commentator !== false || PK.crowd !== false)) {
       const ORACLE = path.join(__dirname, 'sfx', 'oracle'), oracle = fs.existsSync(path.join(ORACLE, 'call-first-blood.wav'));
       const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: IOFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5), ...(oracle ? { dir: ORACLE } : {}),
-        bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) / gain : 0, voice: (oracle ? (PK.oracleVoice ?? 0.62) : (PK.voice ?? 0.62)) / gain, max: LONG1 ? (LG.calls ?? 7) : (PK.maxCalls ?? 8), min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: (FUN ? FUN.stings() : []).concat(EGG ? EGG.stings() : []), avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6 ,
+        bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) / gain : 0, voice: (oracle ? (PK.oracleVoice ?? 0.62) : (PK.voice ?? 0.62)) / gain, max: LONG1 ? (LG.calls ?? 7) : (PK.maxCalls ?? 8), min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, talk: talkList, talkGain: TVR.gain ?? 1, stings: (FUN ? FUN.stings() : []).concat(EGG ? EGG.stings() : []), avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6 ,
         ...(BL ? { bus: vBus, fade: BL.fade || [0.06, 0.35], wet: BL.wet ?? 0.4, soft: BL.soft !== false, beat: mp && BL.onBeat !== false ? mp.beat : 0, dips: vDips } : {}) });
       if (FUN && FUN.guest && !said.some(x => / guest$/.test(x))) FUN.dropGuest();   // (2026-11-29: no line, no claim of a guest)
       console.log(`Commentator: ${said.length ? said.join(', ') : 'quiet'}; crowd ${PK.crowd !== false ? `on, ${pkCrowd.length} swells` : 'off'}`);

@@ -18,6 +18,12 @@
 
 Layouts, maps, defender line-ups and attacker line-ups rotate with the number of videos posted (`videos.jsonl`).
 
+## `titanVoices` (2026-12-08): titans and champions talk
+`on`, `max` (lines a Short, 3), `gap` (seconds between, 7; Tower `tdGap` 4: its boss's lines), `gain` (1), `longMax`/`longGap` (the long battle). The lines and voices are in titans.js; the sounds in sfx/titans/ (sfx/make_titans.py). Looks and sound only.
+
+## `video.backdrop` (2026-12-08, Army and Tower) / `video.tilt` (Territory)
+`backdrop`: `on`, `brand` (how much of the channel's own frame lies over the blurred, drifting map, 0.62), `lights` (16 soft lights floating up). `tilt`: [where the top band ends, where the bottom band starts] in frame units ([430, 1470]), or false. Looks only.
+
 ## Music (`rules.music`)
 Every video has its own original soundtrack, written by code from the seed (`music.js`, identical to Army Clash's). `on` (true), `volume` (0.45, under the effects), `duck` (0.45, how far it dips under loud effects), `pulse` (true: the camera punches in on the beat in the last six seconds of the fight), `loop` (true: the outro's last 0.4 s fades into the cover frame so the replay flows on). Each video has its own two-bar hook on a lead (brass, flute, square lead or synth by style), wide pads breathing with the kick, strings or an arpeggio, a hall reverb and an echo. It follows the battle: a soft intro, the drop after the first kill, busier when more is happening, a heartbeat, riser and a beat of silence before the end, a huge hit, then a victory fanfare.
 

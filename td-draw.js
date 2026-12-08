@@ -501,30 +501,41 @@ const DRAW = {
     const T = this.fightT, jobs = [];
     for (const s of this.spots) if (s.raising) jobs.push({ x: s.x, y: s.y, t0: s.raising.t0, end: s.raising.end, id: s.id ?? (s.x * 3 + s.y) });
     for (const tw of this.towers) if (tw.upWork) jobs.push({ x: tw.x, y: tw.y, t0: tw.upWork.t0, end: tw.upWork.end, id: tw.u.uid, up: tw.upWork, tw });
-    // (and for a moment after a job ends, they walk home)
-    this.bHome = (this.bHome || []).filter(h => T - h.end < 1.2 && T >= h.end);
+    // (and after a job ends, they walk home: kept until they're back)
+    this.bHome = (this.bHome || []).filter(h => T >= h.end && T - h.end < (h.homeT || 1.2) + 0.3);
     for (const j of jobs) j.live = true;
     if (!this.bJobs) this.bJobs = new Map();
     for (const [id, j] of this.bJobs) if (!jobs.find(k => k.id === id)) { if (T >= j.end - 0.05 && T - j.end < 1.2) this.bHome.push(j); this.bJobs.delete(id); }
     for (const j of jobs) this.bJobs.set(j.id, j);
-    const b = this.base, walkIn = 0.7;
+    const b = this.base;
+    // (2026-12-08, Rellz: "fix the builders animation in tower clash"; looks only) the builders are whole little people now (hard hat,
+    // hammer), not portrait badges sliding over the map: each walks out of the base door on a gentle curve, legs and arms going and
+    // leaning into a run when the job is short (an upgrade gives them about 45% of its time to get there), stands at the site facing
+    // the tower swinging the hammer (a slow lift, a quick blow, sparks on the blow), then strolls home and goes in at the door
+    const crewOf = this.bCrew || (this.bCrew = new Map());
+    const bez = (S, C, E, q) => [(1 - q) * (1 - q) * S[0] + 2 * (1 - q) * q * C[0] + q * q * E[0], (1 - q) * (1 - q) * S[1] + 2 * (1 - q) * q * C[1] + q * q * E[1]];
     const crew = (j, home) => {
       for (let k = 0; k < 2; k++) {
-        const side = k ? 1 : -1, wx = j.x + side * 38, wy = j.y + 16 - k * 4;
+        const side = k ? 1 : -1, W = [j.x + side * 38, j.y + 16 - k * 4], S = [b.x + side * 20, b.y + 6], key = `${j.id}:${k}`;
+        let c = crewOf.get(key);
+        if (!c) { c = { type: 'builder', team: DEF, r: 11, x: S[0], y: S[1], vx: 0, vy: 0, face: -Math.PI / 2, gait: (k * 1.7 + (j.id % 7)) % 6.2, swing: 0, lunge: 0, muzzle: 0, hp: 1, max: 1, uid: 7000 + (j.id % 997) * 2 + k, lt: T }; crewOf.set(key, c); }
+        const dist = Math.hypot(W[0] - S[0], W[1] - S[1]), mid = [(S[0] + W[0]) / 2 + side * 0.18 * (W[1] - S[1]), (S[1] + W[1]) / 2 - side * 0.18 * (W[0] - S[0])];
+        const outT = clamp(Math.max(dist / 420, Math.min(dist / 170, (j.end - j.t0) * 0.45)), 0.35, 6), backT = clamp(dist / 160, 0.6, 6); j.homeT = backT;
         let x, y, a = 1, work = false;
-        if (home) { const q = clamp((T - j.end) / 1.1, 0, 1); x = lerp(wx, b.x + side * 20, q); y = lerp(wy, b.y, q); a = 1 - clamp((q - 0.7) / 0.3, 0, 1); }
-        else { const q = easeOutCubic(clamp((T - j.t0) / walkIn, 0, 1)); x = lerp(b.x + side * 20, wx, q); y = lerp(b.y, wy, q); a = clamp((T - j.t0) / 0.2, 0, 1); work = q >= 1; }
-        const ph = (T * 2.2 + k * 0.5) % 1, sw = work ? (ph < 0.25 ? ph / 0.25 : 1 - (ph - 0.25) / 0.75) : 0, bob = work ? -2 * (1 - sw) : Math.abs(Math.sin(T * 14 + k)) * -2;
-        ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y + bob); ctx.scale(0.9, 0.9);
-        try { this.drawPortrait(ctx, 'builder', DEF); } catch (e) { disc(ctx, 0, 0, 12, TEAMS[DEF].c, 3); }
+        if (home) { const q = clamp((T - j.end) / backT, 0, 1), e = q * q * (3 - 2 * q); [x, y] = bez(W, mid, S, e); a = 1 - clamp((q - 0.82) / 0.18, 0, 1); }
+        else { const q = clamp((T - j.t0) / outT, 0, 1), e = q < 1 ? q * q * (3 - 2 * q) : 1; [x, y] = bez(S, mid, W, e); a = clamp((T - j.t0) / 0.25, 0, 1); work = q >= 1; }
+        const dtf = T - c.lt; if (dtf > 1e-4) { c.vx = (x - c.x) / dtf; c.vy = (y - c.y) / dtf; c.lt = T; } c.x = x; c.y = y;
+        if (work) { c.vx = 0; c.vy = 0; c.face = Math.atan2(j.y - y, j.x - x); } else if (Math.hypot(c.vx, c.vy) > 5) c.face = Math.atan2(c.vy, c.vx);
+        // the hammer: a slow lift (80% of the beat) and a quick blow (20%), twice a second; a builder on the way holds it still
+        const ph = (T * 2.2 + k * 0.5) % 1;
+        c.swing = work ? Math.max(0.001, ph < 0.2 ? 1 - ph / 0.2 : (ph - 0.2) / 0.8) : 0;
+        if (a <= 0.01) continue;
+        ctx.save(); ctx.globalAlpha = a;
+        try { this.drawBody(ctx, c, x, y, TEAMS[DEF], false); } catch (e) { disc(ctx, x, y, 10, TEAMS[DEF].c, 3); }
         ctx.restore();
-        if (work) {
-          // the hammer, swung at the tower, and the sparks of the blow
-          const hx = x - side * 15, hy = y - 10;
-          ctx.save(); ctx.globalAlpha = a; ctx.translate(hx, hy - 10 * (1 - sw)); ctx.rotate(side * (0.9 - 1.2 * sw));
-          ctx.fillStyle = '#8B5A2B'; ctx.fillRect(-1.5, 0, 3, 12); ctx.fillStyle = '#9CA3AF'; ctx.fillRect(-5, -3, 10, 5); ctx.lineWidth = 1.5; ctx.strokeStyle = INK; ctx.strokeRect(-5, -3, 10, 5);
-          ctx.restore();
-          if (ph < 0.16) for (let i = 0; i < 5; i++) { const an = H01(i + k * 9, Math.floor(T * 2.2)) * TAU, d = 3 + ph * 55; ctx.beginPath(); ctx.arc(hx - side * 4 + Math.cos(an) * d, hy + Math.sin(an) * d * 0.6, 1.7, 0, TAU); ctx.fillStyle = i % 2 ? '#FFD23F' : '#FFF4C2'; ctx.fill(); }
+        if (work && ph < 0.16) {
+          const hx = x + Math.cos(c.face) * 15, hy = y - 2 + Math.sin(c.face) * 6;
+          for (let i = 0; i < 5; i++) { const an = H01(i + k * 9, Math.floor(T * 2.2)) * TAU, d = 3 + ph * 55; ctx.beginPath(); ctx.arc(hx + Math.cos(an) * d, hy + Math.sin(an) * d * 0.6, 1.7, 0, TAU); ctx.fillStyle = i % 2 ? '#FFD23F' : '#FFF1B8'; ctx.fill(); }
         }
       }
     };
@@ -547,6 +558,7 @@ const DRAW = {
       crew(j, false);
     }
     for (const h of this.bHome) crew(h, true);
+    if (crewOf.size > 40) for (const key of [...crewOf.keys()]) { const id = key.split(':')[0]; if (![...this.bJobs.keys()].some(x => String(x) === id) && !this.bHome.some(h => String(h.id) === id)) crewOf.delete(key); }
   },
   drawRaising(ctx, s) {
     const T = this.fightT, t = this.t, R0 = s.raising, p = clamp((T - R0.t0) / (R0.end - R0.t0), 0, 1), R = 26, WOOD = '#8B5A2B', WOOD_D = '#5C3A1B';
@@ -570,11 +582,12 @@ const DRAW = {
     ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]); ctx.lineTo(P[2][0], P[2][1]); ctx.lineWidth = 3; ctx.strokeStyle = WOOD_D; ctx.stroke();
     for (const [x, y] of P) { ctx.beginPath(); ctx.arc(x, y, 5, 0, TAU); ctx.fillStyle = WOOD; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); }
     // a builder's hammer coming down on the newest course, with sparks and dust on every blow (twice a second)
-    const ph = (T * 2) % 1, ang = -Math.PI / 2 + TAU * clamp(done % 1, 0.05, 0.95), hx = Math.cos(ang) * (R - 6), hy = Math.sin(ang) * (R - 6) - Math.min(3, Math.floor(done)) * 2;
+    const ph = (T * 2.2) % 1, ang = -Math.PI / 2 + TAU * clamp(done % 1, 0.05, 0.95), hx = Math.cos(ang) * (R - 6), hy = Math.sin(ang) * (R - 6) - Math.min(3, Math.floor(done)) * 2;
     if (p < 0.92) {
       const sw = ph < 0.25 ? ph / 0.25 : 1 - (ph - 0.25) / 0.75, lift = 14 * (1 - sw);
-      ctx.save(); ctx.translate(hx, hy - lift); ctx.rotate(-0.6 + 0.9 * sw);
-      ctx.fillStyle = WOOD; ctx.fillRect(-1.5, 0, 3, 12); ctx.fillStyle = '#9CA3AF'; ctx.fillRect(-5, -3, 10, 5); ctx.lineWidth = 1.5; ctx.strokeStyle = INK; ctx.strokeRect(-5, -3, 10, 5); ctx.restore();
+      // (2026-12-08: no floating hammer any more: the builders beside the scaffold swing theirs; the sparks fly from the stones)
+      if (!(this.opts.pacing && this.opts.pacing.on)) { ctx.save(); ctx.translate(hx, hy - lift); ctx.rotate(-0.6 + 0.9 * sw);
+      ctx.fillStyle = WOOD; ctx.fillRect(-1.5, 0, 3, 12); ctx.fillStyle = '#9CA3AF'; ctx.fillRect(-5, -3, 10, 5); ctx.lineWidth = 1.5; ctx.strokeStyle = INK; ctx.strokeRect(-5, -3, 10, 5); ctx.restore(); }
       if (ph < 0.18) for (let i = 0; i < 5; i++) { const a = H01(i, Math.floor(T * 2)) * TAU, d = 4 + ph * 60; ctx.beginPath(); ctx.arc(hx + Math.cos(a) * d, hy + Math.sin(a) * d * 0.6, 1.8, 0, TAU); ctx.fillStyle = i % 2 ? '#FFD23F' : '#FFF4C2'; ctx.fill(); }
     }
     ctx.globalAlpha = 1;
@@ -940,6 +953,11 @@ const DRAW = {
     this.drawTaunt(ctx);
     this.drawOw(ctx);
   },
+  // (2026-12-08) the boss's speech bubble (titans.js talker), over everything that flies in the world (the engine calls this after
+  // the effects, with the world's transform)
+  drawWorldTop(ctx) {
+    if (this.talk && !this.picOnly && (!this.noUi || this.worldUi)) this.talk.draw(ctx, this.fightT, o => ({ x: o.x, y: o.y - (o.r || 20) - 14, r: o.r || 20 }), RVB.RS || 1);
+  },
   drawOw(ctx) {
     const T = this.fightT;
     // (2026-11-28) the base's first hit of the battle: a little "OW!" bubble (looks only)
@@ -964,6 +982,9 @@ const DRAW = {
   // (2026-11-28, "make the videos funnier") the boss walks in with a taunt in a comic speech bubble for a few seconds (looks only:
   // it only reads the battle; its own clock lives on the game, never read by the battle)
   drawTaunt(ctx) {
+    // (2026-12-08) with the titans' voices on, the boss's lines (its taunt, half health, its last words) are drawn by titans.js's
+    // talker: the words you read are the words you hear (render.js titanTalkTD says them)
+    if (this.talk) return;   // (drawn by drawWorldTop, over the flying effects)
     const T = this.fightT, u = this.bossU;
     if (!u || u.dead || this.bossAt0 === undefined || this.picOnly || (this.noUi && !this.worldUi)) return;   // (never in the cold open: noUi)
     const dur = 2.8, r = u.r || 20, h = 50, RSx = RVB.RS || 1, m = ctx.getTransform(), flat = m.d > 0 && m.b === 0 && m.c === 0;
