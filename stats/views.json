@@ -1,5 +1,316 @@
 [
  {
+  "id": "ju74bprzhcM",
+  "date": "2026-12-08 14:12",
+  "title": "The Waves Don't Stop Coming... 😵",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Ironhorn vs The Brass Bastion",
+  "colors": [
+   "#FFD0DC",
+   "#B5F1FA"
+  ],
+  "result": "The base survives",
+  "seed": 2372806002,
+  "slot": 96,
+  "seconds": 64.05,
+  "titleKind": "nonstop",
+  "layout": "split",
+  "map": "forest",
+  "mode": "siege",
+  "teams": [
+   "CYAN",
+   "ROSE"
+  ],
+  "defense": "DARK ARTS",
+  "attack": "THE HORDE",
+  "order": "THE BRASS BASTION",
+  "warband": "THE ASHEN HORDE",
+  "boss": "ironhorn",
+  "power": 2.66,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 68% · 11 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 47.1,
+  "episode": 97,
+  "finale": 58.8,
+  "built": 7,
+  "upgrades": 2,
+  "fell": 0,
+  "lowBase": 80,
+  "spells": [
+   "tornado",
+   "reinforce",
+   "breath",
+   "growth",
+   "spikes"
+  ],
+  "related": "o8qpo0F4Lfg",
+  "fun": {
+   "captions": [
+    "13.2s OOF",
+    "24.5s CALCULATED",
+    "33.7s ON FIRE",
+    "51.2s PLOT TWIST"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "20.2s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "29.8s STILL SURE ABOUT YOUR PICK?",
+    "37.8s HOW MANY EGGS DID YOU FIND?",
+    "52.4s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     663,
+     566
+    ],
+    "seen": 44.3,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "pebbles",
+    "at": [
+     556,
+     945
+    ],
+    "seen": 54.8,
+    "first": 5.8
+   },
+   {
+    "kind": "mole",
+    "at": [
+     917,
+     782
+    ],
+    "seen": 11.5,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, GG spelled out in pebbles and a mole popping out of its molehill. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 65,
+  "published": "2026-12-08T14:13:03Z"
+ },
+ {
+  "id": "o8qpo0F4Lfg",
+  "date": "2026-12-07 21:44",
+  "title": "Can YOU Predict This Ending? 🤔",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Glacier Behemoth vs The Glass Citadel",
+  "colors": [
+   "#FFE0AE",
+   "#C7D2FE"
+  ],
+  "result": "The base survives",
+  "seed": 2550344252,
+  "slot": 95,
+  "seconds": 62.98,
+  "titleKind": "ending",
+  "layout": "cross",
+  "map": "shroom",
+  "mode": "lava",
+  "teams": [
+   "INDIGO",
+   "AMBER"
+  ],
+  "defense": "ARCHERS AND CANNONS",
+  "attack": "THE TITAN MARCH",
+  "order": "THE GLASS CITADEL",
+  "warband": "CINDERCLAW HORDE",
+  "boss": "glaciergiant",
+  "power": 1.181,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 63% · 9 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 47.6,
+  "episode": 96,
+  "finale": 59.5,
+  "built": 7,
+  "upgrades": 10,
+  "fell": 0,
+  "lowBase": 100,
+  "spells": [
+   "quake",
+   "rage"
+  ],
+  "related": "p9YYikq075Q",
+  "fun": {
+   "guest": "23.9s territory",
+   "captions": [
+    "15.3s SIT DOWN",
+    "26.7s OOF",
+    "34.7s RAMPAGE",
+    "47.7s BYE BIG GUY"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "20.4s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "23.4s GUEST STAR: TERRITORY CLASH'S HERALD",
+    "30.1s STILL SURE ABOUT YOUR PICK?",
+    "38.1s HOW MANY EGGS DID YOU FIND?",
+    "51.3s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     202,
+     881
+    ],
+    "seen": 28.7,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "snowman",
+    "at": [
+     724,
+     594
+    ],
+    "seen": 21.4,
+    "first": 5.8
+   },
+   {
+    "kind": "ghost",
+    "at": [
+     857,
+     800
+    ],
+    "seen": 6.3,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a little snowman and a friendly ghost. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 4,
+  "likes": 0,
+  "comments": 0,
+  "secs": 64,
+  "published": "2026-12-07T21:45:09Z"
+ },
+ {
+  "id": "p9YYikq075Q",
+  "date": "2026-12-07 17:45",
+  "title": "This Boss Was NOT Supposed To Get This Far... 😳",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Bone Colossus vs The Anchor Hold",
+  "colors": [
+   "#F9C2F0",
+   "#C2F8E2"
+  ],
+  "result": "The base survives",
+  "seed": 3392557696,
+  "slot": 94,
+  "seconds": 67.58,
+  "titleKind": "toofar",
+  "layout": "spiral",
+  "map": "furnace",
+  "mode": "hill",
+  "teams": [
+   "MINT",
+   "MAGENTA"
+  ],
+  "defense": "THE STRANGE ONES",
+  "attack": "THE BONE TIDE",
+  "order": "THE ANCHOR HOLD",
+  "warband": "GRAVEROT LEGION",
+  "boss": "bonecolossus",
+  "power": 2.846,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 31% · 12 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 49.8,
+  "episode": 95,
+  "finale": 62.3,
+  "built": 7,
+  "upgrades": 6,
+  "fell": 1,
+  "lowBase": 31,
+  "spells": [
+   "acid",
+   "spikes",
+   "stormtotem",
+   "meteor",
+   "quake"
+  ],
+  "related": "lO-uUWG8c5s",
+  "fun": {
+   "captions": [
+    "13.6s ON FIRE",
+    "26.2s COMBO TIME",
+    "44.3s RIP BIG GUY",
+    "56.0s THAT HAD TO HURT"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "21.0s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "31.2s STILL SURE ABOUT YOUR PICK?",
+    "39.7s HOW MANY EGGS DID YOU FIND?",
+    "55.9s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     383,
+     1170
+    ],
+    "seen": 16.6,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "chest",
+    "at": [
+     223,
+     895
+    ],
+    "seen": 6.6,
+    "first": 5.8
+   },
+   {
+    "kind": "mole",
+    "at": [
+     654,
+     548
+    ],
+    "seen": 30.2,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, buried treasure and a mole popping out of its molehill. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 11,
+  "likes": 1,
+  "comments": 0,
+  "secs": 68,
+  "published": "2026-12-07T17:46:36Z"
+ },
+ {
   "id": "lO-uUWG8c5s",
   "date": "2026-12-07 13:30",
   "title": "Murk Swamp Is Pure CHAOS 😵",
@@ -94,214 +405,11 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, buried treasure and a friendly ghost. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 0,
+  "views": 7,
   "likes": 0,
   "comments": 0,
   "secs": 66,
   "published": "2026-12-07T13:32:00Z"
- },
- {
-  "id": "nKSMrv4woVQ",
-  "date": "2026-12-06 21:27",
-  "title": "Nothing Survives These Towers... Right? 💀",
-  "land": {
-   "intro": 5.8,
-   "outro": null,
-   "hud": false
-  },
-  "matchup": "The Star Eater vs Wardens of the Silver Keep",
-  "colors": [
-   "#E0C4FF",
-   "#B4F2C4"
-  ],
-  "result": "The base survives",
-  "seed": 1864048309,
-  "slot": 92,
-  "seconds": 56.15,
-  "titleKind": "bones",
-  "layout": "twin",
-  "map": "bombed",
-  "mode": "classic",
-  "teams": [
-   "GREEN",
-   "PURPLE"
-  ],
-  "defense": "THE STORMWORKS",
-  "attack": "THE SKY RAIDERS",
-  "order": "WARDENS OF THE SILVER KEEP",
-  "warband": "THE BLOODMOON PACK",
-  "boss": "stareater",
-  "power": 1.447,
-  "winner": "SURVIVED!",
-  "winTeam": 0,
-  "detail": "THE BASE HOLDS AT 74% · 10 TOWERS STANDING",
-  "cliffhanger": true,
-  "fight": 41.6,
-  "episode": 93,
-  "finale": 52,
-  "built": 7,
-  "upgrades": 0,
-  "fell": 0,
-  "lowBase": 100,
-  "spells": [
-   "meteor",
-   "phoenix",
-   "landmine",
-   "rage",
-   "wartotem"
-  ],
-  "related": "SiWeUXrcQ0Q",
-  "fun": {
-   "captions": [
-    "13.7s BONK",
-    "32.3s ON A ROLL",
-    "41.4s YIKES"
-   ],
-   "prompts": [
-    "7.0s SPOT THE HIDDEN EASTER EGGS",
-    "18.5s LIKE IF YOU'RE ENJOYING THE BATTLE",
-    "27.0s STILL SURE ABOUT YOUR PICK?",
-    "44.5s LAST CHANCE TO LOCK IN YOUR PICK"
-   ]
-  },
-  "eggs": [
-   {
-    "kind": "duck",
-    "at": [
-     491,
-     603
-    ],
-    "seen": 33.1,
-    "first": 5.8,
-    "wake": 13.8
-   },
-   {
-    "kind": "shrooms",
-    "at": [
-     171,
-     1051
-    ],
-    "seen": 22.4,
-    "first": 5.8
-   },
-   {
-    "kind": "visitor:castle",
-    "at": [
-     730,
-     556
-    ],
-    "seen": 9.7,
-    "first": 5.8
-   }
-  ],
-  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a fairy ring and a tiny castle from Territory Clash. Found them all? Comment the times you spotted them!",
-  "thumb": "set",
-  "views": 13,
-  "likes": 0,
-  "comments": 0,
-  "secs": 57,
-  "published": "2026-12-06T21:29:10Z"
- },
- {
-  "id": "SiWeUXrcQ0Q",
-  "date": "2026-12-06 17:28",
-  "title": "Watch What Happens To The Base 👀",
-  "land": {
-   "intro": 5.8,
-   "outro": null,
-   "hud": false
-  },
-  "matchup": "The Dread Knight vs The Anchor Hold",
-  "colors": [
-   "#FFD2A6",
-   "#B2D0FF"
-  ],
-  "result": "The base survives",
-  "seed": 2166870031,
-  "slot": 91,
-  "seconds": 68.05,
-  "titleKind": "watch",
-  "layout": "snake",
-  "map": "pyramid",
-  "mode": "classic",
-  "teams": [
-   "BLUE",
-   "ORANGE"
-  ],
-  "defense": "FROST AND STORM",
-  "attack": "THE IRON LEGION",
-  "order": "THE ANCHOR HOLD",
-  "warband": "THE HOWLING DUNE",
-  "boss": "deathknight",
-  "power": 1.352,
-  "winner": "SURVIVED!",
-  "winTeam": 0,
-  "detail": "THE BASE HOLDS AT 11% · 13 TOWERS STANDING",
-  "cliffhanger": true,
-  "fight": 51.2,
-  "episode": 92,
-  "finale": 63.9,
-  "built": 10,
-  "upgrades": 9,
-  "fell": 3,
-  "lowBase": 100,
-  "spells": [
-   "wartotem",
-   "quake",
-   "tornado"
-  ],
-  "related": "0yrBKj7vy1Y",
-  "fun": {
-   "captions": [
-    "13.9s TRUST NO ONE",
-    "34.6s THAT HAD TO HURT",
-    "43.5s YIKES",
-    "55.3s RAMPAGE"
-   ],
-   "prompts": [
-    "7.0s SPOT THE HIDDEN EASTER EGGS",
-    "21.5s LIKE IF YOU'RE ENJOYING THE BATTLE",
-    "31.9s STILL SURE ABOUT YOUR PICK?",
-    "56.4s LAST CHANCE TO LOCK IN YOUR PICK"
-   ]
-  },
-  "eggs": [
-   {
-    "kind": "duck",
-    "at": [
-     814,
-     611
-    ],
-    "seen": 29.3,
-    "first": 5.8,
-    "wake": 17.6
-   },
-   {
-    "kind": "cat",
-    "at": [
-     922,
-     946
-    ],
-    "seen": 14.5,
-    "first": 5.8
-   },
-   {
-    "kind": "bottle",
-    "at": [
-     635,
-     827
-    ],
-    "seen": 46.2,
-    "first": 5.8
-   }
-  ],
-  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a sleeping cat and a message in a bottle. Found them all? Comment the times you spotted them!",
-  "thumb": "set",
-  "views": 13,
-  "likes": 0,
-  "comments": 0,
-  "secs": 69,
-  "published": "2026-12-06T17:29:29Z"
  },
  {
   "id": "0yrBKj7vy1Y",
@@ -400,7 +508,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, buried treasure and a garden gnome. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 34,
+  "views": 37,
   "likes": 0,
   "comments": 0,
   "secs": 66,
@@ -1008,113 +1116,11 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a RARE rainbow duck, a sleeping cat and a very slow snail. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 64,
+  "views": 65,
   "likes": 0,
   "comments": 0,
   "secs": 66,
   "published": "2026-12-04T13:33:56Z"
- },
- {
-  "id": "7wnEYstCPW0",
-  "date": "2026-12-03 21:40",
-  "title": "They Did NOT Expect The Siege Golem 😬",
-  "land": {
-   "intro": 5.8,
-   "outro": null,
-   "hud": false
-  },
-  "matchup": "The Siege Golem vs The Brass Bastion",
-  "colors": [
-   "#F6A8B4",
-   "#C9ECFC"
-  ],
-  "result": "The base survives",
-  "seed": 865109746,
-  "slot": 83,
-  "seconds": 69.32,
-  "titleKind": "mistake",
-  "layout": "bridge",
-  "map": "crystal",
-  "mode": "hill",
-  "teams": [
-   "SKY",
-   "CRIMSON"
-  ],
-  "defense": "DARK ARTS",
-  "attack": "THE IRON LEGION",
-  "order": "THE BRASS BASTION",
-  "warband": "RED MAW WARBAND",
-  "boss": "siegegolem",
-  "power": 0.964,
-  "winner": "SURVIVED!",
-  "winTeam": 0,
-  "detail": "THE BASE HOLDS AT 19% · 13 TOWERS STANDING",
-  "cliffhanger": true,
-  "fight": 53.2,
-  "episode": 84,
-  "finale": 66.5,
-  "built": 10,
-  "upgrades": 13,
-  "fell": 2,
-  "lowBase": 85,
-  "spells": [
-   "goldtotem",
-   "wolves"
-  ],
-  "related": "09MKaOjjkbM",
-  "fun": {
-   "guest": "25.6s army",
-   "captions": [
-    "13.0s BETRAYAL ARC",
-    "31.3s SPEEDRUN",
-    "40.1s RAMPAGE",
-    "50.2s SIT DOWN"
-   ],
-   "prompts": [
-    "7.0s SPOT THE HIDDEN EASTER EGGS",
-    "22.1s LIKE IF YOU'RE ENJOYING THE BATTLE",
-    "25.1s GUEST STAR: ARMY CLASH'S ANNOUNCER",
-    "32.9s STILL SURE ABOUT YOUR PICK?",
-    "57.1s LAST CHANCE TO LOCK IN YOUR PICK"
-   ]
-  },
-  "eggs": [
-   {
-    "kind": "duck",
-    "at": [
-     167,
-     676
-    ],
-    "seen": 8.9,
-    "first": 5.8,
-    "wake": 19.1
-   },
-   {
-    "kind": "ufo",
-    "at": [
-     877,
-     815
-    ],
-    "seen": 38.4,
-    "first": 5.8
-   },
-   {
-    "kind": "cat",
-    "at": [
-     192,
-     1177
-    ],
-    "seen": 7.4,
-    "first": 5.8
-   }
-  ],
-  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a crashed UFO and a sleeping cat. Found them all? Comment the times you spotted them!",
-  "thumb": "set",
-  "views": 14,
-  "likes": 0,
-  "comments": 0,
-  "secs": 70,
-  "published": "2026-12-03T21:42:01Z"
  },
  {
   "id": "09MKaOjjkbM",
@@ -1526,7 +1532,7 @@
    ]
   },
   "thumb": "set",
-  "views": 40,
+  "views": 41,
   "likes": 0,
   "comments": 0,
   "secs": 67,
