@@ -36,7 +36,21 @@ const DRAW = {
     if (!this.lanes) return;   // (called once by the engine before the board exists)
     const lx = p => p[0] - AR.x, ly = p => p[1] - AR.y;
     // the lava under the bridge
-    if (this.lavaBand) {
+    if (this.lavaBand && RVB.LAVA) {
+      // (2026-12-08) the channel it runs in: dark basalt banks with ragged edges and loose rocks, lit from the upper left; the lava
+      // itself is drawn live over it (drawLava), crusted and flowing
+      const B = this.lavaBand, y0 = B.y - AR.y, y1 = y0 + B.h;
+      g.beginPath(); g.moveTo(-10, y0 - 4);
+      for (let x = 0; x <= AR.w + 10; x += 12) g.lineTo(x, y0 - 6 - 6 * H01(x, 3));
+      for (let x = AR.w + 10; x >= -10; x -= 12) g.lineTo(x, y1 + 6 + 6 * H01(x, 5));
+      g.closePath(); g.fillStyle = '#251812'; g.fill();
+      for (const [yy, sg] of [[y0, -1], [y1, 1]]) for (let i = 0; i < 34; i++) {
+        const x = H01(i, sg + 9) * AR.w, r = 4 + 7 * H01(i, sg + 11), y = yy + sg * (3 + 6 * H01(i, sg + 13));
+        g.beginPath(); for (let q = 0; q < 6; q++) { const a = q / 6 * TAU + H01(i, q), rr = r * (0.75 + 0.4 * H01(i * 3 + q, sg + 17)); q ? g.lineTo(x + Math.cos(a) * rr * 1.25, y + Math.sin(a) * rr) : g.moveTo(x + Math.cos(a) * rr * 1.25, y + Math.sin(a) * rr); }
+        g.closePath(); g.fillStyle = i % 3 ? '#3A2A22' : '#4A372C'; g.fill();
+        g.beginPath(); g.arc(x - r * 0.3, y - r * 0.3, r * 0.45, Math.PI, Math.PI * 1.5); g.lineWidth = 1.6; g.strokeStyle = 'rgba(255,236,210,0.18)'; g.stroke();
+      }
+    } else if (this.lavaBand) {
       const B = this.lavaBand, y0 = B.y - AR.y;
       const lg = g.createLinearGradient(0, y0, 0, y0 + B.h); lg.addColorStop(0, '#7A1608'); lg.addColorStop(0.5, '#FF6B1A'); lg.addColorStop(1, '#7A1608');
       g.fillStyle = lg; g.fillRect(0, y0, AR.w, B.h);
@@ -70,18 +84,8 @@ const DRAW = {
         g.restore();
       }
     }
-    // ground patches that do something
-    for (const z of this.zones || []) {
-      const x = z.x - AR.x, y = z.y - AR.y;
-      if (z.kind === 'lava') {
-        g.beginPath(); g.arc(x, y, z.r, 0, TAU); g.fillStyle = '#2A0E06'; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
-        g.beginPath(); g.arc(x, y, z.r * 0.6, 0, TAU); g.fillStyle = '#B5300C'; g.fill();
-      } else {
-        const col = z.kind === 'ice' ? 'rgba(200,240,255,0.55)' : z.kind === 'sand' ? 'rgba(232,206,150,0.55)' : 'rgba(58,42,24,0.55)';
-        g.beginPath(); g.ellipse(x, y, z.r, z.r * 0.62, 0.3, 0, TAU); g.fillStyle = col; g.fill();
-        if (z.kind === 'ice') { g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x - z.r * 0.5, y - 6); g.lineTo(x + z.r * 0.3, y + 4); g.moveTo(x - 6, y - z.r * 0.4); g.lineTo(x + 10, y + z.r * 0.3); g.stroke(); }
-      }
-    }
+    // ground patches that do something (2026-12-08: drawn like the real thing, paintPatch)
+    for (const z of this.zones || []) this.paintPatch(g, z, z.x - AR.x, z.y - AR.y);
     this.paintProps(g);
     // the spawn gates: a dark archway where each lane comes in at the top
     const seen = new Set();
@@ -193,6 +197,187 @@ const DRAW = {
   paintMap(c, S) { const g = c.getContext('2d'); g.setTransform(S, 0, 0, S, 0, 0); g.clearRect(0, 0, AR.w, AR.h); },
 
   // ---------- under the characters: build pads, rubble, walls, the base, the towers, the merchant ----------
+  // ---------- (2026-12-08, Rellz: "can you fix this for all not just lava so that it more realistic") lava and ground patches
+  // that look like the real thing. The lava (lava.js, RVB.LAVA from render.js) lies on the ground under whatever stands in it:
+  // crusted plates with glowing seams drifting with the flow, open pools of melt, an incandescent front with the ground ahead lit
+  // by its heat; troops and towers wade in it; smoke, embers and the vents' spatter go over them (drawLavaTop). Looks only. ----------
+  lavaFx() { return RVB.LAVA ? (this._lavaFx || (this._lavaFx = RVB.LAVA.make((((this.seed >>> 0) || 7) ^ 0x1A7A) >>> 0))) : null; },
+  // the sudden-death flood's front this frame: its points, the front's y at any x, and how far down it has come
+  lavaFront() {
+    const T = this.fightT; if (this._lf && this._lfT === T && this._lfY === this.lavaY) return this._lf;
+    const LV = this.lavaFx(), h = this.lavaY - AR.y, amp = clamp(h / 50, 0, 1), base = this.lavaY, fy = x => base + LV.wobble(x, T, amp), pts = [];
+    for (let x = AR.x - 24; x <= AR.x + AR.w + 24; x += 8) pts.push([x, fy(x)]);
+    this._lfT = T; this._lfY = this.lavaY; this._lf = { pts, fy, h }; return this._lf;
+  },
+  // is this spot of ground under the lava? (pads, rubble and the Easter eggs there are hidden)
+  underLava(x, y) {
+    if (!RVB.LAVA) return false;
+    if (this.lavaY && this.lavaY > AR.y && y < this.lavaFront().fy(x) - 4) return true;
+    return !!(this.lavaBand && y > this.lavaBand.y + 4 && y < this.lavaBand.y + this.lavaBand.h - 4);
+  },
+  // on the ground, under the troops and towers
+  drawLava(ctx, LV) {
+    const T = this.fightT, LA = RVB.LAVA;
+    if (this.lavaY && this.lavaY > AR.y) {
+      const { pts, fy, h } = this.lavaFront();
+      LV.body(ctx, c => { c.moveTo(AR.x - 40, AR.y - 60); c.lineTo(AR.x + AR.w + 40, AR.y - 60); for (let i = pts.length - 1; i >= 0; i--) c.lineTo(pts[i][0], pts[i][1]); c.closePath(); },
+        { x0: 0, y0: AR.y - 60, x1: 0, y1: this.lavaY + 16, t: T, fx: 2.5, fy: 11 });
+      LV.edge(ctx, pts, { nx: 0, ny: 1, t: T, k: 1 });
+      LV.bubbles(ctx, [AR.x, AR.y, AR.w, h], (x, y) => y < fy(x) - 14, { t: T, n: Math.round(6 + 14 * clamp(h / 300, 0, 1)) });
+      for (const u of this.units) if (!u.dead && !u.flying) { const r = u.r || 10; if (u.y + r * 0.3 < fy(u.x) + 3) LV.wade(ctx, u.x, u.y + r * 0.32, r * (u.tower ? 1 : 0.85), T); }
+    }
+    if (this.lavaBand) {
+      const B = this.lavaBand, x0 = AR.x - 24, x1 = AR.x + AR.w + 24;
+      const top = LA.frontH(LV, x0, x1, B.y + 5, T, -1, 0.22), bot = LA.frontH(LV, x0, x1, B.y + B.h - 5, T + 37, 1, 0.22);
+      LV.body(ctx, c => { top.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); for (let i = bot.length - 1; i >= 0; i--) c.lineTo(bot[i][0], bot[i][1]); c.closePath(); },
+        { x0: 0, y0: B.y, x1: 0, y1: B.y + B.h, t: T, fx: 20, fy: 0, py: 97, crust: 0.82, stops: [[0, '#7E2208'], [0.5, '#FF9430'], [1, '#7E2208']] });
+      LV.edge(ctx, top, { nx: 0, ny: -1, t: T, k: 0.5, reach: 30, clinker: false, id: 1 });
+      LV.edge(ctx, bot, { nx: 0, ny: 1, t: T, k: 0.5, reach: 30, clinker: false, id: 2 });
+      LV.bubbles(ctx, [AR.x, B.y + 12, AR.w, B.h - 24], () => true, { t: T, n: 8, size: 0.8, id: 3 });
+      // the bridge over it: rope rails, then planks with the lava showing between them and their shadows falling on it
+      const L = this.lanes[0], seg = [];
+      for (let s = 0; s < L.len; s += 7) { const p = laneAt(L, s); if (p.y >= B.y - 8 && p.y <= B.y + B.h + 8) seg.push(p); }
+      if (seg.length) {
+        for (let pass = 0; pass < 2; pass++) for (let i = 0; i < seg.length; i += 2) {
+          const p = seg[i]; ctx.save(); ctx.translate(p.x + (pass ? 0 : 2), p.y + (pass ? 0 : 3.5)); ctx.rotate(Math.atan2(p.dy, p.dx));
+          if (!pass) { ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fillRect(-5, -PATH_W / 2 - 6, 10, PATH_W + 12); }
+          else { ctx.fillStyle = '#8A6A49'; ctx.fillRect(-5, -PATH_W / 2 - 6, 10, PATH_W + 12); ctx.lineWidth = 2; ctx.strokeStyle = '#3E2C1C'; ctx.strokeRect(-5, -PATH_W / 2 - 6, 10, PATH_W + 12);
+            ctx.fillStyle = 'rgba(255,236,200,0.18)'; ctx.fillRect(-5, -PATH_W / 2 - 6, 2.2, PATH_W + 12); ctx.fillStyle = 'rgba(255,120,40,0.22)'; ctx.fillRect(3, -PATH_W / 2 - 6, 2, PATH_W + 12); }
+          ctx.restore();
+        }
+        for (const sg of [-1, 1]) { ctx.beginPath(); seg.forEach((p, i) => { const x = p.x + p.nx * sg * (PATH_W / 2 + 4), y = p.y + p.ny * sg * (PATH_W / 2 + 4); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.lineWidth = 3; ctx.strokeStyle = '#4A3524'; ctx.stroke(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,230,190,0.25)'; ctx.stroke(); }
+      }
+    }
+    for (const z of this.zones || []) if (z.kind === 'lava') {
+      const on = !!z.on, k = on ? 1 : 0.45 + 0.12 * Math.sin(T * 2.6 + z.ph), r = z.r * 0.62;
+      const hg = ctx.createRadialGradient(z.x, z.y, r * 0.9, z.x, z.y, z.r * 2); hg.addColorStop(0, `rgba(255,110,30,${(0.3 * k).toFixed(3)})`); hg.addColorStop(1, 'rgba(255,110,30,0)');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(z.x, z.y, z.r * 2, 0, TAU); ctx.fill();
+      const ring = LA.frontC(LV, z.x, z.y, r, T + z.ph * 10, 0.12, 4);
+      LV.body(ctx, c => { ring.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); },
+        { radial: true, x0: z.x, y0: z.y, r0: 0, r1: r * 1.05, t: T, fx: 5, fy: 3, px: z.ph * 131, py: z.ph * 71, crust: on ? 0.25 : 0.7, stops: [[0, '#FFD068'], [0.5, '#F26A16'], [1, '#A02C0A']] });
+      LV.edge(ctx, ring, { closed: true, t: T, k: 0.3 + 0.45 * k, heat: false, clinker: false });
+      LV.bubbles(ctx, [z.x - r, z.y - r, 2 * r, 2 * r], (x, y) => Math.hypot(x - z.x, y - z.y) < r - 4, { t: T * (on ? 1.8 : 1), n: on ? 6 : 3, size: 0.6, id: Math.round(z.ph * 10) });
+    }
+  },
+  // over the troops: the flood's glow on whatever is near it, smoke, embers, and the vents' bursts
+  drawLavaTop(ctx, LV) {
+    const T = this.fightT;
+    if (this.lavaY && this.lavaY > AR.y) {
+      const { pts, fy, h } = this.lavaFront();
+      const lg = ctx.createLinearGradient(0, this.lavaY - 90, 0, this.lavaY + 110); lg.addColorStop(0, 'rgba(255,110,30,0)'); lg.addColorStop(0.45, 'rgba(255,120,40,0.13)'); lg.addColorStop(1, 'rgba(255,110,30,0)');
+      ctx.fillStyle = lg; ctx.fillRect(AR.x, this.lavaY - 90, AR.w, 200);
+      LV.smoke(ctx, pts, { t: T, n: 8, k: clamp(h / 80, 0, 1) });
+      LV.embers(ctx, [AR.x, AR.y, AR.w, h], (x, y) => y < fy(x), { t: T, n: 24 });
+    }
+    if (this.lavaBand) { const B = this.lavaBand, mid = []; for (let x = AR.x + 30; x < AR.x + AR.w; x += 60) mid.push([x, B.y + B.h * 0.5]); LV.smoke(ctx, mid, { t: T, n: 5, size: 0.7, k: 0.6, id: 4 }); LV.embers(ctx, [AR.x, B.y, AR.w, B.h], () => true, { t: T, n: 12, id: 5 }); }
+    for (const z of this.zones || []) if (z.kind === 'lava') {
+      LV.smoke(ctx, [[z.x, z.y]], { t: T + z.ph * 3, n: 1, size: 0.7, k: z.on ? 0.9 : 0.45, id: Math.round(z.ph * 10) });
+      if (z.on) this.drawVentBurst(ctx, z, T);
+    }
+  },
+  // a vent flaring: a fountain of molten spatter flying up and falling back, and its glow
+  drawVentBurst(ctx, z, T) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    const fl = 0.75 + 0.25 * Math.sin(T * 23 + z.ph * 5);
+    const gl = ctx.createRadialGradient(z.x, z.y - 10, 0, z.x, z.y - 10, z.r * 1.6); gl.addColorStop(0, `rgba(255,170,70,${(0.45 * fl).toFixed(3)})`); gl.addColorStop(1, 'rgba(255,110,30,0)');
+    ctx.fillStyle = gl; ctx.fillRect(z.x - z.r * 1.6, z.y - 10 - z.r * 1.6, z.r * 3.2, z.r * 3.2);
+    for (let i = 0; i < 14; i++) {
+      const P = 0.8 + 0.5 * H01(i, z.ph * 9), q = T + H01(i, 3) * P, cyc = Math.floor(q / P), tau = q - cyc * P, a = H01(i * 13 + cyc, z.ph * 7) * TAU;
+      const v = 20 + 46 * H01(i * 17 + cyc, 5), vu = 110 + 110 * H01(i * 19 + cyc, 7), gr = 380, up = vu * tau - 0.5 * gr * tau * tau;
+      if (up < 0) continue;
+      const x = z.x + Math.cos(a) * v * tau, y = z.y + Math.sin(a) * v * tau * 0.6 - up, t2 = Math.max(0, tau - 0.04), up2 = vu * t2 - 0.5 * gr * t2 * t2;
+      ctx.beginPath(); ctx.moveTo(z.x + Math.cos(a) * v * t2, z.y + Math.sin(a) * v * t2 * 0.6 - up2); ctx.lineTo(x, y); ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(255,150,50,0.7)'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, 1.9, 0, TAU); ctx.fillStyle = 'rgba(255,236,170,0.95)'; ctx.fill();
+    }
+    ctx.restore();
+  },
+  // ice, sand and mud patches lying across the path, painted into the ground once; lava vents' craters
+  paintPatch(g, z, x, y) {
+    const sk = Math.round(z.x * 3 + z.y * 7) % 997, R = z.r;
+    if (z.kind === 'lava') {
+      if (!RVB.LAVA) {
+        g.beginPath(); g.arc(x, y, R, 0, TAU); g.fillStyle = '#2A0E06'; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+        g.beginPath(); g.arc(x, y, R * 0.6, 0, TAU); g.fillStyle = '#B5300C'; g.fill(); return;
+      }
+      // scorched ground, a crater of dark broken rock lit on its upper left, and the pit (its pool is drawn live: drawLava)
+      const sg = g.createRadialGradient(x, y, R * 0.8, x, y, R * 1.9); sg.addColorStop(0, 'rgba(20,10,6,0.55)'); sg.addColorStop(1, 'rgba(20,10,6,0)');
+      g.beginPath(); g.arc(x, y, R * 1.9, 0, TAU); g.fillStyle = sg; g.fill();
+      g.beginPath(); for (let q = 0; q < 16; q++) { const a = q / 16 * TAU, rr = R * (0.95 + 0.16 * H01(sk, q)); q ? g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.92) : g.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.92); }
+      g.closePath(); g.fillStyle = '#2E1F18'; g.fill();
+      g.lineWidth = 3; g.beginPath(); g.arc(x, y, R * 0.84, Math.PI * 0.95, Math.PI * 1.6); g.strokeStyle = 'rgba(255,236,210,0.2)'; g.stroke();
+      g.beginPath(); g.arc(x, y, R * 0.84, -0.1, Math.PI * 0.6); g.strokeStyle = 'rgba(0,0,0,0.35)'; g.stroke();
+      for (let i = 0; i < 10; i++) {
+        const a = H01(sk, i + 20) * TAU, d = R * (0.82 + 0.25 * H01(i, sk)), rr = 3 + 4 * H01(i, sk + 1), px = x + Math.cos(a) * d, py = y + Math.sin(a) * d * 0.92;
+        g.beginPath(); for (let q = 0; q < 6; q++) { const b = q / 6 * TAU + H01(i, q), r2 = rr * (0.75 + 0.4 * H01(i * 3 + q, sk)); q ? g.lineTo(px + Math.cos(b) * r2 * 1.2, py + Math.sin(b) * r2) : g.moveTo(px + Math.cos(b) * r2 * 1.2, py + Math.sin(b) * r2); }
+        g.closePath(); g.fillStyle = i % 3 ? '#3E2C23' : '#4C382D'; g.fill();
+        g.beginPath(); g.arc(px - rr * 0.3, py - rr * 0.3, rr * 0.45, Math.PI, Math.PI * 1.5); g.lineWidth = 1.4; g.strokeStyle = 'rgba(255,236,210,0.2)'; g.stroke();
+      }
+      g.beginPath(); g.arc(x, y, R * 0.68, 0, TAU); g.fillStyle = '#140805'; g.fill();
+      return;
+    }
+    // ice, sand or mud: a blob lying along the path, ragged at its edge
+    const mid = z.lane ? laneAt(z.lane, (z.s0 + z.s1) / 2) : null, ang = mid ? Math.atan2(mid.dy, mid.dx) : 0.3, ca = Math.cos(ang), sa = Math.sin(ang);
+    const P = (lx, ly) => [x + lx * ca - ly * sa, y + lx * sa + ly * ca];
+    const blob = (k = 1, j = 0) => { g.beginPath(); for (let q = 0; q <= 40; q++) { const a = q / 40 * TAU, rr = R * k * (1 + 0.1 * Math.sin(3 * a + sk + j) + 0.06 * Math.sin(5 * a + sk * 2 + j) + 0.035 * Math.sin(9 * a + sk * 3)); const [px, py] = P(Math.cos(a) * rr, Math.sin(a) * rr * 0.72); q ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); };
+    g.save();
+    if (z.kind === 'ice') {
+      blob(1.07); g.fillStyle = 'rgba(236,248,255,0.5)'; g.fill();   // frost round the edge
+      blob(0.95); const ig = g.createLinearGradient(x - R, y - R * 0.7, x + R, y + R * 0.7);
+      ig.addColorStop(0, 'rgba(228,247,255,0.94)'); ig.addColorStop(0.5, 'rgba(172,216,240,0.88)'); ig.addColorStop(1, 'rgba(118,168,208,0.9)'); g.fillStyle = ig; g.fill();
+      g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,0.8)'; g.stroke();
+      g.save(); blob(0.95); g.clip();
+      for (let i = 0; i < 6; i++) {
+        let px = x + (H01(sk, i) - 0.5) * R * 1.3, py = y + (H01(i, sk) - 0.5) * R * 0.7, a = H01(i, sk + 3) * TAU; const pts = [[px, py]];
+        for (let k = 0; k < 5; k++) { a += (H01(i * 7 + k, sk) - 0.5) * 1.4; px += Math.cos(a) * (6 + 9 * H01(k, i + sk)); py += Math.sin(a) * (6 + 9 * H01(i + sk, k)); pts.push([px, py]); }
+        for (const [dx, dy, c, w] of [[1, 1.2, 'rgba(50,100,140,0.35)', 1.6], [0, 0, 'rgba(255,255,255,0.8)', 1.1]]) { g.beginPath(); pts.forEach((p, j) => (j ? g.lineTo(p[0] + dx, p[1] + dy) : g.moveTo(p[0] + dx, p[1] + dy))); g.lineWidth = w; g.strokeStyle = c; g.stroke(); }
+      }
+      g.lineCap = 'round';
+      for (let i = 0; i < 2; i++) { g.beginPath(); g.moveTo(x - R * (0.55 - i * 0.28), y - R * (0.12 + i * 0.1)); g.lineTo(x - R * (0.28 - i * 0.28), y - R * (0.4 + i * 0.1)); g.lineWidth = 5 - i * 2; g.strokeStyle = 'rgba(255,255,255,0.55)'; g.stroke(); }
+      g.restore();
+    } else if (z.kind === 'sand') {
+      for (const [k, a] of [[1.14, 0.2], [1.0, 0.42], [0.85, 0.55]]) { blob(k, k * 3); g.fillStyle = `rgba(226,200,146,${a})`; g.fill(); }
+      g.save(); blob(1.0); g.clip();
+      // ripples the wind has drawn across it: a dark trough with a lit crest just above it
+      const ra = ang + 1.1, rc = Math.cos(ra), rs = Math.sin(ra);
+      for (let i = -6; i <= 6; i++) {
+        g.beginPath();
+        for (let k = -10; k <= 10; k++) { const u = k * 7, v = i * 9 + Math.sin(k * 0.6 + i + sk) * 2.2, px = x + u * rc - v * rs, py = y + u * rs + v * rc; k > -10 ? g.lineTo(px, py) : g.moveTo(px, py); }
+        g.lineWidth = 1.7; g.strokeStyle = 'rgba(150,116,66,0.34)'; g.stroke();
+        g.save(); g.translate(-0.8, -1.1); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,246,220,0.34)'; g.stroke(); g.restore();
+      }
+      for (let i = 0; i < 9; i++) { const [px, py] = P((H01(sk, i + 40) - 0.5) * R * 1.6, (H01(i + 40, sk) - 0.5) * R); g.beginPath(); g.ellipse(px, py, 1.6 + 1.6 * H01(i, sk), 1.2 + H01(sk, i), 0, 0, TAU); g.fillStyle = 'rgba(120,96,66,0.6)'; g.fill(); }
+      g.restore();
+    } else {
+      blob(1.09); g.fillStyle = 'rgba(78,58,36,0.42)'; g.fill();   // drier mud round the edge
+      blob(0.96); const mg = g.createRadialGradient(x - R * 0.2, y - R * 0.15, R * 0.1, x, y, R); mg.addColorStop(0, 'rgba(46,33,20,0.93)'); mg.addColorStop(1, 'rgba(64,47,29,0.86)'); g.fillStyle = mg; g.fill();
+      g.save(); blob(0.96); g.clip();
+      // puddles of muddy water with the sky in them, wet shine from the upper left, and the marks of feet along the path
+      for (let i = 0; i < 3; i++) {
+        const [px, py] = P((H01(sk, i + 30) - 0.5) * R * 1.2, (H01(i + 30, sk) - 0.5) * R * 0.6), pr = R * (0.15 + 0.13 * H01(i, sk + 31));
+        g.beginPath(); g.ellipse(px, py, pr * 1.35, pr * 0.8, ang, 0, TAU);
+        const wg = g.createLinearGradient(px - pr, py - pr, px + pr, py + pr); wg.addColorStop(0, 'rgba(92,98,92,0.9)'); wg.addColorStop(0.45, 'rgba(48,44,32,0.92)'); wg.addColorStop(1, 'rgba(34,28,18,0.94)'); g.fillStyle = wg; g.fill();
+        g.lineWidth = 1.6; g.strokeStyle = 'rgba(120,96,64,0.55)'; g.stroke();   // (a lighter lip of wet mud round it)
+        g.beginPath(); g.ellipse(px - pr * 0.35, py - pr * 0.25, pr * 0.5, pr * 0.14, ang - 0.4, 0, TAU); g.fillStyle = 'rgba(210,220,225,0.35)'; g.fill();   // (the sky in it)
+      }
+      g.lineCap = 'round';
+      for (let i = 0; i < 7; i++) { const [px, py] = P((H01(sk, i + 50) - 0.5) * R * 1.5, (H01(i + 50, sk) - 0.5) * R * 0.9); g.beginPath(); g.moveTo(px - 4, py + 2); g.lineTo(px + 3, py - 2); g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,0.13)'; g.stroke(); }
+      for (let i = -4; i <= 4; i++) for (const sd of [-1, 1]) { const [px, py] = P(i * 11 + sd * 3, sd * 6 + (H01(i + 60, sk) - 0.5) * 6); g.beginPath(); g.ellipse(px, py, 3.2, 2, ang, 0, TAU); g.fillStyle = 'rgba(22,14,7,0.42)'; g.fill(); }
+      g.restore();
+    }
+    g.restore();
+  },
+  // ice catching the light now and then: a glint sweeping across it
+  drawIceGlint(ctx) {
+    const t = this.t;
+    for (const z of this.zones || []) if (z.kind === 'ice') {
+      const P = 5.5, ph = (((t + z.x * 0.013) % P) + P) % P / 0.9; if (ph > 1) continue;
+      const ang = z._ang ?? (z._ang = z.lane ? (p => Math.atan2(p.dy, p.dx))(laneAt(z.lane, (z.s0 + z.s1) / 2)) : 0.3);
+      ctx.save(); ctx.beginPath(); ctx.ellipse(z.x, z.y, z.r * 0.9, z.r * 0.62, ang, 0, TAU); ctx.clip();
+      const cx = z.x - z.r * 1.2 + ph * 2.4 * z.r, gl = ctx.createLinearGradient(cx - 20, z.y - 20, cx + 20, z.y + 20);
+      gl.addColorStop(0, 'rgba(255,255,255,0)'); gl.addColorStop(0.5, `rgba(255,255,255,${(0.5 * Math.sin(Math.PI * ph)).toFixed(3)})`); gl.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = gl; ctx.fillRect(z.x - z.r, z.y - z.r, z.r * 2, z.r * 2); ctx.restore();
+    }
+  },
   drawLiveDecor(ctx) {
     const t = this.t, T = this.fightT;
     // (2026-12-07, UPGRADES T027, looks only) path wear: the ground darkens a little more under the attackers every fifth of a second
@@ -206,6 +391,9 @@ const DRAW = {
       }
     }
     if (this.wearCv) { if (RVB.visImg) RVB.visImg(ctx, this.wearCv, AR.x, AR.y, AR.w, AR.h); else ctx.drawImage(this.wearCv, AR.x, AR.y, AR.w, AR.h); }   // (only the part in view: render time)
+    // (2026-12-08) the lava, lying on the ground under whatever stands in it, and the ice's glint (drawLava, drawIceGlint)
+    { const LV = this.lavaFx(); if (LV) this.drawLava(ctx, LV); }
+    this.drawIceGlint(ctx);
     // (2026-12-07, UPGRADES T102, looks only) chevrons flow along every path in the first seconds, so the route reads at a glance
     { const ca = this.phase !== 'fight' ? 1 : clamp((7 - T) / 1.5, 0, 1);
       if (ca > 0.01 && this.lanes) for (const L of this.lanes) for (let s0 = (t * 70) % 80; s0 < L.len - 60; s0 += 80) {
@@ -219,8 +407,8 @@ const DRAW = {
     } }
     if (this.worldLive) this.worldLive(ctx);
     // lava glow over the bridge's lava, and the vents flaring
-    if (this.lavaBand) { const B = this.lavaBand; ctx.fillStyle = `rgba(255,170,60,${0.1 + 0.08 * Math.sin(t * 2.3)})`; ctx.fillRect(AR.x, B.y, AR.w, B.h); }
-    for (const z of this.zones) if (z.kind === 'lava') {
+    if (this.lavaBand && !RVB.LAVA) { const B = this.lavaBand; ctx.fillStyle = `rgba(255,170,60,${0.1 + 0.08 * Math.sin(t * 2.3)})`; ctx.fillRect(AR.x, B.y, AR.w, B.h); }
+    if (!RVB.LAVA) for (const z of this.zones) if (z.kind === 'lava') {
       const k = z.on ? 1 : 0.25 + 0.15 * Math.sin(t * 3 + z.ph);
       ctx.beginPath(); ctx.arc(z.x, z.y, z.r * 0.6, 0, TAU); ctx.fillStyle = `rgba(255,${120 + 80 * k},40,${0.35 + 0.5 * k})`; ctx.fill();
       if (z.on) for (let i = 0; i < 3; i++) { const h = 30 + 20 * Math.sin(t * 11 + i * 2), x = z.x + (i - 1) * 10; ctx.beginPath(); ctx.moveTo(x - 7, z.y); ctx.quadraticCurveTo(x, z.y - h, x + 7, z.y); ctx.fillStyle = i === 1 ? '#FFD23F' : '#FF7A1A'; ctx.fill(); }
@@ -229,6 +417,7 @@ const DRAW = {
     for (const s of this.spots) {
       if (s.tower) continue;
       if (s.wreck) continue;
+      if (this.underLava(s.x, s.y)) continue;   // (under the lava: 2026-12-08)
       ctx.beginPath(); ctx.arc(s.x, s.y, 20, 0, TAU); ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fill();
       ctx.setLineDash([6, 6]); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.stroke(); ctx.setLineDash([]);
     }
@@ -236,6 +425,7 @@ const DRAW = {
     for (const r of this.rubble) {
       const sp = this.spots.find(s => Math.abs(s.x - r.x) < 1 && Math.abs(s.y - r.y) < 1);
       if (sp && sp.tower) continue;
+      if (this.underLava(r.x, r.y) && !(sp && sp.raising)) continue;
       const k = clamp((t - r.t0) / 0.3, 0, 1);
       // (cleared away bit by bit while the tower is rebuilt)
       const clr = sp && sp.raising ? clamp((T - sp.raising.t0) / 4, 0, 1) : 0; if (clr >= 1) continue;
@@ -1157,8 +1347,10 @@ const DRAW = {
     }
     // gold from kills: the coins fly to the treasury (drawn with the panel)
     if (this.coins.length) this.coins = this.coins.filter(c => t - c.t0 < 0.8);
-    // the sudden-death lava creeping down from the top
-    if (this.lavaY && this.lavaY > AR.y) {
+    // the sudden-death lava creeping down from the top (2026-12-08: lava.js's smoke, embers and glow over the troops: drawLavaTop;
+    // the lava itself lies on the ground, drawLava)
+    if (RVB.LAVA) this.drawLavaTop(ctx, this.lavaFx());
+    else if (this.lavaY && this.lavaY > AR.y) {
       const h = this.lavaY - AR.y, lg = ctx.createLinearGradient(0, AR.y, 0, this.lavaY);
       lg.addColorStop(0, 'rgba(160,30,8,0.85)'); lg.addColorStop(0.85, 'rgba(255,107,26,0.8)'); lg.addColorStop(1, 'rgba(255,200,80,0.9)');
       ctx.fillStyle = lg; ctx.fillRect(AR.x, AR.y, AR.w, h);

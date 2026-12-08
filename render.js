@@ -93,6 +93,8 @@ RVB.ATMOS = rules.atmos && rules.atmos.on !== false && process.env.ATMOS !== '0'
 // (rules.life, 2026-12-06) the living world over the battlefield: birds and their shadows, butterflies, leaves, embers, sand, bats,
 // fireflies, seeds, motes, mist, rain rings... (life.js, the same in all three games; looks only, its own dice), made for each
 // battle from its map the first time it is drawn (the picks' own snow isn't doubled; rain brings rings on the ground)
+// (2026-12-08) lava that looks real (lava.js, the same file as Army Clash's): td-draw.js drawLava / drawLavaTop; rules.video.lava false = the old flat look
+RVB.LAVA = (rules.video || {}).lava !== false ? require('./lava.js') : null;
 RVB.LIFE = rules.life && rules.life.on !== false && process.env.LIFE !== '0' ? (L => game => L.create((seed ^ (game.seed >>> 0)) >>> 0, Object.assign({}, rules.life, { map: game.opts.map, wind: RVB.ATMOS && RVB.ATMOS.wind, drop: game.pkWx === 'snow' ? ['snow'] : [], add: game.pkWx === 'rain' || game.weather === 'rain' ? ['ripples'] : [] })))(require('./life.js')) : null;
 const pick = RVB.rng(seed ^ 0x7D3C1A);
 
@@ -220,7 +222,7 @@ async function main() {
   const EGG = EGR.on === false ? null : Eggs.create(Object.assign({ seed, self: 'tower', n: LONG1 ? (EGR.long ?? 5) : (EGR.shorts ?? 3), holiday: HOL && HOL.key, map: game.opts.map, month: new Date().getUTCMonth(), night: game.mod === 'night' || !!game.pkDusk || ['graveyard', 'grave', 'haunted', 'swamp', 'shroom'].includes(game.opts.map),
     rainbow: EGR.rainbow, scale: EGR.scale ?? 1.15, T: SECS + 6, rs: RS, font: (sz, w = 800) => E.font(sz, w),
     area: LONG1 ? { x0: EAR.x + 8, y0: EAR.y + EDY + 8, x1: EAR.x + EAR.w - 8, y1: EAR.y + EDY + EAR.h - 8 } : undefined, column: !LONG1 }, towerEggPlaces(game)));
-  if (EGG) game.eggsDraw = c => EGG.draw(c, game.eggT || 0);
+  if (EGG) game.eggsDraw = c => EGG.draw(c, game.eggT || 0, { hide: (x, y) => game.underLava(x, y) });
   const director = rules.cinematic !== false ? new TDCam(game, { seed }) : null;
   // (retention, 2026-11-16) a rare golden boss in about one battle in eight (looks only; rules.rare.golden is the chance)
   const golden = (Math.imul(seed ^ 0x60D15, 2654435761) >>> 0) / 4294967296 < ((rules.rare || {}).golden ?? 0.125);
@@ -380,7 +382,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   const CO_R = rules.coldOpen || {}, AR = E.AR;
   if (CO_R.on !== false && coldT > 0 && !process.env.SECS && !LONG1) {
     const ct0 = Date.now(), g3 = new TD(seed, optsFor(power, seed)); g3.golden = golden; g3.fixedTicks = true; g3.tickAcc = 0;
-    if (EGG) g3.eggsDraw = c => EGG.draw(c, (g3.fightT || 0) + 6, { track: false });   // (the eggs are in the flash-forward too, but it doesn't count as seeing them)
+    if (EGG) g3.eggsDraw = c => EGG.draw(c, (g3.fightT || 0) + 6, { track: false, hide: (x, y) => g3.underLava(x, y) });   // (the eggs are in the flash-forward too, but it doesn't count as seeing them)
     const CT = CO.make({ fps: FPS, seconds: CO_R.seconds || 3.4, rewind: CO_R.rewind !== false });
     const t0 = Math.max(4, coldT - CT.lead * PACE);
     // where the action is at the peak (a fourth copy run up to it), so the camera is already heading there
