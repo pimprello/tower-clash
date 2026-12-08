@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-08 14:12 | The Waves Don't Stop Coming... 😵 | Survived! | https://youtube.com/shorts/ju74bprzhcM |
 | 2026-12-07 21:44 | Can YOU Predict This Ending? 🤔 | Survived! | https://youtube.com/shorts/o8qpo0F4Lfg |
 | 2026-12-07 17:45 | This Boss Was NOT Supposed To Get This Far... 😳 | Survived! | https://youtube.com/shorts/p9YYikq075Q |
 | 2026-12-07 13:30 | Murk Swamp Is Pure CHAOS 😵 | Fallen! | https://youtube.com/shorts/lO-uUWG8c5s |
