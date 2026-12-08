@@ -205,7 +205,7 @@ const DRAW = {
         for (const u of this.units) if (!u.dead && !u.flying && u.team === ATK && (u.vx || u.vy)) { g.beginPath(); g.ellipse((u.x - AR.x) / 2, (u.y - AR.y + (u.r || 10) * 0.4) / 2, (u.r || 10) * 0.6, (u.r || 10) * 0.38, 0, 0, TAU); g.fill(); }
       }
     }
-    if (this.wearCv) ctx.drawImage(this.wearCv, AR.x, AR.y, AR.w, AR.h);
+    if (this.wearCv) { if (RVB.visImg) RVB.visImg(ctx, this.wearCv, AR.x, AR.y, AR.w, AR.h); else ctx.drawImage(this.wearCv, AR.x, AR.y, AR.w, AR.h); }   // (only the part in view: render time)
     // (2026-12-07, UPGRADES T102, looks only) chevrons flow along every path in the first seconds, so the route reads at a glance
     { const ca = this.phase !== 'fight' ? 1 : clamp((7 - T) / 1.5, 0, 1);
       if (ca > 0.01 && this.lanes) for (const L of this.lanes) for (let s0 = (t * 70) % 80; s0 < L.len - 60; s0 += 80) {
