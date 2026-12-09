@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-09 21:23 | A Rare Golden Acid Leviathan Appeared... 😱 | Survived! | https://youtube.com/shorts/Ejd-gcD_dT4 |
 | 2026-12-09 17:33 | Star Eater Found The Weak Spot... 👀 | Survived! | https://youtube.com/shorts/CUtfDIHyJtM |
 | 2026-12-09 13:34 | Candy Kingdom Is NOT What You Think... 👀 | Fallen! | https://youtube.com/shorts/B3lw4T_JjdA |
 | 2026-12-08 21:33 | Max Level Towers Weren't Enough?! 🔥 | Survived! | https://youtube.com/shorts/ImP6bXB_C-E |
