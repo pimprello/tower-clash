@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-09 13:34 | Candy Kingdom Is NOT What You Think... 👀 | Fallen! | https://youtube.com/shorts/B3lw4T_JjdA |
 | 2026-12-08 21:33 | Max Level Towers Weren't Enough?! 🔥 | Survived! | https://youtube.com/shorts/ImP6bXB_C-E |
 | 2026-12-08 17:32 | This Base Is IMPOSSIBLE To Break... Right? 🤨 | Survived! | https://youtube.com/shorts/vXzq6ONUyE0 |
 | 2026-12-08 14:12 | The Waves Don't Stop Coming... 😵 | Survived! | https://youtube.com/shorts/ju74bprzhcM |
