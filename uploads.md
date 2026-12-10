@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-10 17:27 | War Mammoth Has ZERO Chill 😂 | Survived! | https://youtube.com/shorts/9yxFKG1mcns |
 | 2026-12-10 13:42 | Everything Went Wrong At Once... 😰 | Survived! | https://youtube.com/shorts/eq8VJGM3Ol0 |
 | 2026-12-09 21:23 | A Rare Golden Acid Leviathan Appeared... 😱 | Survived! | https://youtube.com/shorts/Ejd-gcD_dT4 |
 | 2026-12-09 17:33 | Star Eater Found The Weak Spot... 👀 | Survived! | https://youtube.com/shorts/CUtfDIHyJtM |
