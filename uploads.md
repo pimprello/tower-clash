@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-11 21:29 | Don't Blink At The End 😳 | Survived! | https://youtube.com/shorts/3F7FQRPZZC8 |
 | 2026-12-11 17:29 | They Did NOT Expect The Siege Golem 😬 | Fallen! | https://youtube.com/shorts/oKsBXGpYcbw |
 | 2026-12-11 13:41 | There's A Golden Duck Hiding In This Siege 🦆 | Fallen! | https://youtube.com/shorts/nDJI5Pnu5Fs |
 | 2026-12-10 21:29 | A Rare Golden Magma Colossus Appeared... 😱 | Survived! | https://youtube.com/shorts/ALdVAmwgaV4 |
