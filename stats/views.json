@@ -1,5 +1,312 @@
 [
  {
+  "id": "uPy80T0rpF0",
+  "date": "2026-12-12 13:41",
+  "title": "A Rare Golden Star Eater Appeared... 😱",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Golden Star Eater vs The Lantern Guard",
+  "colors": [
+   "#FFF0B3",
+   "#B9C5F5"
+  ],
+  "result": "The base survives",
+  "seed": 1251594403,
+  "slot": 108,
+  "seconds": 70.07,
+  "titleKind": "rare",
+  "layout": "spiral",
+  "map": "clouds",
+  "mode": "escort",
+  "teams": [
+   "NAVY",
+   "YELLOW"
+  ],
+  "defense": "ARCHERS AND CANNONS",
+  "attack": "THE SKY RAIDERS",
+  "order": "THE LANTERN GUARD",
+  "warband": "THE ASHEN HORDE",
+  "boss": "stareater",
+  "power": 0.687,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 32% · 10 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 51.7,
+  "episode": 109,
+  "golden": true,
+  "finale": 64.6,
+  "built": 8,
+  "upgrades": 9,
+  "fell": 0,
+  "lowBase": 32,
+  "spells": [
+   "reinforce",
+   "goldtotem",
+   "meteor"
+  ],
+  "related": "3F7FQRPZZC8",
+  "fun": {
+   "captions": [
+    "26.1s ON FIRE",
+    "37.7s SPEEDRUN",
+    "59.8s THAT HAD TO HURT"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "21.6s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "32.2s STILL SURE ABOUT YOUR PICK?",
+    "40.9s HOW MANY EGGS DID YOU FIND?",
+    "58.0s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "rainbow": true,
+    "at": [
+     759,
+     935
+    ],
+    "seen": 45.9,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "shrooms",
+    "at": [
+     379,
+     818
+    ],
+    "seen": 34.7,
+    "first": 5.8
+   },
+   {
+    "kind": "pebbles",
+    "at": [
+     536,
+     652
+    ],
+    "seen": 54.9,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a RARE rainbow duck, a fairy ring and GG spelled out in pebbles. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 71,
+  "published": "2026-12-12T13:42:08Z"
+ },
+ {
+  "id": "3F7FQRPZZC8",
+  "date": "2026-12-11 21:29",
+  "title": "Don't Blink At The End 😳",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Siege Golem vs The Stonewatch",
+  "colors": [
+   "#E0C4FF",
+   "#DDF7B0"
+  ],
+  "result": "The base survives",
+  "seed": 1629624132,
+  "slot": 107,
+  "seconds": 62.02,
+  "titleKind": "blink",
+  "layout": "three",
+  "map": "castle",
+  "mode": "classic",
+  "teams": [
+   "LIME",
+   "PURPLE"
+  ],
+  "defense": "THE STRANGE ONES",
+  "attack": "THE IRON LEGION",
+  "order": "THE STONEWATCH",
+  "warband": "GRAVEROT LEGION",
+  "boss": "siegegolem",
+  "power": 1.548,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 17% · 6 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 46.6,
+  "episode": 108,
+  "finale": 58.2,
+  "built": 6,
+  "upgrades": 1,
+  "fell": 0,
+  "lowBase": 100,
+  "spells": [
+   "goldtotem",
+   "spikes",
+   "meteor",
+   "rage",
+   "reinforce",
+   "stormtotem"
+  ],
+  "related": "oKsBXGpYcbw",
+  "fun": {
+   "captions": [
+    "15.2s OOF",
+    "42.5s CRITICAL HIT"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "20.1s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "29.6s STILL SURE ABOUT YOUR PICK?",
+    "37.5s HOW MANY EGGS DID YOU FIND?",
+    "50.4s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     842,
+     1169
+    ],
+    "seen": 5,
+    "first": 5.8
+   },
+   {
+    "kind": "fox",
+    "at": [
+     819,
+     759
+    ],
+    "seen": 6.5,
+    "first": 5.8
+   },
+   {
+    "kind": "snowman",
+    "at": [
+     487,
+     1003
+    ],
+    "seen": 48.3,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a fox peeking out of a bush and a little snowman. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 15,
+  "likes": 1,
+  "comments": 0,
+  "secs": 63,
+  "published": "2026-12-11T21:30:48Z"
+ },
+ {
+  "id": "oKsBXGpYcbw",
+  "date": "2026-12-11 17:29",
+  "title": "They Did NOT Expect The Siege Golem 😬",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Siege Golem vs Wardens of the Silver Keep",
+  "colors": [
+   "#FFD0DC",
+   "#B5F1FA"
+  ],
+  "result": "The base falls",
+  "seed": 1438490462,
+  "slot": 106,
+  "seconds": 62.08,
+  "titleKind": "mistake",
+  "layout": "twin",
+  "map": "temple",
+  "mode": "classic",
+  "teams": [
+   "CYAN",
+   "ROSE"
+  ],
+  "defense": "WEIRD SCIENCE",
+  "attack": "THE SAPPER GANG",
+  "order": "WARDENS OF THE SILVER KEEP",
+  "warband": "THE ASHEN HORDE",
+  "boss": "siegegolem",
+  "power": 2.323,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE ASHEN HORDE BREAKS THE TEMPLE",
+  "cliffhanger": true,
+  "fight": 46.4,
+  "episode": 107,
+  "finale": 58,
+  "built": 8,
+  "upgrades": 4,
+  "fell": 4,
+  "lowBase": 100,
+  "spells": [
+   "rage",
+   "chainstorm",
+   "frosttotem"
+  ],
+  "related": "nDJI5Pnu5Fs",
+  "fun": {
+   "captions": [
+    "13.2s THAT HAD TO HURT",
+    "33.9s SIT DOWN",
+    "41.0s ON A ROLL",
+    "51.5s NO CHILL"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "20.0s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "29.5s STILL SURE ABOUT YOUR PICK?",
+    "37.3s HOW MANY EGGS DID YOU FIND?",
+    "50.4s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     184,
+     1111
+    ],
+    "seen": 20.5,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "ghost",
+    "at": [
+     807,
+     1114
+    ],
+    "seen": 12.6,
+    "first": 5.8
+   },
+   {
+    "kind": "shrooms",
+    "at": [
+     613,
+     823
+    ],
+    "seen": 44.3,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a friendly ghost and a fairy ring. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 8,
+  "likes": 0,
+  "comments": 0,
+  "secs": 63,
+  "published": "2026-12-11T17:29:47Z"
+ },
+ {
   "id": "nDJI5Pnu5Fs",
   "date": "2026-12-11 13:41",
   "title": "There's A Golden Duck Hiding In This Siege 🦆",
@@ -93,7 +400,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a message in a bottle and a mole popping out of its molehill. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 0,
+  "views": 10,
   "likes": 0,
   "comments": 0,
   "secs": 63,
@@ -197,8 +504,8 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a very slow snail and a garden gnome. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 31,
-  "likes": 1,
+  "views": 50,
+  "likes": 0,
   "comments": 0,
   "secs": 61,
   "published": "2026-12-10T21:29:58Z"
@@ -302,7 +609,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a mole popping out of its molehill and a message in a bottle. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 4,
+  "views": 6,
   "likes": 0,
   "comments": 0,
   "secs": 71,
@@ -404,7 +711,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a fairy ring and a little snowman. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 34,
+  "views": 36,
   "likes": 0,
   "comments": 0,
   "secs": 72,
@@ -713,7 +1020,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a picnic and a friendly ghost. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 12,
+  "views": 14,
   "likes": 0,
   "comments": 0,
   "secs": 65,
@@ -816,7 +1123,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a little snowman and a garden gnome. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 10,
+  "views": 9,
   "likes": 0,
   "comments": 0,
   "secs": 70,
