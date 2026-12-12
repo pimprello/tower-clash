@@ -140,8 +140,8 @@ class ColdOpen {
     const show = (text, f0, f1, col, out) => {
       if (!text || f < f0 || f > f1) return;
       const a0 = (f - f0) * sec, a1 = (f1 - f) * sec;
-      const pop = a0 < 0.22 ? 0.72 + 0.28 * (1 + 2.6 * Math.pow(a0 / 0.22 - 1, 3) + 1.6 * Math.pow(a0 / 0.22 - 1, 2)) : 1;
-      let al = clamp01(Math.min(a0 / 0.08, a1 / 0.12)), z = pop;
+      const pop = a0 < 0.22 ? 0.86 + 0.14 * (1 + 2.6 * Math.pow(a0 / 0.22 - 1, 3) + 1.6 * Math.pow(a0 / 0.22 - 1, 2)) : 1;
+      let al = clamp01(Math.min(f0 === 0 ? 1 : a0 / 0.08, a1 / 0.12)), z = pop;   // (2026-12-12: on the very first frame, at full strength: the first frame is what a scrolling viewer judges)
       if (out === 'knock') { const k = clamp01(1 - a1 / 0.14); z *= 1 + 0.3 * k; al *= 1 - k; }
       if (al <= 0.01) return;
       let size = 128; ctx.font = `italic 800 ${size}px "Barlow Condensed", "Arial Narrow", sans-serif`;
@@ -153,17 +153,17 @@ class ColdOpen {
       ctx.fillStyle = col; ctx.fillText(text, 0, 0);
       ctx.restore();
     };
-    show(L[0], 0.02, T.rewind ? PEAK + 0.005 : PEAK + 0.005, '#FFFFFF', 'knock');
+    show(L[0], 0, T.rewind ? PEAK + 0.005 : PEAK + 0.005, '#FFFFFF', 'knock');
     if (T.rewind) show(L[1], AFTER + 0.03, EXIT - 0.015, '#FFD23F');
   }
   grade(f) {
     const { ctx, W, H } = this;
     ctx.globalCompositeOperation = 'soft-light';
-    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(255,170,90,0.55)'); g.addColorStop(1, 'rgba(40,120,170,0.55)');
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(255,170,90,0.38)'); g.addColorStop(1, 'rgba(40,120,170,0.38)');   // (2026-12-12: lighter: the opening frames were the darkest of the video)
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     // slow motion goes a touch cooler and deeper
     const slow = f > 0.32 && f < AFTER ? Math.min(1, (f - 0.32) / 0.08) : 0;
-    if (slow > 0) { ctx.fillStyle = `rgba(30,60,120,${0.25 * slow})`; ctx.fillRect(0, 0, W, H); }
+    if (slow > 0) { ctx.fillStyle = `rgba(30,60,120,${0.12 * slow})`; ctx.fillRect(0, 0, W, H); }
     ctx.globalCompositeOperation = 'source-over';
   }
   bars(f) {
@@ -254,7 +254,7 @@ class ColdOpen {
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
     // vignette (lifts as the white flash comes in)
     const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.64), peak = Math.exp(-(((f - PEAK) / 0.05) ** 2));
-    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${(0.55 + 0.15 * peak) * (1 - clamp01((f - 0.93) / 0.07))})`);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${(0.3 + 0.12 * peak) * (1 - clamp01((f - 0.93) / 0.07))})`);
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   }
   first() { return this.cache[0] || null; }

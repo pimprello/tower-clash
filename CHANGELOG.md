@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-12: Retention and looks pass (research first)
+
+- (Rellz: "do research before updating and add your own ideas, do bug fixes ... increase viewer retention and make it look beautiful") Research: Shorts are judged mostly on the first 1-2 s (the swipe-away rate) and on watching through; the first frame has to show tension and words a viewer can read with the sound off.
+- The first frame: the cold open's hook words (WAIT FOR IT..., DON'T BLINK...) are on screen from the very first frame at full strength (they faded in from 0.1 s); the cold open's grade, blue slow-motion cast and vignette are lighter (its frames were the darkest of the video: average brightness 46 → 63).
+- Bug: the builders' TIER bar showed in the cold open, which has no UI; now hidden there too.
+- Dark maps lifted: the floor of a dark map (Neon City, the World Furnace, Fantasy Land, the Crystal Caverns, the graveyard, the bombed city, the forest, Moon Base...) is brightened in its own colour towards `rules.video.groundLift.target` (64) once, when the ground is painted; the paths and everything on them keep their colours, so they stand out. Bright maps are untouched. Looks only (`liftGround` in td-draw.js).
+- The golden boss was no longer rare (4 times in 9 days, three with the same title): never within `rules.rare.gap` (8) videos, chance 0.1, and three titles for it in turn.
+- Titles that pulled more views are picked more often: each title kind's average views (stats/views.json), pulled towards the channel average, as a weight 0.5-2.5; never-tried kinds weigh 1; the 20-video no-repeat rule still holds.
+- check-videos.js reports every posted video: YouTube no longer has the Shorts posted before 29 Nov (deleted), nor three later ones (3 Dec 21:40, 6 Dec 17:28 and 21:27).
+
 ## 2026-12-08 (evening): lava that looks like the real thing
 
 Rellz, of the sudden-death lava in a Tower Clash Short (a flat orange film over the top of the map with a zigzag yellow line, the troops and towers showing faintly through it): "can you fix this for all not just lava so that it more realistic". New shared file `lava.js` (the same in Army Clash and Tower Clash; `RVB.LAVA` from render.js, `rules.video.lava` false = the old look). Looks only: hashes and the battle clock, never the battle's dice.

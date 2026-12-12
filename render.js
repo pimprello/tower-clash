@@ -140,7 +140,7 @@ const pair = pairs[slot % pairs.length];
 RVB.setTeams(pair[0], pair[1]);
 const events = (rules.events || []).map(type => ({ type }));
 
-const optsFor = (power, s) => ({ ...(process.env.LONG === '1' ? { landHud: true } : {}) /* (2026-11-29: the long's side-column treasury, td-draw.js) */, ...(LONG1 ? { waves: LWAVES, acts: LACTS } : {}), map, layout, target: FIGHT, fixedLength: FIGHT + OUTRO, outroSecs: OUTRO, ui: 2, art: 2, anim: true, humans: (rules.ui || {}).humans !== false, noRings: !!(rules.ui || {}).noRings, ...((rules.ui || {}).blood && rules.ui.blood.on ? { blood: rules.ui.blood } : {}), shine: { on: true, gloss: 1, rim: 1, damage: true, screen: 1, density: 1.6 }, remains: true, clean: true, smooth: true, tdPace: PACE,
+const optsFor = (power, s) => ({ ...(process.env.LONG === '1' ? { landHud: true } : {}) /* (2026-11-29: the long's side-column treasury, td-draw.js) */, ...(LONG1 ? { waves: LWAVES, acts: LACTS } : {}), map, layout, target: FIGHT, fixedLength: FIGHT + OUTRO, outroSecs: OUTRO, ui: 2, art: 2, anim: true, groundLift: (rules.video || {}).groundLift, humans: (rules.ui || {}).humans !== false, noRings: !!(rules.ui || {}).noRings, ...((rules.ui || {}).blood && rules.ui.blood.on ? { blood: rules.ui.blood } : {}), shine: { on: true, gloss: 1, rim: 1, damage: true, screen: 1, density: 1.6 }, remains: true, clean: true, smooth: true, tdPace: PACE,
   tdMode: mode, attack, towers: defense.towers, defOrder, atkBand, events, power, seed: s, pacing: rules.pacing, backdrop: (rules.video || {}).backdrop && rules.video.backdrop.on !== false ? rules.video.backdrop : undefined, tdLogic: process.env.LOGIC === '0' || !rules.tdLogic || rules.tdLogic.on === false ? null : rules.tdLogic, slay: process.env.SLAY === '0' ? null : rules.slay, ...(PK ? { picks: Object.assign({}, PK, { on: true, holiday: HOL ? HOL.key : null }) } : {}) });
 
 // ----- balance on the spot: quick headless battles with this set-up and other dice, aiming at an even chance -----
@@ -225,7 +225,10 @@ async function main() {
   if (EGG) game.eggsDraw = c => EGG.draw(c, game.eggT || 0, { hide: (x, y) => game.underLava(x, y) });
   const director = rules.cinematic !== false ? new TDCam(game, { seed }) : null;
   // (retention, 2026-11-16) a rare golden boss in about one battle in eight (looks only; rules.rare.golden is the chance)
-  const golden = (Math.imul(seed ^ 0x60D15, 2654435761) >>> 0) / 4294967296 < ((rules.rare || {}).golden ?? 0.125);
+  // (2026-12-12: it came up 4 times in 9 days, three of them titled the same way, so it wasn't rare any more) never twice
+  // within rules.rare.gap videos; a long is never counted
+  const goldenGap = (rules.rare || {}).gap ?? 8, goldenLately = pastVideos.slice(-goldenGap).some(v => v.golden || v.titleKind === 'rare');
+  const golden = !goldenLately && (Math.imul(seed ^ 0x60D15, 2654435761) >>> 0) / 4294967296 < ((rules.rare || {}).golden ?? 0.125);
   game.golden = golden;
   const episode = posted + 1;
   if (!director) { game.fixedTicks = true; game.tickAcc = 0; }
@@ -681,9 +684,21 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   if (fell >= 3) cands.push(['povlast', `POV: You're The Last Tower Standing 😰`]);
   if (golden || game.waveN >= 7) cands.push(['nonstop', `The Waves Don't Stop Coming... 😵`]);
   const fresh = cands.filter(c => !recent.has(c[0]));
-  let [titleKind, title] = (fresh.length ? fresh : cands)[Math.floor(pick.next() * (fresh.length ? fresh : cands).length)];
+  // (2026-12-12, retention) titles that pulled more views get picked more often (stats/views.json, kept by stats.js): each kind's
+  // average, pulled towards the channel's average by two imaginary videos so one lucky video doesn't take over, as a weight
+  // between 0.5 and 2.5; a kind never tried weighs 1. Still never a kind used in the last 20 videos while others are left.
+  const pool = fresh.length ? fresh : cands, VS = (() => { try { return require('./stats/views.json'); } catch (e) { return []; } })();
+  const vAll = VS.filter(v => typeof v.views === 'number'), vAvg = vAll.length ? vAll.reduce((a, v) => a + v.views, 0) / vAll.length : 0;
+  const wOf = k => { if (!vAvg) return 1; const a = vAll.filter(v => v.titleKind === k); if (!a.length) return 1; return Math.max(0.5, Math.min(2.5, ((a.reduce((x, v) => x + v.views, 0) + 2 * vAvg) / (a.length + 2)) / vAvg)); };
+  const ws = pool.map(c => wOf(c[0])), wSum = ws.reduce((a, b) => a + b, 0); let r0 = pick.next() * wSum, pi = 0; while (pi < pool.length - 1 && r0 >= ws[pi]) { r0 -= ws[pi]; pi++; }
+  let [titleKind, title] = pool[pi];
   // (retention, 2026-11-16) a golden boss is always in the title (the episode number left the title on 2026-11-21: Rellz)
-  if (golden) { titleKind = 'rare'; title = `A Rare Golden ${bossName.replace(/^The /, '')} Appeared... 😱`; }
+  if (golden) {
+    // (2026-12-12) three ways to say it, the one not used for longest first
+    const gb = bossName.replace(/^The /, ''), RARE = [['rare', `A Rare Golden ${gb} Appeared... 😱`], ['rare2', `Only 1 In 10 Battles Gets A GOLDEN ${gb} 😱`], ['rare3', `The Golden ${gb} Is Here... RUN 😨`]];
+    const lastUse = k => { for (let i = pastVideos.length - 1; i >= 0; i--) if (pastVideos[i].titleKind === k) return i; return -1; };
+    [titleKind, title] = RARE.slice().sort((a, b) => lastUse(a[0]) - lastUse(b[0]))[0];
+  }
 
   const { WORLDS: WDS, NATIVES: NAT } = require('./td-worlds.js'), WLD = WDS[map];
   const towerNames = [...new Set(game.towers.map(t => t.kind))].map(k => tc(D.TOWERS[k].name));

@@ -33,6 +33,8 @@ const DRAW = {
     const th = MAP_THEME[this.opts.map] || MAP_THEME.default, M = this.tdMap || D.TD_MAPS.forest;
     g.fillStyle = th.floor; g.fillRect(0, 0, AR.w, AR.h);
     if (th.texture) { try { th.texture(g); } catch (e) { /* plain floor */ } }
+    this.liftGround(c, th);   // (the floor only: the paths and everything on them keep their own colours, so they stand out)
+    g.setTransform(S, 0, 0, S, 0, 0);
     if (!this.lanes) return;   // (called once by the engine before the board exists)
     const lx = p => p[0] - AR.x, ly = p => p[1] - AR.y;
     // the lava under the bridge
@@ -100,6 +102,24 @@ const DRAW = {
       for (const sx of [-1, 1]) { g.beginPath(); g.rect(x + sx * (PATH_W / 2 + 10) - 11, y - 4, 22, 34); g.fill(); g.stroke(); }
       void q;
     }
+  },
+  // (2026-12-12, retention: the first frames decide whether a scrolling viewer stays, and half the maps were very dark: Neon City,
+  // the World Furnace, Fantasy Land, the Crystal Caverns, the graveyard and the bombed city came out at a third of the bright
+  // maps' brightness) the painted ground of a dark map is lifted towards rules.video.groundLift.target (average brightness
+  // 0-255), in its own colour (a screen of the floor's colour mixed with white), once, when it is painted. Looks only.
+  liftGround(c, th) {
+    const GL = (this.opts.groundLift) || {}; if (GL.on === false) return;
+    const g = c.getContext('2d'), w = c.width, h = c.height, step = 7;
+    let d; try { d = g.getImageData(0, 0, w, h).data; } catch (e) { return; }
+    let sum = 0, n = 0; for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) { const i = (y * w + x) * 4; sum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; n++; }
+    const mean = sum / Math.max(1, n), target = GL.target ?? 72; if (mean >= target) return;
+    // screen with colour b at alpha a raises a pixel's level v by a*b*(1-v): solve for the mean
+    const hex = (th && th.floor && /^#[0-9a-f]{6}$/i.test(th.floor)) ? th.floor : '#808080', fc = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    const mix = fc.map(v => Math.round(v * 0.45 + 255 * 0.55)), bl = (0.299 * mix[0] + 0.587 * mix[1] + 0.114 * mix[2]) / 255;
+    const a = Math.min(GL.max ?? 0.5, (target - mean) / Math.max(1, (255 - mean) * bl));
+    if (a <= 0.01) return;
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'screen'; g.globalAlpha = a; g.fillStyle = `rgb(${mix.join(',')})`; g.fillRect(0, 0, w, h); g.restore();
+    this.groundLifted = +a.toFixed(2);
   },
   // scenery off the paths, in the map's style (fixed spots for each layout and map; looks only)
   // (2026-12-02) where the scenery stands (worked out once, the first time it is asked: by eggs.js's places at the start, or by
@@ -738,7 +758,7 @@ const DRAW = {
         for (let i = 0; i < 4; i++) { const [ax, ay] = P[i], [bx, by] = P[(i + 1) % 4]; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = i % 2 ? '#8B5A2B' : '#5C3A1B'; ctx.stroke(); }
         for (const [x, y] of P) { ctx.beginPath(); ctx.arc(x, y, 4, 0, TAU); ctx.fillStyle = '#8B5A2B'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke(); }
         const bw = 60, by = R + 10;
-        if (!this.picOnly) {
+        if (!this.picOnly && !this.noUi) {   // (no TIER bar in the cold open either: 2026-12-12)
         roundRect(ctx, -bw / 2, by, bw, 9, 4.5); ctx.fillStyle = 'rgba(8,11,20,0.85)'; ctx.fill();
         roundRect(ctx, -bw / 2 + 2, by + 2, (bw - 4) * p, 5, 2.5); ctx.fillStyle = '#7DD3FC'; ctx.fill();
         ctx.font = font(15, 800, true); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; strokeText(ctx, `TIER ${j.up.tier}`, 0, by + 22, '#E0F2FE', INK, 4);

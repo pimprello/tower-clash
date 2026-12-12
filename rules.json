@@ -22,6 +22,7 @@
     "grain": 3
   },
   "video": {
+    "groundLift": { "on": true, "target": 64, "max": 0.4 },
     "backdrop": {"on": true, "brand": 0.62, "lights": 16},
     "scale": 2,
     "fightSeconds": 60,
@@ -55,7 +56,8 @@
     "seconds": 2.4
   },
   "rare": {
-    "golden": 0.125
+    "golden": 0.1,
+    "gap": 8
   },
   "quality": {
     "candidates": 1,
