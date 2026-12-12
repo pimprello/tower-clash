@@ -241,18 +241,18 @@ const DRAW = {
     if (this.lavaY && this.lavaY > AR.y) {
       const { pts, fy, h } = this.lavaFront();
       LV.body(ctx, c => { c.moveTo(AR.x - 40, AR.y - 60); c.lineTo(AR.x + AR.w + 40, AR.y - 60); for (let i = pts.length - 1; i >= 0; i--) c.lineTo(pts[i][0], pts[i][1]); c.closePath(); },
-        { x0: 0, y0: AR.y - 60, x1: 0, y1: this.lavaY + 16, t: T, fx: 2.5, fy: 11 });
+        { x0: 0, y0: AR.y - 60, x1: 0, y1: this.lavaY + 16, t: T, fx: 2.5, fy: 11, box: [AR.x, AR.y - 60, AR.w, this.lavaY - AR.y + 80] });
       LV.edge(ctx, pts, { nx: 0, ny: 1, t: T, k: 1 });
       LV.bubbles(ctx, [AR.x, AR.y, AR.w, h], (x, y) => y < fy(x) - 14, { t: T, n: Math.round(6 + 14 * clamp(h / 300, 0, 1)) });
       for (const u of this.units) if (!u.dead && !u.flying) { const r = u.r || 10; if (u.y + r * 0.3 < fy(u.x) + 3) LV.wade(ctx, u.x, u.y + r * 0.32, r * (u.tower ? 1 : 0.85), T); }
     }
     if (this.lavaBand) {
       const B = this.lavaBand, x0 = AR.x - 24, x1 = AR.x + AR.w + 24;
-      const top = LA.frontH(LV, x0, x1, B.y + 5, T, -1, 0.22), bot = LA.frontH(LV, x0, x1, B.y + B.h - 5, T + 37, 1, 0.22);
+      const top = LA.frontH(LV, x0, x1, B.y + 7, T, -1, 0.42), bot = LA.frontH(LV, x0, x1, B.y + B.h - 7, T + 37, 1, 0.42);   // (2026-12-12: raggeder banks)
       LV.body(ctx, c => { top.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); for (let i = bot.length - 1; i >= 0; i--) c.lineTo(bot[i][0], bot[i][1]); c.closePath(); },
-        { x0: 0, y0: B.y, x1: 0, y1: B.y + B.h, t: T, fx: 20, fy: 0, py: 97, crust: 0.82, stops: [[0, '#7E2208'], [0.5, '#FF9430'], [1, '#7E2208']] });
-      LV.edge(ctx, top, { nx: 0, ny: -1, t: T, k: 0.5, reach: 30, clinker: false, id: 1 });
-      LV.edge(ctx, bot, { nx: 0, ny: 1, t: T, k: 0.5, reach: 30, clinker: false, id: 2 });
+        { x0: 0, y0: B.y, x1: 0, y1: B.y + B.h, t: T, fx: 20, fy: 0, py: 97, crust: 0.82, stops: [[0, '#5E1806'], [0.22, '#B8380C'], [0.5, '#FF9430'], [0.78, '#B8380C'], [1, '#5E1806']], box: [AR.x, B.y, AR.w, B.h], cscale: 0.7 });
+      LV.edge(ctx, top, { nx: 0, ny: -1, t: T, k: 0.3, reach: 30, clinker: false, id: 1 });
+      LV.edge(ctx, bot, { nx: 0, ny: 1, t: T, k: 0.3, reach: 30, clinker: false, id: 2 });
       LV.bubbles(ctx, [AR.x, B.y + 12, AR.w, B.h - 24], () => true, { t: T, n: 8, size: 0.8, id: 3 });
       // the bridge over it: rope rails, then planks with the lava showing between them and their shadows falling on it
       const L = this.lanes[0], seg = [];
@@ -274,7 +274,7 @@ const DRAW = {
       ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(z.x, z.y, z.r * 2, 0, TAU); ctx.fill();
       const ring = LA.frontC(LV, z.x, z.y, r, T + z.ph * 10, 0.12, 4);
       LV.body(ctx, c => { ring.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); },
-        { radial: true, x0: z.x, y0: z.y, r0: 0, r1: r * 1.05, t: T, fx: 5, fy: 3, px: z.ph * 131, py: z.ph * 71, crust: on ? 0.25 : 0.7, stops: [[0, '#FFD068'], [0.5, '#F26A16'], [1, '#A02C0A']] });
+        { radial: true, x0: z.x, y0: z.y, r0: 0, r1: r * 1.05, t: T, fx: 5, fy: 3, px: z.ph * 131, py: z.ph * 71, crust: on ? 0.25 : 0.7, stops: [[0, '#FFD068'], [0.5, '#F26A16'], [1, '#A02C0A']], box: [z.x - r, z.y - r, 2 * r, 2 * r], cscale: 0.35, convect: 3 });
       LV.edge(ctx, ring, { closed: true, t: T, k: 0.3 + 0.45 * k, heat: false, clinker: false });
       LV.bubbles(ctx, [z.x - r, z.y - r, 2 * r, 2 * r], (x, y) => Math.hypot(x - z.x, y - z.y) < r - 4, { t: T * (on ? 1.8 : 1), n: on ? 6 : 3, size: 0.6, id: Math.round(z.ph * 10) });
     }
@@ -412,6 +412,8 @@ const DRAW = {
     }
     if (this.wearCv) { if (RVB.visImg) RVB.visImg(ctx, this.wearCv, AR.x, AR.y, AR.w, AR.h); else ctx.drawImage(this.wearCv, AR.x, AR.y, AR.w, AR.h); }   // (only the part in view: render time)
     // (2026-12-08) the lava, lying on the ground under whatever stands in it, and the ice's glint (drawLava, drawIceGlint)
+    // (2026-12-12) the map's spills, on the ground, before the lava so the river covers where a lava spill leaves its banks
+    if (this.drawSpills) this.drawSpills(ctx);
     { const LV = this.lavaFx(); if (LV) this.drawLava(ctx, LV); }
     this.drawIceGlint(ctx);
     // (2026-12-07, UPGRADES T102, looks only) chevrons flow along every path in the first seconds, so the route reads at a glance
@@ -1370,6 +1372,7 @@ const DRAW = {
     // the sudden-death lava creeping down from the top (2026-12-08: lava.js's smoke, embers and glow over the troops: drawLavaTop;
     // the lava itself lies on the ground, drawLava)
     if (RVB.LAVA) this.drawLavaTop(ctx, this.lavaFx());
+    if (this.drawSpillsTop) this.drawSpillsTop(ctx);   // (2026-12-12: what the spills give off: smoke, flames, sparks, spores, cloud)
     else if (this.lavaY && this.lavaY > AR.y) {
       const h = this.lavaY - AR.y, lg = ctx.createLinearGradient(0, AR.y, 0, this.lavaY);
       lg.addColorStop(0, 'rgba(160,30,8,0.85)'); lg.addColorStop(0.85, 'rgba(255,107,26,0.8)'); lg.addColorStop(1, 'rgba(255,200,80,0.9)');

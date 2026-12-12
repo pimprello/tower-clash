@@ -23,6 +23,7 @@
   },
   "video": {
     "groundLift": { "on": true, "target": 64, "max": 0.4 },
+    "spill": { "on": true, "n": 2, "long": 8 },
     "backdrop": {"on": true, "brand": 0.62, "lights": 16},
     "scale": 2,
     "fightSeconds": 60,

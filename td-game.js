@@ -8,5 +8,6 @@ require('./td-worlds.js');
 require('./td-weird.js');
 require('./td-more.js');
 try { require('./td-draw.js'); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
+require('./td-spill.js');   // (2026-12-12: the maps' spills; looks only)
 require('./td-picks.js');   // (rules.picks, 2026-11-16: after the drawing, which it hooks into)
 module.exports = require('./td.js');
