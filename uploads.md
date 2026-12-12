@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-12 17:33 | The Last 10 Seconds Are INSANE 🤯 | Survived! | https://youtube.com/shorts/1uzO1bSBjVM |
 | 2026-12-12 13:41 | A Rare Golden Star Eater Appeared... 😱 | Survived! | https://youtube.com/shorts/uPy80T0rpF0 |
 | 2026-12-11 21:29 | Don't Blink At The End 😳 | Survived! | https://youtube.com/shorts/3F7FQRPZZC8 |
 | 2026-12-11 17:29 | They Did NOT Expect The Siege Golem 😬 | Fallen! | https://youtube.com/shorts/oKsBXGpYcbw |
