@@ -25,6 +25,7 @@ const RVB = require('./engine.js');
 const Music = require('./music.js');
 RVB.makeCanvas = (w, h) => createCanvas(w, h);
 const D = require('./td-data.js');
+const SEO = require('./seo.js');   // (2026-12-12: titles, descriptions, tags and hashtags to what gets videos found and clicked)
 const rules = JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8'));
 // (2026-11-29) the channel's own colour round the battlefield, like its profile picture and banner (rules.brand; engine.js background)
 RVB.BRAND = rules.brand && rules.brand.on !== false && process.env.BRAND !== '0' ? rules.brand : null;
@@ -683,6 +684,18 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   cands.push(['predict', `Survive Or Fall? Comment Before The End 👇`]);
   if (fell >= 3) cands.push(['povlast', `POV: You're The Last Tower Standing 😰`]);
   if (golden || game.waveN >= 7) cands.push(['nonstop', `The Waves Don't Stop Coming... 😵`]);
+  // (2026-12-12, Rellz: "make ... titles ... clickbait", seo.js) more hooks in the shape of this channel's best (a question to
+  // the viewer, a POV, "everything went wrong": 94 to 153 views), each still true and never the result
+  cands.push(['predict2', `Bet You Can't Predict This Ending 🤔`]);
+  cands.push(['guess', `Can YOU Guess How This Ends? 🤔`]);
+  cands.push(['survive', `Would YOUR Base Survive This? 😳`]);
+  cands.push(['wouldwin', `${bossShort} vs The Base: Who Would Win? 🤔`]);
+  cands.push(['wrong2', `Everything Was Fine... Until ${bossShort} Showed Up 😰`]);
+  cands.push(['pov2', `POV: ${bossName} Is Coming For Your Base 😰`]);
+  cands.push(['rate', `Rate This Base From 1 To 10 🏰`]);
+  // (2026-12-12) a title posted in the last 60 videos is never used again while another is left: the second time out, the same
+  // words did far worse ("Can YOU Predict This Ending?" 153 views, then 4; "Everything Went Wrong At Once..." 94, then 36)
+  { const usedT = new Set(pastVideos.slice(-60).map(v => v.title)); const keep = cands.filter(c => !usedT.has(c[1]) && c[1].length <= 62); if (keep.length) cands.splice(0, cands.length, ...keep); }
   const fresh = cands.filter(c => !recent.has(c[0]));
   // (2026-12-12, retention) titles that pulled more views get picked more often (stats/views.json, kept by stats.js): each kind's
   // average, pulled towards the channel's average by two imaginary videos so one lucky video doesn't take over, as a weight
@@ -703,29 +716,23 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   const { WORLDS: WDS, NATIVES: NAT } = require('./td-worlds.js'), WLD = WDS[map];
   const towerNames = [...new Set(game.towers.map(t => t.kind))].map(k => tc(D.TOWERS[k].name));
   const related = pastVideos.slice(-24).filter(v => v.id && /^[\w-]{6,}$/.test(v.id)).pop();
-  const description = [
-    ...(golden ? ['⭐ RARE GOLDEN BOSS APPEARED', ''] : []),
-    `💬 Will the base survive? Drop your prediction in the comments BEFORE the battle ends!`,
-    '',
-    `${band} send ${waves} waves — including ${golden ? `a rare golden ` : ''}${bossName.replace(/^The /, '')} — crashing into ${baseName.toLowerCase().startsWith('the') ? baseName.replace(/^The/, 'the') : baseName}, defended by ${order.replace(/^The/, 'the')}. Can the towers hold?`,
-    '',
-    `A ${Math.round(DUR)}-second tower defense simulation on ${D.TD_MAPS[map].name} (${tc(D.LAYOUTS[layout].name)} layout). Defenders earn gold per kill and spend it on new towers, tier-5 upgrades, spells, merchant summons and traps — plus a sky crystal that drops free gold. Attackers field a war shaman and a ${golden ? 'rare golden ' : ''}boss.${WLD ? ` ${D.TD_MAPS[map].name}'s native troops (${WLD.natives.map(k => tc(NAT[k].name) + 's').join(' and ')}) fight harder on home ground.` : ''}${M && M.line ? ' ' + M.line : ''} All outcomes from the game's rules and chance — no real footage, warbands are made up.`,
-    '',
-    `🗼 Towers: ${towerNames.join(' · ')}`,
-    '',
-    `🔔 New battle every day on Army Clash · Tower Clash · Territory Clash — subscribe and hit the bell!`,
-    '',
-    `#shorts #towerdefense #towerclash #strategygame #epicbattle #${bossName.replace(/^The /, '').toLowerCase().replace(/ /g, '')} #willthebasesurvive #simulation #clashuniverse`,
-  ].join('\n');
-  const tags = [...new Set([
-    'tower defense', 'tower defence', 'tower defense game', 'will the base survive', 'tower clash', 'battle simulation',
-    'strategy game', 'td game', 'base defense', 'castle defense', 'defend the base', 'tower battle', 'wave defense',
-    'epic tower defense', 'best tower defense', 'tower defense shorts', 'shorts', 'viral shorts', 'clash game', 'clash universe',
-    bossName.replace(/^The /, '').toLowerCase(), golden ? 'golden boss' : 'boss battle', 'boss fight',
+  // (2026-12-12, seo.js) the hook line first, with the words people search for, then the question, the siege in a few lines,
+  // why subscribe, and 5 hashtags at the end (research: 3-5)
+  const description = SEO.short({
+    hook: `${golden ? '⭐ RARE GOLDEN BOSS! ' : ''}${bossName.replace(/^The /, '')} vs ${baseName.replace(/^The /, 'the ')}: will the base survive? A ${Math.round(DUR)}-second tower defense battle 🏰`,
+    ask: `💬 Will the base survive? Drop your prediction in the comments BEFORE the battle ends!`,
+    lines: [`${band} send ${waves} waves — including ${golden ? `a rare golden ` : ''}${bossName.replace(/^The /, '')} — crashing into ${baseName.toLowerCase().startsWith('the') ? baseName.replace(/^The/, 'the') : baseName}, defended by ${order.replace(/^The/, 'the')}. Can the towers hold?`, '', `A ${Math.round(DUR)}-second tower defense simulation on ${D.TD_MAPS[map].name} (${tc(D.LAYOUTS[layout].name)} layout). Defenders earn gold per kill and spend it on new towers, tier-5 upgrades, spells, merchant summons and traps — plus a sky crystal that drops free gold. Attackers field a war shaman and a ${golden ? 'rare golden ' : ''}boss.${WLD ? ` ${D.TD_MAPS[map].name}'s native troops (${WLD.natives.map(k => tc(NAT[k].name) + 's').join(' and ')}) fight harder on home ground.` : ''}${M && M.line ? ' ' + M.line : ''} All outcomes from the game's rules and chance — no real footage, warbands are made up.`, '', `🗼 Towers: ${towerNames.join(' · ')}`],
+    cta: SEO.CTA,
+    tagsLine: SEO.hashtags(['shorts', 'towerdefense', 'towerclash', 'willthebasesurvive', golden ? 'goldenboss' : 'bossfight']),
+  });
+  const tags = SEO.tags([
+    `${bossName.replace(/^The /, '').toLowerCase()} vs base`, SEO.SEARCH.tower,
+    'tower clash', 'battle simulation', 'td game', 'castle defense', 'defend the base', 'tower battle', 'wave defense', 'epic tower defense', 'tower defense shorts',
+    bossName.replace(/^The /, '').toLowerCase(), golden ? 'golden boss' : 'boss battle',
     ...towerNames.map(n => n.toLowerCase()), D.TD_MAPS[map].name.toLowerCase(),
     mode !== 'classic' ? M.name.toLowerCase() : 'classic tower defense',
-    'tier 5 towers', 'tower upgrades', 'tower defense strategy',
-  ])];
+    'tier 5 towers', 'tower upgrades', 'tower defense strategy', 'clash universe',
+  ]);
 
   const meta = {
     // (2026-11-29) for the long-form video's landscape layout (long.js): when the siege itself starts and when the outro begins
@@ -744,7 +751,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   // (2026-12-02) the Easter eggs: the description lists the ones that were really on screen and asks for the times they were
   // spotted (rewatch bait); the long battle's line goes to long.js (meta.eggLine)
   const eggLine = EGG ? EGG.line(LONG1) : '';
-  { const more = [LONG1 ? '' : eggLine, FUN && FUN.on && FUN.guest ? FUN.guestLine() : ''].filter(Boolean).join('\n'); if (more) meta.description = `${meta.description}\n\n${more}`.slice(0, 4900); }
+  { const more = [LONG1 ? '' : eggLine, FUN && FUN.on && FUN.guest ? FUN.guestLine() : ''].filter(Boolean).join('\n'); if (more) meta.description = (meta.description.includes(SEO.CTA) ? meta.description.replace(SEO.CTA, `${more}\n\n${SEO.CTA}`) : `${meta.description}\n\n${more}`).slice(0, 4900); }
   if (FUN && FUN.on) meta.fun = FUN.meta();
   if (EGG) { meta.eggs = EGG.meta(); if (eggLine) meta.eggLine = eggLine; }
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta, null, 2));
