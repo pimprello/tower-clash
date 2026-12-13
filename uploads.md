@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-13 17:37 | Everything Was Fine... Until Magma Colossus Showed Up 😰 | Fallen! | https://youtube.com/shorts/FjEB6uRFk2Q |
 | 2026-12-13 13:36 | Can YOU Guess How This Ends? 🤔 | Survived! | https://youtube.com/shorts/h_bqJi0YqKs |
 | 2026-12-12 21:26 | They Brought The Dread Knight To A Tower Fight 💀 | Survived! | https://youtube.com/shorts/y7pLqMmeI5M |
 | 2026-12-12 17:33 | The Last 10 Seconds Are INSANE 🤯 | Survived! | https://youtube.com/shorts/1uzO1bSBjVM |
