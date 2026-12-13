@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-13 21:29 | Would YOUR Base Survive This? 😳 | Survived! | https://youtube.com/shorts/_FaklKLMjf8 |
 | 2026-12-13 17:37 | Everything Was Fine... Until Magma Colossus Showed Up 😰 | Fallen! | https://youtube.com/shorts/FjEB6uRFk2Q |
 | 2026-12-13 13:36 | Can YOU Guess How This Ends? 🤔 | Survived! | https://youtube.com/shorts/h_bqJi0YqKs |
 | 2026-12-12 21:26 | They Brought The Dread Knight To A Tower Fight 💀 | Survived! | https://youtube.com/shorts/y7pLqMmeI5M |
