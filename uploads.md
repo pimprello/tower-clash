@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-14 17:46 | World Furnace Is Pure CHAOS 😵 | Survived! | https://youtube.com/shorts/xQLnpOL6Fu4 |
 | 2026-12-14 13:31 | Rate This Base From 1 To 10 🏰 | Fallen! | https://youtube.com/shorts/XIqi7LV7EAk |
 | 2026-12-13 21:29 | Would YOUR Base Survive This? 😳 | Survived! | https://youtube.com/shorts/_FaklKLMjf8 |
 | 2026-12-13 17:37 | Everything Was Fine... Until Magma Colossus Showed Up 😰 | Fallen! | https://youtube.com/shorts/FjEB6uRFk2Q |
