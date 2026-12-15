@@ -1,34 +1,34 @@
 # View stats
 
-Updated 2026-12-14 13:35 UTC. 43 videos, 39 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-12-15 13:39 UTC. 46 videos, 43 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 1589. Median views per video: 31.
+Total views: 1619. Median views per video: 28.
 
 ### By upload hour (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 13:00 | 13 | 41 | 42 |
-| 17:00 | 13 | 39 | 43 |
-| 21:00 | 12 | 28 | 39 |
+| 13:00 | 15 | 31 | 38 |
+| 17:00 | 14 | 39 | 40 |
+| 21:00 | 13 | 28 | 36 |
 
 ### By weekday (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| Mon | 6 | 81 | 63 |
 | Fri | 6 | 56 | 43 |
 | Tue | 6 | 54 | 41 |
 | Thu | 5 | 42 | 37 |
-| Sun | 4 | 41 | 41 |
-| Sat | 6 | 28 | 33 |
+| Sun | 7 | 31 | 26 |
+| Sat | 6 | 30 | 34 |
 | Wed | 6 | 22 | 26 |
+| Mon | 7 | 13 | 55 |
 
 ### By video length
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 61-75 s | 38 | 31 | 40 |
+| 61-75 s | 41 | 28 | 38 |
 
 ### Posts per day
 
@@ -46,43 +46,47 @@ Total views: 1589. Median views per video: 31.
 | 2026-12-08 | 3 | 12 | 36 |
 | 2026-12-09 | 3 | 14 | 38 |
 | 2026-12-10 | 3 | 42 | 100 |
-| 2026-12-11 | 3 | 20 | 60 |
-| 2026-12-12 | 3 | 20 | 65 |
+| 2026-12-11 | 3 | 19 | 59 |
+| 2026-12-12 | 3 | 21 | 71 |
+| 2026-12-13 | 3 | 6 | 16 |
+| 2026-12-14 | 1 | 10 | 10 |
 
 ### By layout
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| three | 6 | 52 | 39 |
-| twin | 5 | 43 | 41 |
+| twin | 6 | 43 | 35 |
+| bridge | 6 | 41 | 33 |
 | cross | 6 | 41 | 41 |
-| bridge | 5 | 41 | 38 |
-| snake | 5 | 39 | 38 |
-| split | 6 | 28 | 38 |
+| snake | 6 | 39 | 32 |
+| split | 6 | 30 | 39 |
+| three | 7 | 24 | 35 |
 | spiral | 6 | 22 | 47 |
 
 ### By map
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| frozen | 3 | 31 | 26 |
+| swamp | 3 | 13 | 35 |
 
 ### By mode
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
 | lava | 4 | 54 | 40 |
-| swarm | 4 | 41 | 35 |
+| swarm | 5 | 41 | 29 |
 | siege | 4 | 31 | 56 |
-| classic | 16 | 28 | 40 |
+| classic | 18 | 24 | 37 |
 | laststand | 3 | 24 | 33 |
-| escort | 5 | 22 | 39 |
+| escort | 5 | 22 | 40 |
 
 ### Result
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| FALLEN! | 15 | 41 | 45 |
-| SURVIVED! | 24 | 28 | 38 |
+| FALLEN! | 17 | 39 | 40 |
+| SURVIVED! | 26 | 24 | 36 |
 
 ### By boss
 
@@ -90,62 +94,63 @@ Total views: 1589. Median views per video: 31.
 | --- | --- | --- | --- |
 | spiderqueen | 4 | 61 | 54 |
 | bonecolossus | 4 | 42 | 34 |
-| magmacolossus | 3 | 41 | 38 |
-| deathknight | 3 | 28 | 33 |
-| ironhorn | 6 | 28 | 52 |
-| siegegolem | 3 | 24 | 46 |
+| magmacolossus | 4 | 41 | 29 |
+| deathknight | 3 | 30 | 33 |
+| siegegolem | 4 | 24 | 37 |
+| ironhorn | 7 | 24 | 46 |
+| stareater | 3 | 21 | 28 |
 | acidwyrm | 5 | 20 | 30 |
-| stareater | 3 | 17 | 27 |
+| mammoth | 3 | 7 | 22 |
 
 ### By attackers
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| THE SKY RAIDERS | 4 | 54 | 37 |
-| THE TITAN MARCH | 5 | 52 | 36 |
+| THE SKY RAIDERS | 4 | 54 | 38 |
+| THE TITAN MARCH | 6 | 52 | 31 |
 | THE BONE TIDE | 6 | 42 | 37 |
+| THE HORDE | 6 | 41 | 35 |
 | THE WITCH COVEN | 6 | 41 | 37 |
-| THE HORDE | 5 | 41 | 41 |
-| THE SAPPER GANG | 5 | 31 | 47 |
+| THE SAPPER GANG | 6 | 31 | 41 |
+| THE WILD HUNT | 6 | 24 | 40 |
 | THE IRON LEGION | 3 | 24 | 44 |
-| THE WILD HUNT | 5 | 24 | 47 |
 
 ### By defenders
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| COSMIC WONDERS | 3 | 76 | 62 |
+| COSMIC WONDERS | 4 | 76 | 49 |
 | SIEGE ENGINES | 4 | 62 | 53 |
-| IRON AND THUNDER | 3 | 56 | 74 |
+| IRON AND THUNDER | 4 | 56 | 57 |
 | WITCHCRAFT | 3 | 54 | 52 |
-| FIRE AND ACID | 3 | 52 | 40 |
+| FIRE AND ACID | 4 | 52 | 32 |
 | FROST AND STORM | 3 | 43 | 34 |
-| ARCHERS AND CANNONS | 4 | 41 | 31 |
-| THE DRAGON KEEP | 3 | 41 | 50 |
+| THE DRAGON KEEP | 4 | 41 | 40 |
+| ARCHERS AND CANNONS | 4 | 41 | 32 |
 | THE STRANGE ONES | 3 | 24 | 20 |
 | DARK ARTS | 3 | 20 | 24 |
-| WEIRD SCIENCE | 3 | 20 | 18 |
+| WEIRD SCIENCE | 3 | 19 | 18 |
 
 ### By colour pair
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
 | AMBER vs INDIGO | 4 | 76 | 48 |
-| MAGENTA vs MINT | 4 | 65 | 60 |
-| GREEN vs PURPLE | 3 | 61 | 61 |
+| GREEN vs PURPLE | 4 | 61 | 47 |
 | LIME vs PURPLE | 4 | 60 | 40 |
-| CYAN vs ROSE | 4 | 54 | 36 |
-| NAVY vs YELLOW | 4 | 41 | 28 |
-| RED vs TEAL | 5 | 28 | 26 |
+| CYAN vs ROSE | 4 | 54 | 35 |
+| MAGENTA vs MINT | 5 | 51 | 50 |
+| NAVY vs YELLOW | 4 | 41 | 29 |
+| RED vs TEAL | 5 | 30 | 26 |
 | CORAL vs GREEN | 5 | 28 | 31 |
-| BLUE vs ORANGE | 3 | 24 | 30 |
-| CRIMSON vs SKY | 3 | 13 | 58 |
+| BLUE vs ORANGE | 4 | 24 | 25 |
+| CRIMSON vs SKY | 4 | 13 | 45 |
 
 ### By title kind
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| rare | 4 | 51 | 37 |
+| rare | 4 | 51 | 38 |
 
 ### Top 10 videos
 
