@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-15 21:34 | POV: The Glacier Behemoth Is Coming For Your Base 😰 | Fallen! | https://youtube.com/shorts/_wvs7GeCxmU |
 | 2026-12-15 17:26 | Bone Colossus vs The Base: Who Would Win? 🤔 | Fallen! | https://youtube.com/shorts/RnpClSLb414 |
 | 2026-12-15 13:35 | Only 1 In 10 Battles Gets A GOLDEN Acid Leviathan 😱 | Survived! | https://youtube.com/shorts/-OoSHC4CBoc |
 | 2026-12-14 21:33 | Can ANYTHING Stop The Star Eater? 😨 | Survived! | https://youtube.com/shorts/mJpCiB_4U9A |
