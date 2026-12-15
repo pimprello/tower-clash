@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-15 13:35 | Only 1 In 10 Battles Gets A GOLDEN Acid Leviathan 😱 | Survived! | https://youtube.com/shorts/-OoSHC4CBoc |
 | 2026-12-14 21:33 | Can ANYTHING Stop The Star Eater? 😨 | Survived! | https://youtube.com/shorts/mJpCiB_4U9A |
 | 2026-12-14 17:46 | World Furnace Is Pure CHAOS 😵 | Survived! | https://youtube.com/shorts/xQLnpOL6Fu4 |
 | 2026-12-14 13:31 | Rate This Base From 1 To 10 🏰 | Fallen! | https://youtube.com/shorts/XIqi7LV7EAk |
