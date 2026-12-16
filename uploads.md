@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-16 17:34 | Hydra vs The Strongest Base Yet 🏰 | Survived! | https://youtube.com/shorts/UT1Gl9DGpEE |
 | 2026-12-16 13:24 | This Tower Turns Troops Into CHICKENS 🐔 | Survived! | https://youtube.com/shorts/8a5PV63Vn0w |
 | 2026-12-15 21:34 | POV: The Glacier Behemoth Is Coming For Your Base 😰 | Fallen! | https://youtube.com/shorts/_wvs7GeCxmU |
 | 2026-12-15 17:26 | Bone Colossus vs The Base: Who Would Win? 🤔 | Fallen! | https://youtube.com/shorts/RnpClSLb414 |
