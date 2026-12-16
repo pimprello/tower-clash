@@ -1,5 +1,312 @@
 [
  {
+  "id": "8a5PV63Vn0w",
+  "date": "2026-12-16 13:24",
+  "title": "This Tower Turns Troops Into CHICKENS 🐔",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Ironhorn vs Keepers of the Last Light",
+  "colors": [
+   "#FFB0BA",
+   "#A6EFE6"
+  ],
+  "result": "The base survives",
+  "seed": 488501650,
+  "slot": 120,
+  "seconds": 68.12,
+  "titleKind": "chickens",
+  "layout": "twin",
+  "map": "sweets",
+  "mode": "classic",
+  "teams": [
+   "TEAL",
+   "RED"
+  ],
+  "defense": "THE STRANGE ONES",
+  "attack": "THE HORDE",
+  "order": "KEEPERS OF THE LAST LIGHT",
+  "warband": "GRAVEROT LEGION",
+  "boss": "ironhorn",
+  "power": 1.548,
+  "winner": "SURVIVED!",
+  "winTeam": 0,
+  "detail": "THE BASE HOLDS AT 19% · 12 TOWERS STANDING",
+  "cliffhanger": true,
+  "fight": 51.3,
+  "episode": 121,
+  "finale": 64.1,
+  "built": 7,
+  "upgrades": 9,
+  "fell": 0,
+  "lowBase": 66,
+  "spells": [
+   "stormtotem",
+   "meteor",
+   "breath",
+   "pkchain"
+  ],
+  "related": "_wvs7GeCxmU",
+  "fun": {
+   "captions": [
+    "13.4s OOF",
+    "24.2s RAMPAGE",
+    "36.7s CRITICAL HIT",
+    "49.4s ON FIRE"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "21.5s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "31.9s STILL SURE ABOUT YOUR PICK?",
+    "40.7s HOW MANY EGGS DID YOU FIND?",
+    "55.9s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     626,
+     738
+    ],
+    "seen": 42.8,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "gnome",
+    "at": [
+     212,
+     952
+    ],
+    "seen": 28.5,
+    "first": 5.8
+   },
+   {
+    "kind": "cat",
+    "at": [
+     308,
+     1174
+    ],
+    "seen": 35.1,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a garden gnome and a sleeping cat. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 69,
+  "published": "2026-12-16T13:24:59Z"
+ },
+ {
+  "id": "_wvs7GeCxmU",
+  "date": "2026-12-15 21:34",
+  "title": "POV: The Glacier Behemoth Is Coming For Your Base 😰",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Glacier Behemoth vs The Glass Citadel",
+  "colors": [
+   "#FFC7BE",
+   "#B4F2C4"
+  ],
+  "result": "The base falls",
+  "seed": 3123371302,
+  "slot": 119,
+  "seconds": 62,
+  "titleKind": "pov2",
+  "layout": "snake",
+  "map": "moon",
+  "mode": "classic",
+  "teams": [
+   "GREEN",
+   "CORAL"
+  ],
+  "defense": "WITCHCRAFT",
+  "attack": "THE TITAN MARCH",
+  "order": "THE GLASS CITADEL",
+  "warband": "THE HOWLING DUNE",
+  "boss": "glaciergiant",
+  "power": 0.787,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE HOWLING DUNE BREAKS THE REACTOR",
+  "cliffhanger": true,
+  "fight": 47.5,
+  "episode": 120,
+  "finale": 59.4,
+  "built": 8,
+  "upgrades": 5,
+  "fell": 0,
+  "lowBase": 100,
+  "spells": [
+   "beartrap",
+   "meteor",
+   "stormtotem"
+  ],
+  "related": "RnpClSLb414",
+  "fun": {
+   "guest": "23.8s army",
+   "captions": [
+    "15.4s SIT DOWN",
+    "31.2s THAT HAD TO HURT",
+    "49.8s BETRAYAL ARC"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "20.3s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "23.3s GUEST STAR: ARMY CLASH'S ANNOUNCER",
+    "30.0s STILL SURE ABOUT YOUR PICK?",
+    "38.1s HOW MANY EGGS DID YOU FIND?",
+    "50.3s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     673,
+     591
+    ],
+    "seen": 28.9,
+    "first": 5.8,
+    "wake": 13.8
+   },
+   {
+    "kind": "campfire",
+    "at": [
+     200,
+     1198
+    ],
+    "seen": 18.4,
+    "first": 5.8
+   },
+   {
+    "kind": "ufo",
+    "at": [
+     422,
+     572
+    ],
+    "seen": 30.2,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a campfire with a toasting marshmallow and a crashed UFO. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 6,
+  "likes": 0,
+  "comments": 0,
+  "secs": 63,
+  "published": "2026-12-15T21:36:01Z"
+ },
+ {
+  "id": "RnpClSLb414",
+  "date": "2026-12-15 17:26",
+  "title": "Bone Colossus vs The Base: Who Would Win? 🤔",
+  "land": {
+   "intro": 5.8,
+   "outro": null,
+   "hud": false
+  },
+  "matchup": "The Bone Colossus vs Order of the White Stag",
+  "colors": [
+   "#FFF0B3",
+   "#B9C5F5"
+  ],
+  "result": "The base falls",
+  "seed": 2014410214,
+  "slot": 118,
+  "seconds": 69.13,
+  "titleKind": "wouldwin",
+  "layout": "bridge",
+  "map": "dunes",
+  "mode": "classic",
+  "teams": [
+   "NAVY",
+   "YELLOW"
+  ],
+  "defense": "FIRE AND ACID",
+  "attack": "THE BONE TIDE",
+  "order": "ORDER OF THE WHITE STAG",
+  "warband": "THE BLACK BOAR BAND",
+  "boss": "bonecolossus",
+  "power": 2.171,
+  "winner": "FALLEN!",
+  "winTeam": 1,
+  "detail": "THE BLACK BOAR BAND BREAKS THE TEMPLE",
+  "cliffhanger": true,
+  "fight": 52.1,
+  "episode": 119,
+  "finale": 65.1,
+  "built": 8,
+  "upgrades": 10,
+  "fell": 0,
+  "lowBase": 87,
+  "spells": [
+   "meteor",
+   "acid",
+   "rage"
+  ],
+  "related": "-OoSHC4CBoc",
+  "fun": {
+   "captions": [
+    "13.1s NO CHILL",
+    "24.4s COMBO TIME",
+    "40.9s SIT DOWN",
+    "53.8s CRITICAL HIT"
+   ],
+   "prompts": [
+    "7.0s SPOT THE HIDDEN EASTER EGGS",
+    "21.7s LIKE IF YOU'RE ENJOYING THE BATTLE",
+    "32.4s STILL SURE ABOUT YOUR PICK?",
+    "41.2s HOW MANY EGGS DID YOU FIND?",
+    "57.0s LAST CHANCE TO LOCK IN YOUR PICK"
+   ]
+  },
+  "eggs": [
+   {
+    "kind": "duck",
+    "at": [
+     204,
+     687
+    ],
+    "seen": 6,
+    "first": 5.8
+   },
+   {
+    "kind": "campfire",
+    "at": [
+     279,
+     1217
+    ],
+    "seen": 11.1,
+    "first": 5.8
+   },
+   {
+    "kind": "bottle",
+    "at": [
+     554,
+     633
+    ],
+    "seen": 43.8,
+    "first": 5.8
+   }
+  ],
+  "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a campfire with a toasting marshmallow and a message in a bottle. Found them all? Comment the times you spotted them!",
+  "thumb": "set",
+  "views": 5,
+  "likes": 0,
+  "comments": 0,
+  "secs": 70,
+  "published": "2026-12-15T17:27:15Z"
+ },
+ {
   "id": "-OoSHC4CBoc",
   "date": "2026-12-15 13:35",
   "title": "Only 1 In 10 Battles Gets A GOLDEN Acid Leviathan 😱",
@@ -101,7 +408,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a sleeping cat and a garden gnome. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 0,
+  "views": 31,
   "likes": 0,
   "comments": 0,
   "secs": 70,
@@ -202,7 +509,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a little snowman and buried treasure. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 5,
+  "views": 12,
   "likes": 0,
   "comments": 0,
   "secs": 70,
@@ -304,7 +611,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, buried treasure and a mole popping out of its molehill. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 6,
+  "views": 11,
   "likes": 1,
   "comments": 0,
   "secs": 82,
@@ -408,7 +715,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a garden gnome and a fairy ring. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 10,
+  "views": 17,
   "likes": 0,
   "comments": 0,
   "secs": 65,
@@ -507,7 +814,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a little snowman and a sleeping cat. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 6,
+  "views": 7,
   "likes": 0,
   "comments": 0,
   "secs": 58,
@@ -811,7 +1118,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a RARE rainbow duck, a little snowman and a message in a bottle. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 30,
+  "views": 28,
   "likes": 0,
   "comments": 0,
   "secs": 70,
@@ -1120,7 +1427,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a fox peeking out of a bush and a little snowman. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 24,
+  "views": 23,
   "likes": 1,
   "comments": 0,
   "secs": 63,
@@ -1222,7 +1529,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a friendly ghost and a fairy ring. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 19,
+  "views": 18,
   "likes": 0,
   "comments": 0,
   "secs": 63,
@@ -1942,7 +2249,7 @@
   ],
   "eggLine": "🥚 3 Easter eggs are hidden on this map: a golden duck, a picnic and a friendly ghost. Found them all? Comment the times you spotted them!",
   "thumb": "set",
-  "views": 14,
+  "views": 16,
   "likes": 0,
   "comments": 0,
   "secs": 65,
@@ -3761,7 +4068,7 @@
    ]
   },
   "thumb": "set",
-  "views": 60,
+  "views": 61,
   "likes": 0,
   "comments": 0,
   "secs": 63,
