@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-17 21:30 | Acid Leviathan Found The Weak Spot... 👀 | Survived! | https://youtube.com/shorts/9LQOFhNZLyQ |
 | 2026-12-17 17:41 | This Tower Sends Them Back In Time ⏪ | Survived! | https://youtube.com/shorts/YSLJ6ULramE |
 | 2026-12-17 13:31 | The Stormbreakers Attack The Keep... Who Wins? ⚔️ | Fallen! | https://youtube.com/shorts/Cww5h3h44Rk |
 | 2026-12-16 21:25 | Spider Queen Is UNSTOPPABLE?! 🔥 | Survived! | https://youtube.com/shorts/JxSVK2Q2j2E |
