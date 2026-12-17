@@ -305,7 +305,7 @@ async function main() {
   // ----- (long-form, LONG_ONE=1) the broadcast (broadcast.js): the acts come from the headless copy's waves (each act starts with
   // its first wave), the battle's length from its ending; every frame the live state is read from the game (looks only) -----
   let BC = null, bcState = null, BC_T = FIGHT, bcPhases = [], bcResultAt = null, bcPeakVt = null, bcThumbSc = -1, bcThumbVt = null, NRV = null;
-  const TSQ = 1.25;   // (the film: the bosses' lines are captions in speech marks, so they get the sped-up voice too)
+  const TSQ = 1.6;   // (the film: the bosses' lines are captions in speech marks, so they get the sped-up voice too)
   const bcChapters = [], bcSeen = new Set();
   if (LONG1 && fullGame) {
     const g2 = fullGame, acts = LACTS;
