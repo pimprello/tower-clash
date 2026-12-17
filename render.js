@@ -488,8 +488,8 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
         { col: E.TEAMS[ATK], name: golden ? (/^THE /.test(IS.bossName) ? IS.bossName.replace(/^THE /, 'THE GOLDEN ') : 'GOLDEN ' + IS.bossName) : IS.bossName, sub: game.atkBand[0], count: `${IS.waves} WAVES`, portrait: pic(IS.g, IS.bossType, ATK) },
       ];
       RVB.RS = keepRS;
-      const fo = { W, H, RS, seed, dur: INTRO / FPS, title: null /* (the logo sat in the phone's notch area: Rellz 2026-11-21) */, tag: golden ? 'RARE GOLDEN BOSS' : '' /* (no episodes: Rellz 2026-11-21) */, tagSide: 1 /* (beside the boss, not the towers) */, question: game.hook, sides, bg: bg1, battle0: b0 };
-      FO.faceoffSounds(synth, INTRO / FPS, TOFF);
+      const fo = { W, H, RS, seed, dur: INTRO / FPS, title: null /* (the logo sat in the phone's notch area: Rellz 2026-11-21) */, tag: golden ? 'RARE GOLDEN BOSS' : '' /* (no episodes: Rellz 2026-11-21) */, tagSide: 1 /* (beside the boss, not the towers) */, question: game.hook, sides, bg: bg1, battle0: b0, style: (process.env.INTRO_STYLE || (rules.intro || {}).style || 'lightning') };
+      FO.faceoffSounds(synth, INTRO / FPS, TOFF, fo.style, sides.length);
       for (let j = 0; j < INTRO; j++) {
         FO.drawFaceoff(ctx, j / FPS, fo);
         if (j === 0 && muOn && MU.loop !== false && !firstCv) { firstCv = createCanvas(W * RS, H * RS); firstCv.getContext('2d').drawImage(canvas, 0, 0); }

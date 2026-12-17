@@ -54,7 +54,8 @@
   },
   "intro": {
     "on": true,
-    "seconds": 2.4
+    "seconds": 2.4,
+    "style": "tarot"
   },
   "rare": {
     "golden": 0.1,
