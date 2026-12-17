@@ -135,6 +135,7 @@ if ((rules.music || {}).human) Object.assign(MUSIC_MAP, { graveyard: ['ancient',
   moon: ['scifi', 'cosmic'], crystal: ['scifi', 'cosmic'], rainbow: ['modern', 'rainbow'], sweets: ['modern', 'candy'], clouds: ['epic', 'sky'], swamp: ['ancient', 'jungle'] });
 const PK = rules.picks && rules.picks.on && process.env.PICKS !== '0' ? rules.picks : null;
 const Commentary = require('./commentary.js');
+const Narrate = require('./narrate.js');
 const Titans = require('./titans.js');
 const mode = process.env.MODE || weighted(Object.assign({}, rules.modes || { classic: 1 }, PK && PK.modes ? PK.modes : {}));
 const defOrder = D.ORDERS[Math.floor(pick.next() * D.ORDERS.length)];
@@ -303,7 +304,8 @@ async function main() {
   if (director && finale) { director.fin = finale; game.finalePlan = finale; game.noLate = true; }
   // ----- (long-form, LONG_ONE=1) the broadcast (broadcast.js): the acts come from the headless copy's waves (each act starts with
   // its first wave), the battle's length from its ending; every frame the live state is read from the game (looks only) -----
-  let BC = null, bcState = null, BC_T = FIGHT, bcPhases = [], bcResultAt = null, bcPeakVt = null, bcThumbSc = -1, bcThumbVt = null;
+  let BC = null, bcState = null, BC_T = FIGHT, bcPhases = [], bcResultAt = null, bcPeakVt = null, bcThumbSc = -1, bcThumbVt = null, NRV = null;
+  const TSQ = 1.25;   // (the film: the bosses' lines are captions in speech marks, so they get the sped-up voice too)
   const bcChapters = [], bcSeen = new Set();
   if (LONG1 && fullGame) {
     const g2 = fullGame, acts = LACTS;
@@ -325,8 +327,10 @@ async function main() {
       // back after each frame), and the film's camera follows where the director would look: the densest knot of attackers
       let fcAt = -1, fcV = null;
       const focus = () => { if (game.phase !== 'fight' || !director || !director.front) return fcV; if (fcAt === game.t) return fcV; fcAt = game.t; try { const p = director.front(); fcV = { x: p.x, y: p.y + dy }; } catch (e) { fcV = null; } return fcV; };
+      // (narrate.js, 2026-12-17 evening) the captions spoken: sfx/speak.py makes each caption's own words as it comes up
+      NRV = (LG.voice || {}).on === false ? null : await Narrate.start({ game: 'tower', out: OUT });
       BC = require('./cinema.js').create({ game: 'tower-clash', src: { W, H, RS }, arena: [AR0.x + 2, AR0.y + dy + 2, AR0.w - 4, AR0.h - 4], phases: bcPhases, T: BC_T, sides: bcSides, focus,
-        noClip: () => !!game.wNow || !!game._camOut,
+        noClip: () => !!game.wNow || !!game._camOut, voice: NRV ? q => NRV.say(q) : null,
         title: { kicker: `A SIEGE IN ${require('./cinema.js').chapters(bcPhases.length)}`, big: `THE ${game.waveN}-WAVE SIEGE`, sub: `${game.defOrder[0]} AGAINST ${game.atkBand[0]}` },
         story: { open: [`AT DAWN, ${game.atkBand[0]} MARCH ON THE BASE`, `IT MUST HOLD THROUGH ${game.waveN} WAVES AND EVERY BOSS`], dusk: 'THE SUN IS SETTING ON THE SIEGE', night: 'NIGHT FALLS. THE ATTACKERS KEEP COMING' } });
     } else BC = require('./broadcast.js').create({ game: 'tower-clash', src: { W, H, RS }, arena: [AR0.x + 2, AR0.y + dy + 2, AR0.w - 4, AR0.h - 4], phases: bcPhases, T: BC_T, sides: bcSides });
@@ -452,7 +456,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     const T = game.fightT, u = game.bossU; if (!u || !Titans.has(u.type)) return;
     const cam = game.cam || { x: E.AR.x + E.AR.w / 2, y: E.AR.y + E.AR.h / 2, z: 1 }, hv = E.AR.w / 2 / (cam.z || 1) * 0.95;
     const seen = o => Math.abs(o.x - cam.x) < hv && Math.abs(o.y - cam.y) < hv;
-    const say = (who, m, at) => { if (tDone.has(who + m)) return; const r = TT.say(at, who, m, T, (game.bossAt0 || 0) * 997 + (u.uid || 0), LONGv || game.quietAt == null ? null : game.quietAt + 2.6); /* (quietAt + 2.6: the freeze itself) */ if (r) { tDone.add(who + m); console.log(`Titan: ${who} ${m} at ${T.toFixed(1)} s: ${r.text}`); talkList.push({ t: (i + 1) / FPS + IOFF, file: r.file, len: r.len, pan: (at.x - (E.AR.x + E.AR.w / 2)) / 700 }); } };
+    const say = (who, m, at) => { if (tDone.has(who + m)) return; if (CINE1 && BC && BC.quiet && !BC.quiet()) return; const r = TT.say(at, who, m, T, (game.bossAt0 || 0) * 997 + (u.uid || 0), LONGv || game.quietAt == null ? null : game.quietAt + 2.6); /* (quietAt + 2.6: the freeze itself) */ if (r) { tDone.add(who + m); console.log(`Titan: ${who} ${m} at ${T.toFixed(1)} s: ${r.text}`); talkList.push({ t: (i + 1) / FPS + IOFF, file: r.file, len: r.len, pan: (at.x - (E.AR.x + E.AR.w / 2)) / 700 }); if (CINE1 && BC && BC.heard) BC.heard(who, r.plain || r.text, r.len / TSQ, (i + 1) / FPS + IOFF); } };
     if (u.dead) { if (!tDone.has(u.type + 'fall') && !u._fallT) u._fallT = T; if (u._fallT && T - u._fallT < 0.6) say(u.type, 'fall', { x: u.x, y: u.y, r: u.r, dead: true }); return; }
     if (!seen(u) || T < (game.bossAt0 ?? 1e9) + 0.6) return;
     say(u.type, 'taunt', u);
@@ -607,8 +611,11 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     const BL = PK && PK.blend && PK.blend.on !== false ? PK.blend : null, vBus = BL ? { L: new Float32Array(synth.L.length), R: new Float32Array(synth.R.length) } : null, vDips = BL ? [] : null;
     if (PK && (PK.commentator !== false || PK.crowd !== false)) {
       const ORACLE = path.join(__dirname, 'sfx', 'oracle'), oracle = fs.existsSync(path.join(ORACLE, 'call-first-blood.wav'));
-      const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: IOFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5), ...(oracle ? { dir: ORACLE } : {}),
-        bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) / gain : 0, voice: (oracle ? (PK.oracleVoice ?? 0.62) : (PK.voice ?? 0.62)) / gain, max: LONG1 ? (LG.calls ?? 7) : (PK.maxCalls ?? 8), min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, talk: talkList, talkGain: TVR.gain ?? 1, stings: (FUN ? FUN.stings() : []).concat(EGG ? EGG.stings() : []), avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6 ,
+      // (the film, 2026-12-17 evening: its narrator speaks every caption, so the old commentator's lines stay out; the bosses' lines
+      // are mixed with the captions (narrate.js) and the stings and quacks that would land on a spoken line are dropped)
+      const stingList = (FUN ? FUN.stings() : []).concat(EGG ? EGG.stings() : []), filmLines = CINE1 && BC && BC.spoken ? BC.spoken().concat(talkList.map(x => ({ t: x.t, len: x.len / TSQ, file: x.file }))) : null;
+      const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: CINE1 ? [] : PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: IOFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5), ...(oracle ? { dir: ORACLE } : {}),
+        bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) / gain : 0, voice: (oracle ? (PK.oracleVoice ?? 0.62) : (PK.voice ?? 0.62)) / gain, max: LONG1 ? (LG.calls ?? 7) : (PK.maxCalls ?? 8), min: PK.minPrio ?? 0, hook: CINE1 ? null : PK.hookAt ?? null, talk: CINE1 ? [] : talkList, talkGain: TVR.gain ?? 1, stings: filmLines ? Narrate.clear(stingList, filmLines) : stingList, avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN && !CINE1 ? FUN.guest : null, gap: PK.callGap ?? 6 ,
         ...(BL ? { bus: vBus, fade: BL.fade || [0.06, 0.35], wet: BL.wet ?? 0.4, soft: BL.soft !== false, beat: mp && BL.onBeat !== false ? mp.beat : 0, dips: vDips } : {}) });
       if (FUN && FUN.guest && !said.some(x => / guest$/.test(x))) FUN.dropGuest();   // (2026-11-29: no line, no claim of a guest)
       console.log(`Commentator: ${said.length ? said.join(', ') : 'quiet'}; crowd ${PK.crowd !== false ? `on, ${pkCrowd.length} swells` : 'off'}`);
@@ -637,6 +644,12 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
       if (sp) { Ambience.heartbeat(mixed, SR, sp.from, sp.to, TN.db ?? -24); console.log(`Heartbeat: ${sp.from.toFixed(1)}-${sp.to.toFixed(1)} s`); }
     } catch (e) { console.log('Heartbeat skipped:', e.message); } } }
     { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const wet = game.pkWx === 'rain' || game.weather === 'rain', b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35, rain: wet, storm: wet || game.weather === 'bloodmoon' || game.weather === 'eclipse', night: game.mod === 'night' || !!game.pkDusk, nightFrom: game.mod === 'night' ? 0 : frames / SR * 0.62, ...(BC_MOMENTS.length ? { extras: ['crowd', 'murmur'], crowd: BC_MOMENTS.map(x => Math.max(0, x - 0.2)) } : {}) }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}${b.extras && b.extras.length ? ' + ' + b.extras.join(', ') : ''}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
+    // (narrate.js) the film's spoken captions, last: everything under each line dips, then the line; the sound captions' sounds
+    if (CINE1 && BC && BC.spoken) { try {
+      const film = BC.spoken().concat(talkList.map(x => ({ t: x.t, file: path.join(__dirname, 'sfx', x.file), len: x.len / TSQ, role: 'char', pan: x.pan, speed: TSQ, gain: (TVR.gain ?? 1) * 0.62 })));
+      const said = Narrate.mix(mixed, SR, film, { seed, duck: (LG.voice || {}).duck ?? -8 }); console.log(`Spoken captions: ${said.length} (${said.slice(0, 14).join(', ')}${said.length > 14 ? ' ...' : ''})`);
+    } catch (e) { console.log('Spoken captions skipped:', e.message); } }
+    if (NRV) NRV.stop();
     writeWav(wav, mixed.L, mixed.R, frames);
     // (2026-12-02, Rellz: "better audio quality and more professional") the finishing pass for the sound (master.js, the same in
     // all three games): a steady gain to -14 LUFS, peaks under -1.5 dBTP, AAC at 384 kb/s; the plain mix if it fails

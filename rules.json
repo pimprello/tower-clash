@@ -256,7 +256,7 @@
     "hour": 14,
     "battles": 7,
     "format": "one",
-    "one": { "style": "cinema", "scale": 2, "seconds": 480, "waves": 28, "acts": 4, "outroSeconds": 9, "calls": 7, "maxPower": 16 }
+    "one": { "style": "cinema", "scale": 2, "voice": { "on": true, "duck": -8 }, "seconds": 480, "waves": 28, "acts": 4, "outroSeconds": 9, "calls": 7, "maxPower": 16 }
   },
   "fun": {"on": true, "maxCaps": 4, "capGap": 7},
   "life": {"on": true, "density": 1},
