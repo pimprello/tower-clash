@@ -80,6 +80,9 @@ const E = RVB._, { DEF, ATK } = require('./td.js');
 // LONG=1 LONG_ONE=1: one long siege for the long-form video (rules.long.one: seconds, waves, acts), drawn as a 1920x1080 broadcast
 // (broadcast.js: the battlefield in the middle, the sides' live cards, the progress timeline, the story graph, the event log)
 const LONG1 = process.env.LONG === '1' && process.env.LONG_ONE === '1', LG = ((rules.long || {}).one) || {};
+// (2026-12-17, Rellz: "it shouldn't be a compilation ... 1 very long landscape video with a storyline and cinematic throughout")
+// the long as one film (cinema.js, rules.long.one.style 'cinema'; 'broadcast' = the old broadcast layout)
+const CINE1 = LONG1 && (process.env.LONG_STYLE || LG.style || 'cinema') === 'cinema';
 const OUTRO = LONG1 ? (LG.outroSeconds || 9) : (VID.outroSeconds || 3), FIGHT = LONG1 ? Number(process.env.LONG_SECS || LG.seconds || 480) : (VID.fightSeconds || 60);
 const LWAVES = Number(process.env.LONG_WAVES || LG.waves || 28), LACTS = Number(process.env.LONG_ACTS || LG.acts || 4);   // (LONG_WAVES, LONG_ACTS: tests)
 const SECS = process.env.SECS ? Number(process.env.SECS) : FIGHT + OUTRO;
@@ -316,8 +319,17 @@ async function main() {
     }
     bcPhases.forEach((p, i) => { p.t1 = i < bcPhases.length - 1 ? bcPhases[i + 1].t0 : BC_T; });
     const AR0 = E.AR, dy = E.UI_DY || 0;
-    BC = require('./broadcast.js').create({ game: 'tower-clash', src: { W, H, RS }, arena: [AR0.x + 2, AR0.y + dy + 2, AR0.w - 4, AR0.h - 4], phases: bcPhases, T: BC_T,
-      sides: [{ name: game.defOrder[0], short: 'DEFENDERS', col: E.TEAMS[DEF].c }, { name: game.atkBand[0], short: 'ATTACKERS', col: E.TEAMS[ATK].c }] });
+    const bcSides = [{ name: game.defOrder[0], short: 'DEFENDERS', col: E.TEAMS[DEF].c }, { name: game.atkBand[0], short: 'ATTACKERS', col: E.TEAMS[ATK].c }];
+    if (CINE1) {
+      // (cinema.js) the film's camera is the only camera: the vertical frame is drawn wide (the director keeps its own camera, put
+      // back after each frame), and the film's camera follows where the director would look: the densest knot of attackers
+      let fcAt = -1, fcV = null;
+      const focus = () => { if (game.phase !== 'fight' || !director || !director.front) return fcV; if (fcAt === game.t) return fcV; fcAt = game.t; try { const p = director.front(); fcV = { x: p.x, y: p.y + dy }; } catch (e) { fcV = null; } return fcV; };
+      BC = require('./cinema.js').create({ game: 'tower-clash', src: { W, H, RS }, arena: [AR0.x + 2, AR0.y + dy + 2, AR0.w - 4, AR0.h - 4], phases: bcPhases, T: BC_T, sides: bcSides, focus,
+        noClip: () => !!game.wNow || !!game._camOut,
+        title: { kicker: `A SIEGE IN ${require('./cinema.js').chapters(bcPhases.length)}`, big: `THE ${game.waveN}-WAVE SIEGE`, sub: `${game.defOrder[0]} AGAINST ${game.atkBand[0]}` },
+        story: { open: [`AT DAWN, ${game.atkBand[0]} MARCH ON THE BASE`, `IT MUST HOLD THROUGH ${game.waveN} WAVES AND EVERY BOSS`], dusk: 'THE SUN IS SETTING ON THE SIEGE', night: 'NIGHT FALLS. THE ATTACKERS KEEP COMING' } });
+    } else BC = require('./broadcast.js').create({ game: 'tower-clash', src: { W, H, RS }, arena: [AR0.x + 2, AR0.y + dy + 2, AR0.w - 4, AR0.h - 4], phases: bcPhases, T: BC_T, sides: bcSides });
     const GOLDC = '#FFD23F';
     bcState = (mode, vt) => {
       const g = game, b = g.base, t = mode === 'window' ? 0 : Math.min(g.fightT, BC_T);
@@ -352,7 +364,8 @@ async function main() {
         const win = g.tdWinner === DEF;
         st.result = { at: bcResultAt, kicker: `AFTER ${require('./broadcast.js').mmss(BC_T)} OF SIEGE`, text: win ? 'THE BASE SURVIVED!' : 'THE BASE HAS FALLEN!', sub: win ? `${g.defOrder[0]} HOLD THE LINE` : `${g.atkBand[0]} BREAK THROUGH`, col: win ? '#4ADE80' : '#F87171',
           // (2026-12-07, UPGRADES T106) the totals as FINAL STATS tiles under the card
-          stats: [['WAVES', Math.min(g.waveShown || 0, g.waveN)], ['DEFEATED', kills], ['TOWERS BUILT', g.stat.built], ['DESTROYED', g.stat.fell.length], ['UPGRADES', g.stat.upgrades]] };
+          stats: [['WAVES', Math.min(g.waveShown || 0, g.waveN)], ['DEFEATED', kills], ['TOWERS BUILT', g.stat.built], ['DESTROYED', g.stat.fell.length], ['UPGRADES', g.stat.upgrades]],
+          cast: [['THE DEFENDERS', String(g.defOrder[0] || '')], ['THE ATTACKERS', String(g.atkBand[0] || '')], ...(g.bossType ? [['THE BOSS', String((D.BOSSES[g.bossType] || {}).name || g.bossType).toUpperCase()]] : [])] };
       }
       return st;
     };
@@ -472,7 +485,10 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     const z0 = game.cam && game.cam.z, punch = muOn && MU.pulse !== false && game.cam && game.phase === 'fight' && game.fightT > FIGHT - 6 ? Music.pulse(mp, i / FPS + IOFF) : 0;
     if (punch) game.cam.z = z0 * (1 + punch);
     game.eggT = i / FPS + IOFF;
+    const camKeep = game.cam;
+    if (CINE1 && BC && BC.begin) { BC.begin(ctx, i / FPS + IOFF); game.cam = { x: E.AR.x + E.AR.w / 2, y: E.AR.y + E.AR.h / 2, z: 1 }; }
     game.draw(ctx);
+    game.cam = camKeep;
     // defensive reset: clear any leaked canvas state from draw() so overlays are never invisible
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     if (punch) game.cam.z = z0;
@@ -526,7 +542,7 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
     if (LONG1 && bcPeakVt == null && game.fightT >= coldT) bcPeakVt = i / FPS + IOFF;   // (the long's teaser: the most dramatic moment)
     // (the long's thumbnail: a busy moment early in the siege, with the base still standing tall: never a hint at the ending)
     if (LONG1 && game.phase === 'fight' && game.fightT > Math.max(14, BC_T * 0.15) && game.fightT < BC_T * 0.45 && i % 15 === 0 && game.base.hp > (game.base.max || 100) * 0.6 && !bcPhases.some(ph => game.fightT > ph.t0 - 0.5 && game.fightT < ph.t0 + 3.6)) {
-      const sc = game.units.filter(u => u.team === ATK && !u.dead && !u.gone && !u.tower).length; if (sc > bcThumbSc) { bcThumbSc = sc; bcThumbVt = i / FPS + IOFF; } }
+      const sc = game.units.filter(u => u.team === ATK && !u.dead && !u.gone && !u.tower).length; if (sc > bcThumbSc) { bcThumbSc = sc; bcThumbVt = i / FPS + IOFF; if (BC && BC.wantClean) BC.wantClean(); } }
     if (stills) { if (stillAt.some(s => Math.abs(i / FPS - s) < 0.5 / FPS)) fs.writeFileSync(path.join(OUT, `still-${String(Math.round(i / FPS)).padStart(2, '0')}.png`), OUTF('live', i / FPS + IOFF).toBuffer('image/png')); }
     else { const frame = OUTF('live', i / FPS + IOFF).toBuffer('raw'); if (!enc.p.stdin.write(frame)) await once(enc.p.stdin, 'drain'); }
     nFrames++;
@@ -754,6 +770,8 @@ const clamp01 = x => Math.max(0, Math.min(1, x));
   { const more = [LONG1 ? '' : eggLine, FUN && FUN.on && FUN.guest ? FUN.guestLine() : ''].filter(Boolean).join('\n'); if (more) meta.description = (meta.description.includes(SEO.CTA) ? meta.description.replace(SEO.CTA, `${more}\n\n${SEO.CTA}`) : `${meta.description}\n\n${more}`).slice(0, 4900); }
   if (FUN && FUN.on) meta.fun = FUN.meta();
   if (EGG) { meta.eggs = EGG.meta(); if (eggLine) meta.eggLine = eggLine; }
+  // (cinema.js) the long's thumbnail picture: a clean frame of the film at the moment picked above (long.js thumbOne)
+  if (LONG1 && BC && BC.clean && BC.clean()) { try { fs.writeFileSync(path.join(OUT, 'long-thumb.png'), BC.clean().toBuffer('image/png')); } catch (e) { /* the frame from the video instead */ } }
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta, null, 2));
   const mb = stills ? 0 : (fs.statSync(final).size / 1048576).toFixed(1);
   console.log(`Done in ${((Date.now() - t0) / 1000).toFixed(0)} s: ${stills ? 'stills' : final} (${mb} MB, ${DUR.toFixed(1)} s long, battle ended at ${game.fightT.toFixed(1)} s) | ${title} | ${game.headline}, ${game.detail}`);
