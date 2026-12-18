@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-18 17:26 | The Golden Glacier Behemoth Is Here... RUN 😨 | Fallen! | https://youtube.com/shorts/WKUJcb2rbfk |
 | 2026-12-18 13:34 | Boss After Boss After Boss... 🔥 | Survived! | https://youtube.com/shorts/jI5SnJaIPCQ |
 | 2026-12-17 21:30 | Acid Leviathan Found The Weak Spot... 👀 | Survived! | https://youtube.com/shorts/9LQOFhNZLyQ |
 | 2026-12-17 17:41 | This Tower Sends Them Back In Time ⏪ | Survived! | https://youtube.com/shorts/YSLJ6ULramE |
