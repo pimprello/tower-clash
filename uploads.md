@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-19 21:35 | They Brought The Siege Golem To A Tower Fight 💀 | Survived! | https://youtube.com/shorts/jo9z7lbfBFQ |
 | 2026-12-19 17:32 | Bet You Can't Predict This Ending 🤔 | Fallen! | https://youtube.com/shorts/fMP3A3oQ5SY |
 | 2026-12-19 13:34 | They Did NOT Expect The Ironhorn 😬 | Survived! | https://youtube.com/shorts/qc1XByoQFdk |
 | 2026-12-18 21:44 | Ironhorn Has ZERO Chill 😂 | Survived! | https://youtube.com/shorts/FYM8praphEE |
