@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-19 13:34 | They Did NOT Expect The Ironhorn 😬 | Survived! | https://youtube.com/shorts/qc1XByoQFdk |
 | 2026-12-18 21:44 | Ironhorn Has ZERO Chill 😂 | Survived! | https://youtube.com/shorts/FYM8praphEE |
 | 2026-12-18 17:26 | The Golden Glacier Behemoth Is Here... RUN 😨 | Fallen! | https://youtube.com/shorts/WKUJcb2rbfk |
 | 2026-12-18 13:34 | Boss After Boss After Boss... 🔥 | Survived! | https://youtube.com/shorts/jI5SnJaIPCQ |
