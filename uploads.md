@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-20 17:37 | This Tower Shrinks Giants 😂 | Survived! | https://youtube.com/shorts/1xBgIC5R9Es |
 | 2026-12-20 13:38 | Survive Or Fall? Comment Before The End 👇 | Fallen! | https://youtube.com/shorts/G1WwqR6TA30 |
 | 2026-12-19 21:35 | They Brought The Siege Golem To A Tower Fight 💀 | Survived! | https://youtube.com/shorts/jo9z7lbfBFQ |
 | 2026-12-19 17:32 | Bet You Can't Predict This Ending 🤔 | Fallen! | https://youtube.com/shorts/fMP3A3oQ5SY |
