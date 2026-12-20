@@ -1,34 +1,34 @@
 # View stats
 
-Updated 2026-12-19 13:38 UTC. 58 videos, 55 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-12-20 13:41 UTC. 61 videos, 58 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 1823. Median views per video: 20.
+Total views: 1865. Median views per video: 18.
 
 ### By upload hour (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 13:00 | 19 | 24 | 35 |
-| 17:00 | 18 | 18 | 33 |
-| 21:00 | 17 | 22 | 31 |
+| 13:00 | 20 | 24 | 34 |
+| 17:00 | 19 | 18 | 33 |
+| 21:00 | 18 | 22 | 30 |
 
 ### By weekday (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
 | Sun | 7 | 31 | 26 |
-| Sat | 6 | 28 | 33 |
+| Sat | 7 | 28 | 29 |
 | Thu | 8 | 24 | 27 |
-| Fri | 7 | 23 | 38 |
-| Tue | 9 | 16 | 36 |
-| Wed | 9 | 14 | 21 |
+| Fri | 9 | 18 | 33 |
+| Tue | 9 | 16 | 37 |
+| Wed | 9 | 15 | 21 |
 | Mon | 9 | 14 | 47 |
 
 ### By video length
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 61-75 s | 52 | 21 | 33 |
+| 61-75 s | 55 | 18 | 32 |
 
 ### Posts per day
 
@@ -40,7 +40,7 @@ Total views: 1823. Median views per video: 20.
 | 2026-12-02 | 3 | 43 | 117 |
 | 2026-12-03 | 2 | 61 | 85 |
 | 2026-12-04 | 3 | 65 | 197 |
-| 2026-12-05 | 3 | 41 | 131 |
+| 2026-12-05 | 3 | 42 | 132 |
 | 2026-12-06 | 1 | 31 | 31 |
 | 2026-12-07 | 3 | 12 | 29 |
 | 2026-12-08 | 3 | 12 | 37 |
@@ -50,10 +50,11 @@ Total views: 1823. Median views per video: 20.
 | 2026-12-12 | 3 | 21 | 69 |
 | 2026-12-13 | 3 | 7 | 17 |
 | 2026-12-14 | 3 | 14 | 42 |
-| 2026-12-15 | 3 | 16 | 82 |
-| 2026-12-16 | 3 | 13 | 33 |
-| 2026-12-17 | 3 | 10 | 28 |
-| 2026-12-18 | 1 | 9 | 9 |
+| 2026-12-15 | 3 | 16 | 83 |
+| 2026-12-16 | 3 | 13 | 35 |
+| 2026-12-17 | 3 | 11 | 32 |
+| 2026-12-18 | 3 | 16 | 44 |
+| 2026-12-19 | 1 | 5 | 5 |
 
 ### By layout
 
@@ -62,10 +63,10 @@ Total views: 1823. Median views per video: 20.
 | bridge | 8 | 31 | 28 |
 | split | 8 | 28 | 36 |
 | cross | 8 | 24 | 34 |
-| three | 8 | 23 | 32 |
-| spiral | 8 | 21 | 39 |
-| twin | 7 | 18 | 33 |
-| snake | 8 | 16 | 28 |
+| twin | 8 | 18 | 31 |
+| three | 9 | 17 | 30 |
+| snake | 8 | 16 | 29 |
+| spiral | 9 | 15 | 35 |
 
 ### By map
 
@@ -73,93 +74,97 @@ Total views: 1823. Median views per video: 20.
 | --- | --- | --- | --- |
 | forest | 3 | 54 | 53 |
 | frozen | 3 | 31 | 26 |
-| graveyard | 3 | 24 | 26 |
+| graveyard | 3 | 24 | 27 |
+| castle | 3 | 23 | 30 |
+| clouds | 3 | 21 | 29 |
+| temple | 3 | 18 | 37 |
 | sweets | 3 | 17 | 24 |
 | swamp | 3 | 17 | 37 |
-| beach | 3 | 16 | 30 |
+| beach | 3 | 16 | 32 |
 | moon | 3 | 16 | 29 |
+| snow | 3 | 15 | 17 |
 | dunes | 3 | 15 | 27 |
-| snow | 3 | 14 | 17 |
 | furnace | 3 | 14 | 60 |
 | shroom | 3 | 11 | 43 |
 | blossom | 3 | 10 | 23 |
-| rainbow | 3 | 7 | 24 |
 
 ### By mode
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| bossrush | 3 | 52 | 38 |
+| bossrush | 3 | 52 | 41 |
+| swarm | 7 | 41 | 30 |
 | lava | 5 | 41 | 33 |
-| swarm | 6 | 41 | 33 |
 | siege | 4 | 31 | 56 |
 | laststand | 4 | 24 | 28 |
-| escort | 7 | 21 | 32 |
+| escort | 7 | 21 | 33 |
 | classic | 24 | 17 | 31 |
+| hill | 4 | 12 | 11 |
 
 ### Result
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| FALLEN! | 20 | 28 | 37 |
-| SURVIVED! | 35 | 15 | 30 |
+| FALLEN! | 21 | 22 | 36 |
+| SURVIVED! | 37 | 15 | 30 |
 
 ### By boss
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| magmacolossus | 4 | 42 | 30 |
 | bonecolossus | 5 | 41 | 30 |
-| magmacolossus | 4 | 41 | 30 |
 | spiderqueen | 5 | 31 | 46 |
-| ironhorn | 8 | 24 | 42 |
-| acidwyrm | 7 | 20 | 30 |
+| acidwyrm | 7 | 20 | 31 |
 | siegegolem | 5 | 18 | 33 |
-| deathknight | 5 | 17 | 25 |
-| stareater | 5 | 11 | 20 |
+| deathknight | 5 | 17 | 26 |
+| glaciergiant | 3 | 16 | 13 |
+| ironhorn | 10 | 15 | 35 |
+| stareater | 5 | 11 | 21 |
 | mammoth | 3 | 7 | 22 |
 
 ### By attackers
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| THE BONE TIDE | 8 | 41 | 30 |
+| THE BONE TIDE | 8 | 41 | 31 |
 | THE WITCH COVEN | 8 | 41 | 36 |
-| THE HORDE | 7 | 22 | 32 |
+| THE HORDE | 8 | 22 | 30 |
 | THE SKY RAIDERS | 6 | 21 | 28 |
+| THE TITAN MARCH | 8 | 18 | 28 |
 | THE SAPPER GANG | 7 | 18 | 38 |
 | THE IRON LEGION | 5 | 17 | 32 |
-| THE WILD HUNT | 7 | 16 | 36 |
-| THE TITAN MARCH | 7 | 16 | 29 |
+| THE WILD HUNT | 8 | 16 | 32 |
 
 ### By defenders
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
 | FROST AND STORM | 4 | 53 | 40 |
-| WITCHCRAFT | 5 | 42 | 37 |
-| THE DRAGON KEEP | 4 | 41 | 42 |
-| SIEGE ENGINES | 5 | 28 | 45 |
+| WITCHCRAFT | 6 | 42 | 33 |
+| SIEGE ENGINES | 5 | 28 | 46 |
 | COSMIC WONDERS | 5 | 28 | 40 |
 | THE STRANGE ONES | 4 | 23 | 18 |
 | ARCHERS AND CANNONS | 5 | 21 | 27 |
 | DARK ARTS | 4 | 20 | 22 |
+| THE DRAGON KEEP | 5 | 18 | 37 |
 | WEIRD SCIENCE | 3 | 18 | 18 |
 | IRON AND THUNDER | 5 | 17 | 48 |
 | FIRE AND ACID | 5 | 16 | 28 |
 | SNIPERS AND WALLS | 3 | 15 | 31 |
-| THE STORMWORKS | 3 | 11 | 16 |
+| THE STORMWORKS | 4 | 11 | 14 |
 
 ### By colour pair
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| LIME vs PURPLE | 5 | 54 | 43 |
-| MAGENTA vs MINT | 6 | 53 | 44 |
-| GREEN vs PURPLE | 5 | 42 | 40 |
+| LIME vs PURPLE | 6 | 54 | 39 |
+| MAGENTA vs MINT | 6 | 53 | 45 |
+| GREEN vs PURPLE | 5 | 42 | 41 |
 | RED vs TEAL | 6 | 28 | 24 |
-| CORAL vs GREEN | 6 | 28 | 29 |
-| NAVY vs YELLOW | 5 | 21 | 25 |
-| CYAN vs ROSE | 6 | 18 | 27 |
+| NAVY vs YELLOW | 6 | 21 | 23 |
+| CORAL vs GREEN | 7 | 20 | 26 |
+| CYAN vs ROSE | 6 | 18 | 28 |
 | AMBER vs INDIGO | 6 | 16 | 36 |
 | BLUE vs ORANGE | 5 | 14 | 21 |
 | CRIMSON vs SKY | 5 | 13 | 39 |
@@ -169,7 +174,8 @@ Total views: 1823. Median views per video: 20.
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
 | rare | 4 | 53 | 38 |
-| weakspot | 3 | 10 | 25 |
+| weakspot | 3 | 11 | 25 |
+| chill | 3 | 10 | 20 |
 
 ### Top 10 videos
 
