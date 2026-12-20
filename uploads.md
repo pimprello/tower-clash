@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-20 13:38 | Survive Or Fall? Comment Before The End 👇 | Fallen! | https://youtube.com/shorts/G1WwqR6TA30 |
 | 2026-12-19 21:35 | They Brought The Siege Golem To A Tower Fight 💀 | Survived! | https://youtube.com/shorts/jo9z7lbfBFQ |
 | 2026-12-19 17:32 | Bet You Can't Predict This Ending 🤔 | Fallen! | https://youtube.com/shorts/fMP3A3oQ5SY |
 | 2026-12-19 13:34 | They Did NOT Expect The Ironhorn 😬 | Survived! | https://youtube.com/shorts/qc1XByoQFdk |
