@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-21 17:33 | The Bloodmoon Pack Attack The Fortress... Who Wins? ⚔️ | Survived! | https://youtube.com/shorts/z1aKeHdmb4c |
 | 2026-12-21 13:29 | Everything Was Fine... Until War Mammoth Showed Up 😰 | Fallen! | https://youtube.com/shorts/1ekf6Hnwey4 |
 | 2026-12-20 21:36 | There's A RARE Rainbow Duck Hiding In This Siege 🌈 | Survived! | https://youtube.com/shorts/xJYYSEl8m7A |
 | 2026-12-20 17:37 | This Tower Shrinks Giants 😂 | Survived! | https://youtube.com/shorts/1xBgIC5R9Es |
