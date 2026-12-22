@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-22 13:36 | Forest Is Pure CHAOS 😵 | Survived! | https://youtube.com/shorts/JxosXkPZR0s |
 | 2026-12-21 21:35 | A Rare Golden Hydra Appeared... 😱 | Survived! | https://youtube.com/shorts/qbiI0zxI1u8 |
 | 2026-12-21 17:33 | The Bloodmoon Pack Attack The Fortress... Who Wins? ⚔️ | Survived! | https://youtube.com/shorts/z1aKeHdmb4c |
 | 2026-12-21 13:29 | Everything Was Fine... Until War Mammoth Showed Up 😰 | Fallen! | https://youtube.com/shorts/1ekf6Hnwey4 |
