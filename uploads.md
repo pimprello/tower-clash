@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-22 21:30 | Can ANYTHING Stop The Storm Colossus? 😨 | Survived! | https://youtube.com/shorts/0BVreHqZBiE |
 | 2026-12-22 17:28 | Dread Knight vs The Base: Who Would Win? 🤔 | Survived! | https://youtube.com/shorts/y9ldlJv1h1g |
 | 2026-12-22 13:36 | Forest Is Pure CHAOS 😵 | Survived! | https://youtube.com/shorts/JxosXkPZR0s |
 | 2026-12-21 21:35 | A Rare Golden Hydra Appeared... 😱 | Survived! | https://youtube.com/shorts/qbiI0zxI1u8 |
