@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-23 21:45 | War Mammoth vs The Strongest Base Yet 🏰 | Survived! | https://youtube.com/shorts/9QcsmckSGVo |
 | 2026-12-23 17:24 | 4 Towers DESTROYED... Is The Base Next? 😱 | Survived! | https://youtube.com/shorts/u_omImzAqzo |
 | 2026-12-23 13:25 | Why Are They Turning Into CHICKENS? 🐔😂 | Survived! | https://youtube.com/shorts/ZLMOeqg92EU |
 | 2026-12-22 21:30 | Can ANYTHING Stop The Storm Colossus? 😨 | Survived! | https://youtube.com/shorts/0BVreHqZBiE |
