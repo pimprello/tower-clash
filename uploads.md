@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-24 17:33 | 🎄 Christmas: Ironhorn Is UNSTOPPABLE?! 🔥 | Survived! | https://youtube.com/shorts/1BNyPAkqwx0 |
 | 2026-12-24 13:31 | 🎄 Christmas: POV: The Magma Colossus Is Coming For Your Base 😰 | Fallen! | https://youtube.com/shorts/ketWXZ6gGPU |
 | 2026-12-23 21:45 | War Mammoth vs The Strongest Base Yet 🏰 | Survived! | https://youtube.com/shorts/9QcsmckSGVo |
 | 2026-12-23 17:24 | 4 Towers DESTROYED... Is The Base Next? 😱 | Survived! | https://youtube.com/shorts/u_omImzAqzo |
