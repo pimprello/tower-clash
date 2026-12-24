@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-24 21:37 | 🎄 Christmas: The Merchant Sold Them WHAT?! 💀 | Survived! | https://youtube.com/shorts/QB22EPjs7TA |
 | 2026-12-24 17:33 | 🎄 Christmas: Ironhorn Is UNSTOPPABLE?! 🔥 | Survived! | https://youtube.com/shorts/1BNyPAkqwx0 |
 | 2026-12-24 13:31 | 🎄 Christmas: POV: The Magma Colossus Is Coming For Your Base 😰 | Fallen! | https://youtube.com/shorts/ketWXZ6gGPU |
 | 2026-12-23 21:45 | War Mammoth vs The Strongest Base Yet 🏰 | Survived! | https://youtube.com/shorts/9QcsmckSGVo |
