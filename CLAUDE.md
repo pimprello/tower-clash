@@ -1,5 +1,7 @@
 # Notes for Claude
 
+**UPLOADS PAUSED** (Rellz, 2026-12-25: "Pause uploads"): the `Post Tower Clash` and `Long Tower Clash` workflows are disabled in GitHub, so nothing posts (the clock's starts fail harmlessly). Don't turn them back on until Rellz says so; to resume: `gh workflow enable post-tower-clash.yml` and `long-tower-clash.yml`, then remove this note.
+
 This repo auto-posts Tower Clash Shorts (@TowerClashShorts) for Rellz. See README.md for how it works.
 
 - Which game an update is for (Rellz, 2026-11-15): an update asked for in the Tower Clash chat is for Tower Clash only; one asked for in the Army Clash chat is for Army Clash only; one asked for in the Clash Auto Pilot chat (the daily autopilot, renamed "Clash Auto Pilot") goes to both games. `engine.js` here started as Army Clash's `engine.js` plus the `api._` export line, and `music.js` as its copy; they are brought back in step only when an update is meant for both games (to do that, copy Army Clash's over and put the `api._` line back after `Object.assign(api, ...)`).
