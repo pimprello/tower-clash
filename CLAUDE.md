@@ -1,6 +1,5 @@
 # Notes for Claude
 
-**UPLOADS PAUSED** (Rellz, 2026-12-25: "Pause uploads"): the `Post Tower Clash` and `Long Tower Clash` workflows are disabled in GitHub, so nothing posts (the clock's starts fail harmlessly). Don't turn them back on until Rellz says so; to resume: `gh workflow enable post-tower-clash.yml` and `long-tower-clash.yml`, then remove this note.
 
 This repo auto-posts Tower Clash Shorts (@TowerClashShorts) for Rellz. See README.md for how it works.
 

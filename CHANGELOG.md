@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25: Uploads back on
+
+- (Rellz: "I made a mistake, unpause this and pause the other two ... tower clash is ok") the Shorts and long-form posting workflows are enabled again, minutes after the pause; no post was missed (the next slot is 17:00). Territory Clash's posting is paused instead (it is to be rebranded as My History Animated).
+
 ## 2026-12-25: Uploads paused
 
 - (Rellz: "Pause uploads") the Shorts and long-form posting workflows are disabled in GitHub; nothing is deleted and every setting is kept. Re-enable both workflows to resume.
