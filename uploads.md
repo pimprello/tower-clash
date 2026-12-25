@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-25 17:25 | 🎄 Christmas: Only 1 In 10 Battles Gets A GOLDEN Star Eater 😱 | Fallen! | https://youtube.com/shorts/ee_JTZxy_QQ |
 | 2026-12-25 13:30 | 🎄 Christmas: Stop The Siege Engine Before It Reaches The Base! 🛡️ | Fallen! | https://youtube.com/shorts/3Ay9zjE9A2s |
 | 2026-12-24 21:37 | 🎄 Christmas: The Merchant Sold Them WHAT?! 💀 | Survived! | https://youtube.com/shorts/QB22EPjs7TA |
 | 2026-12-24 17:33 | 🎄 Christmas: Ironhorn Is UNSTOPPABLE?! 🔥 | Survived! | https://youtube.com/shorts/1BNyPAkqwx0 |
