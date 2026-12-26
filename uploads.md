@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-26 17:38 | 🎄 Christmas: Glacier Behemoth Found The Weak Spot... 👀 | Fallen! | https://youtube.com/shorts/33pKvHjY5ko |
 | 2026-12-26 13:36 | 🎄 Christmas: Dread Knight Has ZERO Chill 😂 | Survived! | https://youtube.com/shorts/PAR9aHpe-zY |
 | 2026-12-25 21:31 | 🎄 Christmas: POV: You're The Last Tower Standing 😰 | Survived! | https://youtube.com/shorts/9xICv7L8zik |
 | 2026-12-25 17:25 | 🎄 Christmas: Only 1 In 10 Battles Gets A GOLDEN Star Eater 😱 | Fallen! | https://youtube.com/shorts/ee_JTZxy_QQ |
