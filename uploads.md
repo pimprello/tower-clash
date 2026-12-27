@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-27 13:28 | Wait For The Last Wave... 😳 | Survived! | https://youtube.com/shorts/6MREMk0nA1o |
 | 2026-12-26 21:48 | 🎄 Christmas: They Brought The Magma Colossus To A Tower Fight 💀 | Survived! | https://youtube.com/shorts/BtA1j-7rXME |
 | 2026-12-26 17:38 | 🎄 Christmas: Glacier Behemoth Found The Weak Spot... 👀 | Fallen! | https://youtube.com/shorts/33pKvHjY5ko |
 | 2026-12-26 13:36 | 🎄 Christmas: Dread Knight Has ZERO Chill 😂 | Survived! | https://youtube.com/shorts/PAR9aHpe-zY |
