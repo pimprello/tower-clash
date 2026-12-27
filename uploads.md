@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-27 21:34 | Watch What Happens To The Base 👀 | Survived! | https://youtube.com/shorts/9UWbyDz3U_c |
 | 2026-12-27 17:36 | Pharaoh's Sands Is NOT What You Think... 👀 | Fallen! | https://youtube.com/shorts/Q8RfsYxooZk |
 | 2026-12-27 13:28 | Wait For The Last Wave... 😳 | Survived! | https://youtube.com/shorts/6MREMk0nA1o |
 | 2026-12-26 21:48 | 🎄 Christmas: They Brought The Magma Colossus To A Tower Fight 💀 | Survived! | https://youtube.com/shorts/BtA1j-7rXME |
