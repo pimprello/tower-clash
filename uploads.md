@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-28 17:40 | The Golden Acid Leviathan Is Here... RUN 😨 | Survived! | https://youtube.com/shorts/c90bQmmv5Xk |
 | 2026-12-28 13:36 | Can YOU Predict This Ending? 🤔 | Survived! | https://youtube.com/shorts/x1tmVKiYfFE |
 | 2026-12-27 21:34 | Watch What Happens To The Base 👀 | Survived! | https://youtube.com/shorts/9UWbyDz3U_c |
 | 2026-12-27 17:36 | Pharaoh's Sands Is NOT What You Think... 👀 | Fallen! | https://youtube.com/shorts/Q8RfsYxooZk |
