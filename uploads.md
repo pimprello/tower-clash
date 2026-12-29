@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-29 13:34 | Nothing Survives These Towers... Right? 💀 | Survived! | https://youtube.com/shorts/Tp4DvS1Yi_Q |
 | 2026-12-28 21:25 | A Surprise Guest Crashed This Siege 😳 | Survived! | https://youtube.com/shorts/uqEg1VOafx4 |
 | 2026-12-28 17:40 | The Golden Acid Leviathan Is Here... RUN 😨 | Survived! | https://youtube.com/shorts/c90bQmmv5Xk |
 | 2026-12-28 13:36 | Can YOU Predict This Ending? 🤔 | Survived! | https://youtube.com/shorts/x1tmVKiYfFE |
