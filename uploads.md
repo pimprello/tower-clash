@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-30 13:34 | Max Level Towers Weren't Enough?! 🔥 | Fallen! | https://youtube.com/shorts/MJn7wPN0NII |
 | 2026-12-29 21:22 | The Bone Tide Attack The Reactor... Who Wins? ⚔️ | Survived! | https://youtube.com/shorts/BldlbFJCaDk |
 | 2026-12-29 17:31 | 4 Towers Fell... Did The Base Survive? 😱 | Survived! | https://youtube.com/shorts/yIFLRSwuEfs |
 | 2026-12-29 13:34 | Nothing Survives These Towers... Right? 💀 | Survived! | https://youtube.com/shorts/Tp4DvS1Yi_Q |
