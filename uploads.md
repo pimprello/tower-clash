@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-31 17:24 | 🎆 New Year's Eve: POV: The Dread Knight Is Coming For Your Base 😰 | Survived! | https://youtube.com/shorts/ErsF3WmPsJM |
 | 2026-12-31 13:22 | 🎆 New Year's Eve: Everything Was Fine... Until Acid Leviathan Showed Up 😰 | Survived! | https://youtube.com/shorts/bccPhHemwzc |
 | 2026-12-30 21:35 | Everything Went Wrong At Once... 😰 | Survived! | https://youtube.com/shorts/3Ey-248nYM4 |
 | 2026-12-30 17:25 | This Base Is IMPOSSIBLE To Break... Right? 🤨 | Survived! | https://youtube.com/shorts/XQ13cRkvtaM |
