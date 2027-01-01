@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2027-01-01 17:40 | 🎆 New Year: The Waves Don't Stop Coming... 😵 | Fallen! | https://youtube.com/shorts/7UELHayE9iw |
 | 2027-01-01 13:38 | 🎆 New Year: Can ANYTHING Stop The Ironhorn? 😨 | Survived! | https://youtube.com/shorts/J2B5-O55ng8 |
 | 2026-12-31 21:37 | 🎆 New Year's Eve: A Rare Golden Glacier Behemoth Appeared... 😱 | Survived! | https://youtube.com/shorts/LCr8Z7gV0Fw |
 | 2026-12-31 17:24 | 🎆 New Year's Eve: POV: The Dread Knight Is Coming For Your Base 😰 | Survived! | https://youtube.com/shorts/ErsF3WmPsJM |
